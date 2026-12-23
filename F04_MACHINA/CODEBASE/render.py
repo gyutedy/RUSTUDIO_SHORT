@@ -90,6 +90,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--place", default=str(ROOT / "F03_FULGUR/OUT/place.rbxlx"))
     ap.add_argument("--poses", default=str(ROOT / "F03_FULGUR/OUT/poses.json"))
+    ap.add_argument("--timing", default=str(ROOT / "F02_GRIMALDUS/OUT/timing.json"))
     ap.add_argument("--out", default=str(ROOT / "F04_MACHINA/OUT"))
     ap.add_argument("--mcp-url", default="http://127.0.0.1:8765/mcp")
     ap.add_argument("--token", default=os.environ.get("RUSTUDIO_MCP_TOKEN", "rustudio-local"))
@@ -101,9 +102,25 @@ def main():
     out = Path(a.out)
     chunks_dir = out / "chunks"
     chunks_dir.mkdir(parents=True, exist_ok=True)
-    poses_data = json.loads(Path(a.poses).read_text(encoding="utf-8"))
-    poses = poses_data["poses"]
-    fps = poses_data.get("fps", 30)
+    pose_path = Path(a.poses)
+    if pose_path.exists():
+        poses_data = json.loads(pose_path.read_text(encoding="utf-8"))
+        poses = poses_data["poses"]
+        fps = poses_data.get("fps", 30)
+    else:
+        poses = []
+        fps = 30
+        timing_path = Path(a.timing)
+        total = 0
+        if timing_path.exists():
+            total = int((json.loads(timing_path.read_text(encoding="utf-8"))
+                         .get("meta") or {}).get("total_frames") or 0)
+        chunks = [list(range(i, min(i + MAX_POSES, total))) for i in range(0, total, MAX_POSES)]
+        manifest = {"fps": fps, "total_frames": total,
+                    "chunk_sizes": [len(c) for c in chunks], "frames": []}
+        (out / "frames_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        print(json.dumps(manifest, indent=2))
+        return
     chunks = [poses[i:i + MAX_POSES] for i in range(0, len(poses), MAX_POSES)]
 
     if a.dry_run:
