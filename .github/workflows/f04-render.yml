@@ -1,0 +1,79 @@
+name: F04 MACHINA — Rendu final
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Identifiant du run"
+        required: false
+      total_frames:
+        description: "Frames attendues"
+        required: false
+
+concurrency:
+  group: rustudio-f04
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer rustudio
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download --repo rustudio-org/rustudio --dir /tmp/rustudio --pattern '*linux*' --clobber || true
+          if compgen -G "/tmp/rustudio/*.tar.gz" > /dev/null; then
+            tar -xzf /tmp/rustudio/*.tar.gz -C /tmp/rustudio
+          elif compgen -G "/tmp/rustudio/*.zip" > /dev/null; then
+            unzip -o /tmp/rustudio/*.zip -d /tmp/rustudio
+          fi
+          BIN=$(find /tmp/rustudio -type f -name rustudio -perm -u+x | head -n1)
+          if [ -n "$BIN" ]; then
+            sudo install -m 755 "$BIN" /usr/local/bin/rustudio
+          else
+            cargo install --locked --path /tmp/rustudio 2>/dev/null || echo "[warn] rustudio non installé"
+          fi
+          rustudio --version || true
+      - name: Capturer les frames
+        env:
+          RUSTUDIO_DETERMINISTIC: '1'
+          RUSTUDIO_MCP_TOKEN: ${{ secrets.RUSTUDIO_MCP_TOKEN || 'rustudio-local' }}
+        run: python F04_MACHINA/CODEBASE/render.py --launch
+      - name: Assembler le MP4
+        run: python F04_MACHINA/CODEBASE/mux.py
+      - name: Validation
+        run: |
+          python tools/pilot.py check-render
+          python tools/custos.py --frigate F04 --mode check-out
+      - name: Commit rapport
+        run: |
+          git config user.name "rustudio-bot"
+          git config user.email "rustudio-bot@users.noreply.github.com"
+          git add -f F04_MACHINA/OUT/render.v1.json
+          git diff --staged --quiet || git commit -m "ci(F04): render ${{ inputs.run_id }}"
+          git push
+      - name: Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final
+          path: |
+            F04_MACHINA/OUT/final.mp4
+            F04_MACHINA/OUT/contact.jpg
+            F04_MACHINA/OUT/render.v1.json
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p release
+          cp F04_MACHINA/OUT/final.mp4 release/
+          cp F04_MACHINA/OUT/contact.jpg release/
+          printf '{"frigate":"F04","run_id":"%s","media":"final.mp4"}\n' "${{ inputs.run_id }}" > release/delivery.json
+          gh release create "F04_${{ inputs.run_id }}" release/* --title "F04 ${{ inputs.run_id }}" --notes "vidéo finale" || true

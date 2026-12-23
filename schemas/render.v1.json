@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "rustudio.render.v1",
+  "type": "object",
+  "required": ["schema_version", "video_file", "duration_s", "frames", "resolution", "fps", "checks"],
+  "properties": {
+    "schema_version": { "const": "rustudio.render.v1" },
+    "video_file": { "type": "string", "minLength": 1 },
+    "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+    "frames": { "type": "integer", "exclusiveMinimum": 0 },
+    "resolution": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+    "fps": { "const": 30 },
+    "chunks": { "type": "integer", "minimum": 1 },
+    "loudness_lufs": { "type": "number" },
+    "checks": {
+      "type": "object",
+      "required": ["duration_verified", "resolution_verified", "contact_sheet_opened"],
+      "properties": {
+        "duration_verified": { "type": "boolean" },
+        "resolution_verified": { "type": "boolean" },
+        "contact_sheet_opened": { "type": "boolean" }
+      }
+    },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "verdict": { "enum": ["KEEP", "REJECT"] }
+  },
+  "additionalProperties": false
+}

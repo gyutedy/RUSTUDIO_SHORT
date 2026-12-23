@@ -1,0 +1,23 @@
+{
+  "name": "RustudioShort",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": { "$className": "Workspace" },
+    "Lighting": { "$className": "Lighting" },
+    "StarterGui": { "$className": "StarterGui" },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Director": { "$path": "src/Director.luau" }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Town": { "$path": "src/Town.luau" },
+      "Cast": { "$path": "src/Cast.luau" },
+      "Generated": {
+        "$className": "Folder",
+        "timing": { "$path": "src/generated/timing.luau" },
+        "poses": { "$path": "src/generated/poses.luau" }
+      }
+    }
+  }
+}

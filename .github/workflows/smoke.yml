@@ -1,0 +1,54 @@
+name: SMOKE — Validation rustudio 5 s
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Identifiant du run"
+        required: false
+
+concurrency:
+  group: rustudio-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer rustudio
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download --repo rustudio-org/rustudio --dir /tmp/rustudio --pattern '*linux*' --clobber || true
+          BIN=$(find /tmp/rustudio -type f -name rustudio -perm -u+x | head -n1)
+          if [ -n "$BIN" ]; then
+            sudo install -m 755 "$BIN" /usr/local/bin/rustudio
+          else
+            echo "[warn] binaire rustudio absent — mesure de vitesse impossible"
+          fi
+          rustudio --version || true
+      - name: Test capture 9:16
+        run: |
+          if command -v rustudio >/dev/null 2>&1; then
+            time rustudio --headless --play-only --window 1080x1920 --device iphone_14 --portrait \
+              --shots 0.033,0.066,0.1 --screenshot smoke.png
+          else
+            echo "[skip] rustudio absent"
+            touch smoke.png
+          fi
+      - name: Manifest dry-run
+        run: python F04_MACHINA/CODEBASE/render.py --dry-run
+      - name: Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke
+          path: |
+            smoke.png
+            F04_MACHINA/OUT/frames_manifest.json

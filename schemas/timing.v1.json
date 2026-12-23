@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "rustudio.timing.v1",
+  "type": "object",
+  "required": ["schema_version", "meta", "words", "segments"],
+  "properties": {
+    "schema_version": { "const": "rustudio.timing.v1" },
+    "meta": {
+      "type": "object",
+      "required": ["fps", "duration_seconds", "total_frames", "audio_path"],
+      "properties": {
+        "fps": { "const": 30 },
+        "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "total_frames": { "type": "integer", "exclusiveMinimum": 0 },
+        "audio_path": { "type": "string", "minLength": 1 },
+        "model": { "type": "string" },
+        "language": { "type": "string" },
+        "language_probability": { "type": "number" },
+        "word_count": { "type": "integer", "minimum": 0 },
+        "strong_word_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["word", "start", "end", "start_frame", "end_frame", "probability", "is_strong"],
+        "properties": {
+          "word": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "start_frame": { "type": "integer", "minimum": 0 },
+          "end_frame": { "type": "integer", "minimum": 0 },
+          "probability": { "type": "number" },
+          "is_strong": { "type": "boolean" }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "start", "end", "start_frame", "end_frame", "words"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0 },
+          "text": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0 },
+          "start_frame": { "type": "integer", "minimum": 0 },
+          "end_frame": { "type": "integer", "minimum": 0 },
+          "words": { "type": "array" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

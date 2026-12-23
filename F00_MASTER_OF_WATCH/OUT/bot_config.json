@@ -1,0 +1,9 @@
+{
+  "offset": 0,
+  "gate": "ouvert",
+  "run_id": "",
+  "last": "",
+  "total_frames": 0,
+  "whisper_model": "medium",
+  "pending": []
+}
