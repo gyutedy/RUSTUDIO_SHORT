@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Système
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg mesa-vulkan-drivers libgl1-mesa-dri libvulkan1 vulkan-tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg mesa-vulkan-drivers libgl1-mesa-dri libvulkan1
       - name: Installer rustudio
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
