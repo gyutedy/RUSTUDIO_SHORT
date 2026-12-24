@@ -29,7 +29,6 @@ def part_xml(name, size, pos, rgb):
         "</CoordinateFrame>"
         f'<Color3 name="Color"><R>{r}</R><G>{g}</G><B>{b}</B></Color3>'
         "<bool name=\"Anchored\">true</bool>"
-        "<token name=\"Material\">SmoothPlastic</token>"
         "</Properties></Item>"
     )
 
