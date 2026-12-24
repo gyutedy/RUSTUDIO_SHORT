@@ -21,12 +21,24 @@ local function applyAppearance(character)
     end
     local colors = character:FindFirstChildOfClass("BodyColors")
     if colors then
-        colors.HeadColor = BrickColor.new("Bright yellow")
-        colors.LeftArmColor = BrickColor.new("Bright yellow")
-        colors.RightArmColor = BrickColor.new("Bright yellow")
-        colors.TorsoColor = BrickColor.new("Bright blue")
-        colors.LeftLegColor = BrickColor.new("Br. yellowish green")
-        colors.RightLegColor = BrickColor.new("Br. yellowish green")
+        local yellow = Color3.fromRGB(245, 205, 48)
+        local blue = Color3.fromRGB(13, 105, 172)
+        local green = Color3.fromRGB(164, 189, 71)
+        colors.HeadColor3 = yellow
+        colors.LeftArmColor3 = yellow
+        colors.RightArmColor3 = yellow
+        colors.TorsoColor3 = blue
+        colors.LeftLegColor3 = green
+        colors.RightLegColor3 = green
+        for _, partName in ipairs({"Head", "Left Arm", "Right Arm", "Torso", "Left Leg", "Right Leg"}) do
+            local part = character:FindFirstChild(partName)
+            if part and part:IsA("BasePart") then
+                local c = (partName == "Torso" and blue)
+                    or ((partName == "Left Leg" or partName == "Right Leg") and green)
+                    or yellow
+                part.Color = c
+            end
+        end
     end
     local head = character:FindFirstChild("Head")
     if head then
@@ -83,6 +95,10 @@ end
 
 function Director.setFrame(frame)
     ensureWorld()
+    local player = Players.LocalPlayer
+    if player and player.Character then
+        applyAppearance(player.Character)
+    end
     frame = math.clamp(math.floor(frame), 1, totalFrames)
     local pose = poses[frame]
     local cam = Workspace.CurrentCamera

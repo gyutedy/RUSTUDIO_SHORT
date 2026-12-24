@@ -44,6 +44,7 @@ jobs:
           RUSTUDIO_DETERMINISTIC: '1'
           RUSTUDIO_NO_STUDIO_FETCH: '1'
           RUSTUDIO_STUDIO_DIR: ${{ github.workspace }}/studio_content
+          RUSTUDIO_CONTENT_DIR: ${{ github.workspace }}/studio_content/content
           WGPU_FORCE_FALLBACK_ADAPTER: '1'
         run: |
           if command -v rustudio >/dev/null 2>&1; then
