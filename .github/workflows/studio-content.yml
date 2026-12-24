@@ -36,6 +36,11 @@ jobs:
           rustudio --install-studio-content
           cat studio_content/.rustudio-studio-version
           du -sh studio_content
+      - name: Embarquer les visages classiques (offline)
+        run: |
+          mkdir -p studio_content/content/textures/rustudio/faces
+          cp assets/textures/faces/*.png studio_content/content/textures/rustudio/faces/
+          ls -1 studio_content/content/textures/rustudio/faces/
       - name: Archiver
         run: tar -czf studio_content.tar.gz studio_content
       - name: Publier sur la Release

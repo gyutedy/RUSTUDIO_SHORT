@@ -11,6 +11,50 @@ local Director = {}
 local townBuilt = false
 local fps = timing.meta.fps or 30
 local totalFrames = #poses
+local currentFace = nil
+
+local FACE_PATH = "rbxasset://textures/rustudio/faces/"
+
+local function applyAppearance(character)
+    if not character then
+        return
+    end
+    local colors = character:FindFirstChildOfClass("BodyColors")
+    if colors then
+        colors.HeadColor = BrickColor.new("Bright yellow")
+        colors.LeftArmColor = BrickColor.new("Bright yellow")
+        colors.RightArmColor = BrickColor.new("Bright yellow")
+        colors.TorsoColor = BrickColor.new("Bright blue")
+        colors.LeftLegColor = BrickColor.new("Br. yellowish green")
+        colors.RightLegColor = BrickColor.new("Br. yellowish green")
+    end
+    local head = character:FindFirstChild("Head")
+    if head then
+        for _, child in ipairs(head:GetChildren()) do
+            if child:IsA("Decal") or child:IsA("Texture") then
+                child:Destroy()
+            end
+        end
+        local decal = Instance.new("Decal")
+        decal.Name = "ClassicFace"
+        decal.Face = Enum.NormalId.Front
+        decal.Texture = FACE_PATH .. (currentFace or "smile") .. ".png"
+        decal.Parent = head
+    end
+end
+
+local function setFace(name)
+    if currentFace == name then
+        return
+    end
+    currentFace = name
+    local character = Players.LocalPlayer and Players.LocalPlayer.Character
+    local head = character and character:FindFirstChild("Head")
+    local decal = head and head:FindFirstChild("ClassicFace")
+    if decal then
+        decal.Texture = FACE_PATH .. name .. ".png"
+    end
+end
 
 local function ensureWorld()
     if townBuilt then
@@ -18,6 +62,13 @@ local function ensureWorld()
     end
     Town.build()
     townBuilt = true
+    local player = Players.LocalPlayer
+    if player then
+        if player.Character then
+            applyAppearance(player.Character)
+        end
+        player.CharacterAdded:Connect(applyAppearance)
+    end
 end
 
 local function activeWord(frame)
@@ -42,7 +93,13 @@ function Director.setFrame(frame)
             Vector3.new(pose.look_at[1], pose.look_at[2], pose.look_at[3])
         )
     end
-    return activeWord(frame)
+    local word = activeWord(frame)
+    if word and word.is_strong then
+        setFace("happy")
+    elseif word then
+        setFace("smile")
+    end
+    return word
 end
 
 _G.RS_SET_FRAME = Director.setFrame
