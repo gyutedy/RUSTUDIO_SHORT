@@ -1,0 +1,4122 @@
+{
+  "schema_version": "rustudio.timing.v1",
+  "meta": {
+    "fps": 30,
+    "duration_seconds": 48.7,
+    "total_frames": 1461,
+    "audio_path": "audio_clean.mp3",
+    "model": "base",
+    "language": "en",
+    "language_probability": 0.9912,
+    "word_count": 213,
+    "strong_word_count": 23
+  },
+  "words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.16,
+      "probability": 0.7187,
+      "start_frame": 0,
+      "end_frame": 5,
+      "is_strong": false
+    },
+    {
+      "word": "this",
+      "start": 0.16,
+      "end": 0.28,
+      "probability": 0.9521,
+      "start_frame": 5,
+      "end_frame": 8,
+      "is_strong": false
+    },
+    {
+      "word": "town,",
+      "start": 0.28,
+      "end": 0.46,
+      "probability": 0.9916,
+      "start_frame": 8,
+      "end_frame": 14,
+      "is_strong": false
+    },
+    {
+      "word": "you",
+      "start": 0.78,
+      "end": 0.86,
+      "probability": 0.9826,
+      "start_frame": 23,
+      "end_frame": 26,
+      "is_strong": false
+    },
+    {
+      "word": "forget",
+      "start": 0.86,
+      "end": 1.04,
+      "probability": 0.9923,
+      "start_frame": 26,
+      "end_frame": 31,
+      "is_strong": false
+    },
+    {
+      "word": "everything",
+      "start": 1.04,
+      "end": 1.46,
+      "probability": 0.9711,
+      "start_frame": 31,
+      "end_frame": 44,
+      "is_strong": true
+    },
+    {
+      "word": "the",
+      "start": 1.46,
+      "end": 1.6,
+      "probability": 0.5,
+      "start_frame": 44,
+      "end_frame": 48,
+      "is_strong": false
+    },
+    {
+      "word": "night",
+      "start": 1.6,
+      "end": 1.7,
+      "probability": 0.9894,
+      "start_frame": 48,
+      "end_frame": 51,
+      "is_strong": false
+    },
+    {
+      "word": "you",
+      "start": 1.7,
+      "end": 1.82,
+      "probability": 0.9979,
+      "start_frame": 51,
+      "end_frame": 55,
+      "is_strong": false
+    },
+    {
+      "word": "turned",
+      "start": 1.82,
+      "end": 1.94,
+      "probability": 0.6745,
+      "start_frame": 55,
+      "end_frame": 58,
+      "is_strong": false
+    },
+    {
+      "word": "12.",
+      "start": 1.94,
+      "end": 2.16,
+      "probability": 0.8398,
+      "start_frame": 58,
+      "end_frame": 65,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 2.56,
+      "end": 2.78,
+      "probability": 0.9838,
+      "start_frame": 77,
+      "end_frame": 83,
+      "is_strong": false
+    },
+    {
+      "word": "turned",
+      "start": 2.78,
+      "end": 2.88,
+      "probability": 0.9754,
+      "start_frame": 83,
+      "end_frame": 86,
+      "is_strong": false
+    },
+    {
+      "word": "12",
+      "start": 2.88,
+      "end": 3.12,
+      "probability": 0.8979,
+      "start_frame": 86,
+      "end_frame": 94,
+      "is_strong": false
+    },
+    {
+      "word": "at",
+      "start": 3.12,
+      "end": 3.28,
+      "probability": 0.9868,
+      "start_frame": 94,
+      "end_frame": 98,
+      "is_strong": false
+    },
+    {
+      "word": "midnight.",
+      "start": 3.28,
+      "end": 3.48,
+      "probability": 0.9987,
+      "start_frame": 98,
+      "end_frame": 104,
+      "is_strong": true
+    },
+    {
+      "word": "My",
+      "start": 3.88,
+      "end": 4.06,
+      "probability": 0.9889,
+      "start_frame": 116,
+      "end_frame": 122,
+      "is_strong": false
+    },
+    {
+      "word": "best",
+      "start": 4.06,
+      "end": 4.2,
+      "probability": 0.9947,
+      "start_frame": 122,
+      "end_frame": 126,
+      "is_strong": false
+    },
+    {
+      "word": "friend",
+      "start": 4.2,
+      "end": 4.34,
+      "probability": 0.9924,
+      "start_frame": 126,
+      "end_frame": 130,
+      "is_strong": false
+    },
+    {
+      "word": "Gus",
+      "start": 4.34,
+      "end": 4.54,
+      "probability": 0.9044,
+      "start_frame": 130,
+      "end_frame": 136,
+      "is_strong": false
+    },
+    {
+      "word": "turned",
+      "start": 4.54,
+      "end": 4.74,
+      "probability": 0.9901,
+      "start_frame": 136,
+      "end_frame": 142,
+      "is_strong": false
+    },
+    {
+      "word": "12",
+      "start": 4.74,
+      "end": 4.92,
+      "probability": 0.9574,
+      "start_frame": 142,
+      "end_frame": 148,
+      "is_strong": false
+    },
+    {
+      "word": "on",
+      "start": 4.92,
+      "end": 5.08,
+      "probability": 0.9959,
+      "start_frame": 148,
+      "end_frame": 152,
+      "is_strong": false
+    },
+    {
+      "word": "Monday,",
+      "start": 5.08,
+      "end": 5.32,
+      "probability": 0.9962,
+      "start_frame": 152,
+      "end_frame": 160,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 5.56,
+      "end": 5.64,
+      "probability": 0.9757,
+      "start_frame": 167,
+      "end_frame": 169,
+      "is_strong": false
+    },
+    {
+      "word": "on",
+      "start": 5.64,
+      "end": 5.7,
+      "probability": 0.9962,
+      "start_frame": 169,
+      "end_frame": 171,
+      "is_strong": false
+    },
+    {
+      "word": "Tuesday,",
+      "start": 5.7,
+      "end": 6.0,
+      "probability": 0.9954,
+      "start_frame": 171,
+      "end_frame": 180,
+      "is_strong": true
+    },
+    {
+      "word": "he",
+      "start": 6.24,
+      "end": 6.3,
+      "probability": 0.9948,
+      "start_frame": 187,
+      "end_frame": 189,
+      "is_strong": false
+    },
+    {
+      "word": "shook",
+      "start": 6.3,
+      "end": 6.42,
+      "probability": 0.9838,
+      "start_frame": 189,
+      "end_frame": 193,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 6.42,
+      "end": 6.56,
+      "probability": 0.9991,
+      "start_frame": 193,
+      "end_frame": 197,
+      "is_strong": false
+    },
+    {
+      "word": "hand",
+      "start": 6.56,
+      "end": 6.76,
+      "probability": 0.9893,
+      "start_frame": 197,
+      "end_frame": 203,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 6.76,
+      "end": 6.94,
+      "probability": 0.9571,
+      "start_frame": 203,
+      "end_frame": 208,
+      "is_strong": false
+    },
+    {
+      "word": "asked",
+      "start": 6.94,
+      "end": 7.14,
+      "probability": 0.9921,
+      "start_frame": 208,
+      "end_frame": 214,
+      "is_strong": false
+    },
+    {
+      "word": "me",
+      "start": 7.14,
+      "end": 7.22,
+      "probability": 0.9936,
+      "start_frame": 214,
+      "end_frame": 217,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 7.22,
+      "end": 7.34,
+      "probability": 0.9931,
+      "start_frame": 217,
+      "end_frame": 220,
+      "is_strong": false
+    },
+    {
+      "word": "name.",
+      "start": 7.34,
+      "end": 7.52,
+      "probability": 0.9994,
+      "start_frame": 220,
+      "end_frame": 226,
+      "is_strong": false
+    },
+    {
+      "word": "Guys,",
+      "start": 7.88,
+      "end": 8.1,
+      "probability": 0.595,
+      "start_frame": 236,
+      "end_frame": 243,
+      "is_strong": false
+    },
+    {
+      "word": "that",
+      "start": 8.4,
+      "end": 8.5,
+      "probability": 0.9759,
+      "start_frame": 252,
+      "end_frame": 255,
+      "is_strong": false
+    },
+    {
+      "word": "man",
+      "start": 8.5,
+      "end": 8.66,
+      "probability": 0.9961,
+      "start_frame": 255,
+      "end_frame": 260,
+      "is_strong": false
+    },
+    {
+      "word": "owes",
+      "start": 8.66,
+      "end": 8.8,
+      "probability": 0.992,
+      "start_frame": 260,
+      "end_frame": 264,
+      "is_strong": false
+    },
+    {
+      "word": "me",
+      "start": 8.8,
+      "end": 8.92,
+      "probability": 0.9993,
+      "start_frame": 264,
+      "end_frame": 268,
+      "is_strong": false
+    },
+    {
+      "word": "five",
+      "start": 8.92,
+      "end": 9.18,
+      "probability": 0.4093,
+      "start_frame": 268,
+      "end_frame": 275,
+      "is_strong": false
+    },
+    {
+      "word": "dollars.",
+      "start": 9.18,
+      "end": 9.46,
+      "probability": 0.9894,
+      "start_frame": 275,
+      "end_frame": 284,
+      "is_strong": true
+    },
+    {
+      "word": "So",
+      "start": 9.84,
+      "end": 10.04,
+      "probability": 0.986,
+      "start_frame": 295,
+      "end_frame": 301,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 10.04,
+      "end": 10.1,
+      "probability": 0.9362,
+      "start_frame": 301,
+      "end_frame": 303,
+      "is_strong": false
+    },
+    {
+      "word": "took",
+      "start": 10.1,
+      "end": 10.18,
+      "probability": 0.9985,
+      "start_frame": 303,
+      "end_frame": 305,
+      "is_strong": false
+    },
+    {
+      "word": "a",
+      "start": 10.18,
+      "end": 10.3,
+      "probability": 0.9745,
+      "start_frame": 305,
+      "end_frame": 309,
+      "is_strong": false
+    },
+    {
+      "word": "marker",
+      "start": 10.3,
+      "end": 10.46,
+      "probability": 0.9702,
+      "start_frame": 309,
+      "end_frame": 314,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 10.46,
+      "end": 10.7,
+      "probability": 0.9363,
+      "start_frame": 314,
+      "end_frame": 321,
+      "is_strong": false
+    },
+    {
+      "word": "wrote",
+      "start": 10.7,
+      "end": 10.78,
+      "probability": 0.9927,
+      "start_frame": 321,
+      "end_frame": 323,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 10.78,
+      "end": 10.92,
+      "probability": 0.9984,
+      "start_frame": 323,
+      "end_frame": 328,
+      "is_strong": false
+    },
+    {
+      "word": "dog's",
+      "start": 10.92,
+      "end": 11.2,
+      "probability": 0.8609,
+      "start_frame": 328,
+      "end_frame": 336,
+      "is_strong": false
+    },
+    {
+      "word": "name",
+      "start": 11.2,
+      "end": 11.3,
+      "probability": 0.9994,
+      "start_frame": 336,
+      "end_frame": 339,
+      "is_strong": false
+    },
+    {
+      "word": "on",
+      "start": 11.3,
+      "end": 11.42,
+      "probability": 0.9967,
+      "start_frame": 339,
+      "end_frame": 343,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 11.42,
+      "end": 11.54,
+      "probability": 0.9978,
+      "start_frame": 343,
+      "end_frame": 346,
+      "is_strong": false
+    },
+    {
+      "word": "arm.",
+      "start": 11.54,
+      "end": 11.68,
+      "probability": 0.7784,
+      "start_frame": 346,
+      "end_frame": 350,
+      "is_strong": false
+    },
+    {
+      "word": "Biscuit,",
+      "start": 12.06,
+      "end": 12.3,
+      "probability": 0.9063,
+      "start_frame": 362,
+      "end_frame": 369,
+      "is_strong": true
+    },
+    {
+      "word": "tongue",
+      "start": 12.64,
+      "end": 12.82,
+      "probability": 0.8493,
+      "start_frame": 379,
+      "end_frame": 385,
+      "is_strong": false
+    },
+    {
+      "word": "laugh,",
+      "start": 12.82,
+      "end": 13.02,
+      "probability": 0.3097,
+      "start_frame": 385,
+      "end_frame": 391,
+      "is_strong": false
+    },
+    {
+      "word": "it",
+      "start": 13.26,
+      "end": 13.32,
+      "probability": 0.973,
+      "start_frame": 398,
+      "end_frame": 400,
+      "is_strong": false
+    },
+    {
+      "word": "was",
+      "start": 13.32,
+      "end": 13.4,
+      "probability": 0.9982,
+      "start_frame": 400,
+      "end_frame": 402,
+      "is_strong": false
+    },
+    {
+      "word": "the",
+      "start": 13.4,
+      "end": 13.48,
+      "probability": 0.9935,
+      "start_frame": 402,
+      "end_frame": 404,
+      "is_strong": false
+    },
+    {
+      "word": "only",
+      "start": 13.48,
+      "end": 13.58,
+      "probability": 0.9992,
+      "start_frame": 404,
+      "end_frame": 407,
+      "is_strong": false
+    },
+    {
+      "word": "plan",
+      "start": 13.58,
+      "end": 13.74,
+      "probability": 0.8875,
+      "start_frame": 407,
+      "end_frame": 412,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 13.74,
+      "end": 13.88,
+      "probability": 0.9899,
+      "start_frame": 412,
+      "end_frame": 416,
+      "is_strong": false
+    },
+    {
+      "word": "had.",
+      "start": 13.88,
+      "end": 14.08,
+      "probability": 0.9987,
+      "start_frame": 416,
+      "end_frame": 422,
+      "is_strong": false
+    },
+    {
+      "word": "At",
+      "start": 14.5,
+      "end": 14.62,
+      "probability": 0.9878,
+      "start_frame": 435,
+      "end_frame": 439,
+      "is_strong": false
+    },
+    {
+      "word": "11",
+      "start": 14.62,
+      "end": 14.74,
+      "probability": 0.8559,
+      "start_frame": 439,
+      "end_frame": 442,
+      "is_strong": false
+    },
+    {
+      "word": ".55,",
+      "start": 14.74,
+      "end": 15.18,
+      "probability": 0.7169,
+      "start_frame": 442,
+      "end_frame": 455,
+      "is_strong": true
+    },
+    {
+      "word": "the",
+      "start": 15.5,
+      "end": 15.54,
+      "probability": 0.9873,
+      "start_frame": 465,
+      "end_frame": 466,
+      "is_strong": false
+    },
+    {
+      "word": "lantern",
+      "start": 15.54,
+      "end": 15.74,
+      "probability": 0.5667,
+      "start_frame": 466,
+      "end_frame": 472,
+      "is_strong": true
+    },
+    {
+      "word": "man",
+      "start": 15.74,
+      "end": 15.9,
+      "probability": 0.3102,
+      "start_frame": 472,
+      "end_frame": 477,
+      "is_strong": false
+    },
+    {
+      "word": "came",
+      "start": 15.9,
+      "end": 16.06,
+      "probability": 0.997,
+      "start_frame": 477,
+      "end_frame": 482,
+      "is_strong": false
+    },
+    {
+      "word": "down",
+      "start": 16.06,
+      "end": 16.22,
+      "probability": 0.9974,
+      "start_frame": 482,
+      "end_frame": 487,
+      "is_strong": false
+    },
+    {
+      "word": "our",
+      "start": 16.22,
+      "end": 16.32,
+      "probability": 0.9909,
+      "start_frame": 487,
+      "end_frame": 490,
+      "is_strong": false
+    },
+    {
+      "word": "street.",
+      "start": 16.32,
+      "end": 16.52,
+      "probability": 0.9917,
+      "start_frame": 490,
+      "end_frame": 496,
+      "is_strong": false
+    },
+    {
+      "word": "If",
+      "start": 16.92,
+      "end": 17.0,
+      "probability": 0.9892,
+      "start_frame": 508,
+      "end_frame": 510,
+      "is_strong": false
+    },
+    {
+      "word": "you",
+      "start": 17.0,
+      "end": 17.08,
+      "probability": 0.9974,
+      "start_frame": 510,
+      "end_frame": 512,
+      "is_strong": false
+    },
+    {
+      "word": "still",
+      "start": 17.08,
+      "end": 17.2,
+      "probability": 0.9956,
+      "start_frame": 512,
+      "end_frame": 516,
+      "is_strong": false
+    },
+    {
+      "word": "remember,",
+      "start": 17.2,
+      "end": 17.48,
+      "probability": 0.9987,
+      "start_frame": 516,
+      "end_frame": 524,
+      "is_strong": true
+    },
+    {
+      "word": "you",
+      "start": 17.76,
+      "end": 17.82,
+      "probability": 0.9964,
+      "start_frame": 533,
+      "end_frame": 535,
+      "is_strong": false
+    },
+    {
+      "word": "leave",
+      "start": 17.82,
+      "end": 17.96,
+      "probability": 0.9745,
+      "start_frame": 535,
+      "end_frame": 539,
+      "is_strong": false
+    },
+    {
+      "word": "with",
+      "start": 17.96,
+      "end": 18.16,
+      "probability": 0.9988,
+      "start_frame": 539,
+      "end_frame": 545,
+      "is_strong": false
+    },
+    {
+      "word": "them,",
+      "start": 18.16,
+      "end": 18.34,
+      "probability": 0.8743,
+      "start_frame": 545,
+      "end_frame": 550,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 18.54,
+      "end": 18.62,
+      "probability": 0.9944,
+      "start_frame": 556,
+      "end_frame": 559,
+      "is_strong": false
+    },
+    {
+      "word": "nobody",
+      "start": 18.62,
+      "end": 18.88,
+      "probability": 0.9739,
+      "start_frame": 559,
+      "end_frame": 566,
+      "is_strong": false
+    },
+    {
+      "word": "comes",
+      "start": 18.88,
+      "end": 19.12,
+      "probability": 0.9961,
+      "start_frame": 566,
+      "end_frame": 574,
+      "is_strong": false
+    },
+    {
+      "word": "back.",
+      "start": 19.12,
+      "end": 19.38,
+      "probability": 0.9997,
+      "start_frame": 574,
+      "end_frame": 581,
+      "is_strong": false
+    },
+    {
+      "word": "The",
+      "start": 19.78,
+      "end": 19.86,
+      "probability": 0.9857,
+      "start_frame": 593,
+      "end_frame": 596,
+      "is_strong": false
+    },
+    {
+      "word": "bell",
+      "start": 19.86,
+      "end": 20.04,
+      "probability": 0.9859,
+      "start_frame": 596,
+      "end_frame": 601,
+      "is_strong": false
+    },
+    {
+      "word": "rang",
+      "start": 20.04,
+      "end": 20.2,
+      "probability": 0.9985,
+      "start_frame": 601,
+      "end_frame": 606,
+      "is_strong": false
+    },
+    {
+      "word": "12",
+      "start": 20.2,
+      "end": 20.48,
+      "probability": 0.5845,
+      "start_frame": 606,
+      "end_frame": 614,
+      "is_strong": false
+    },
+    {
+      "word": "times.",
+      "start": 20.48,
+      "end": 20.76,
+      "probability": 0.9975,
+      "start_frame": 614,
+      "end_frame": 623,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 21.24,
+      "end": 21.32,
+      "probability": 0.994,
+      "start_frame": 637,
+      "end_frame": 640,
+      "is_strong": false
+    },
+    {
+      "word": "shut",
+      "start": 21.32,
+      "end": 21.44,
+      "probability": 0.9877,
+      "start_frame": 640,
+      "end_frame": 643,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 21.44,
+      "end": 21.62,
+      "probability": 0.999,
+      "start_frame": 643,
+      "end_frame": 649,
+      "is_strong": false
+    },
+    {
+      "word": "eyes",
+      "start": 21.62,
+      "end": 21.8,
+      "probability": 0.9978,
+      "start_frame": 649,
+      "end_frame": 654,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 21.8,
+      "end": 22.08,
+      "probability": 0.7124,
+      "start_frame": 654,
+      "end_frame": 662,
+      "is_strong": false
+    },
+    {
+      "word": "waited",
+      "start": 22.08,
+      "end": 22.28,
+      "probability": 0.9924,
+      "start_frame": 662,
+      "end_frame": 668,
+      "is_strong": false
+    },
+    {
+      "word": "to",
+      "start": 22.28,
+      "end": 22.42,
+      "probability": 0.994,
+      "start_frame": 668,
+      "end_frame": 673,
+      "is_strong": false
+    },
+    {
+      "word": "forget.",
+      "start": 22.42,
+      "end": 22.6,
+      "probability": 0.9952,
+      "start_frame": 673,
+      "end_frame": 678,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 23.08,
+      "end": 23.2,
+      "probability": 0.9968,
+      "start_frame": 692,
+      "end_frame": 696,
+      "is_strong": false
+    },
+    {
+      "word": "opened",
+      "start": 23.2,
+      "end": 23.38,
+      "probability": 0.991,
+      "start_frame": 696,
+      "end_frame": 701,
+      "is_strong": false
+    },
+    {
+      "word": "them,",
+      "start": 23.38,
+      "end": 23.54,
+      "probability": 0.8991,
+      "start_frame": 701,
+      "end_frame": 706,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 23.8,
+      "end": 23.86,
+      "probability": 0.9971,
+      "start_frame": 714,
+      "end_frame": 716,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 23.86,
+      "end": 23.94,
+      "probability": 0.9966,
+      "start_frame": 716,
+      "end_frame": 718,
+      "is_strong": false
+    },
+    {
+      "word": "still",
+      "start": 23.94,
+      "end": 24.16,
+      "probability": 0.938,
+      "start_frame": 718,
+      "end_frame": 725,
+      "is_strong": false
+    },
+    {
+      "word": "knew",
+      "start": 24.16,
+      "end": 24.32,
+      "probability": 0.9945,
+      "start_frame": 725,
+      "end_frame": 730,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 24.32,
+      "end": 24.46,
+      "probability": 0.9989,
+      "start_frame": 730,
+      "end_frame": 734,
+      "is_strong": false
+    },
+    {
+      "word": "name.",
+      "start": 24.46,
+      "end": 24.64,
+      "probability": 0.9995,
+      "start_frame": 734,
+      "end_frame": 739,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 25.02,
+      "end": 25.12,
+      "probability": 0.9969,
+      "start_frame": 751,
+      "end_frame": 754,
+      "is_strong": false
+    },
+    {
+      "word": "still",
+      "start": 25.12,
+      "end": 25.32,
+      "probability": 0.9779,
+      "start_frame": 754,
+      "end_frame": 760,
+      "is_strong": false
+    },
+    {
+      "word": "knew",
+      "start": 25.32,
+      "end": 25.48,
+      "probability": 0.9989,
+      "start_frame": 760,
+      "end_frame": 764,
+      "is_strong": false
+    },
+    {
+      "word": "about",
+      "start": 25.48,
+      "end": 25.62,
+      "probability": 0.9988,
+      "start_frame": 764,
+      "end_frame": 769,
+      "is_strong": false
+    },
+    {
+      "word": "the",
+      "start": 25.62,
+      "end": 25.74,
+      "probability": 0.9971,
+      "start_frame": 769,
+      "end_frame": 772,
+      "is_strong": false
+    },
+    {
+      "word": "five",
+      "start": 25.74,
+      "end": 25.9,
+      "probability": 0.977,
+      "start_frame": 772,
+      "end_frame": 777,
+      "is_strong": false
+    },
+    {
+      "word": "dollars.",
+      "start": 25.9,
+      "end": 26.18,
+      "probability": 0.9979,
+      "start_frame": 777,
+      "end_frame": 785,
+      "is_strong": true
+    },
+    {
+      "word": "I",
+      "start": 26.58,
+      "end": 26.66,
+      "probability": 0.9984,
+      "start_frame": 797,
+      "end_frame": 800,
+      "is_strong": false
+    },
+    {
+      "word": "remembered",
+      "start": 26.66,
+      "end": 26.92,
+      "probability": 0.9918,
+      "start_frame": 800,
+      "end_frame": 808,
+      "is_strong": true
+    },
+    {
+      "word": "everything.",
+      "start": 26.92,
+      "end": 27.3,
+      "probability": 0.9904,
+      "start_frame": 808,
+      "end_frame": 819,
+      "is_strong": true
+    },
+    {
+      "word": "A",
+      "start": 27.3,
+      "end": 27.94,
+      "probability": 0.2633,
+      "start_frame": 819,
+      "end_frame": 838,
+      "is_strong": true
+    },
+    {
+      "word": "man",
+      "start": 27.94,
+      "end": 28.08,
+      "probability": 0.9872,
+      "start_frame": 838,
+      "end_frame": 842,
+      "is_strong": false
+    },
+    {
+      "word": "not",
+      "start": 28.08,
+      "end": 28.3,
+      "probability": 0.6456,
+      "start_frame": 842,
+      "end_frame": 849,
+      "is_strong": false
+    },
+    {
+      "word": "held",
+      "start": 28.3,
+      "end": 28.74,
+      "probability": 0.269,
+      "start_frame": 849,
+      "end_frame": 862,
+      "is_strong": true
+    },
+    {
+      "word": "his",
+      "start": 28.74,
+      "end": 28.88,
+      "probability": 0.9966,
+      "start_frame": 862,
+      "end_frame": 866,
+      "is_strong": false
+    },
+    {
+      "word": "lantern",
+      "start": 28.88,
+      "end": 29.04,
+      "probability": 0.9388,
+      "start_frame": 866,
+      "end_frame": 871,
+      "is_strong": true
+    },
+    {
+      "word": "up",
+      "start": 29.04,
+      "end": 29.2,
+      "probability": 0.9819,
+      "start_frame": 871,
+      "end_frame": 876,
+      "is_strong": false
+    },
+    {
+      "word": "to",
+      "start": 29.2,
+      "end": 29.24,
+      "probability": 0.9888,
+      "start_frame": 876,
+      "end_frame": 877,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 29.24,
+      "end": 29.34,
+      "probability": 0.9894,
+      "start_frame": 877,
+      "end_frame": 880,
+      "is_strong": false
+    },
+    {
+      "word": "face",
+      "start": 29.34,
+      "end": 29.54,
+      "probability": 0.9991,
+      "start_frame": 880,
+      "end_frame": 886,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 29.54,
+      "end": 29.66,
+      "probability": 0.958,
+      "start_frame": 886,
+      "end_frame": 890,
+      "is_strong": false
+    },
+    {
+      "word": "said,",
+      "start": 29.66,
+      "end": 29.82,
+      "probability": 0.9988,
+      "start_frame": 890,
+      "end_frame": 895,
+      "is_strong": false
+    },
+    {
+      "word": "What's",
+      "start": 30.16,
+      "end": 30.32,
+      "probability": 0.5351,
+      "start_frame": 905,
+      "end_frame": 910,
+      "is_strong": false
+    },
+    {
+      "word": "your",
+      "start": 30.32,
+      "end": 30.38,
+      "probability": 0.979,
+      "start_frame": 910,
+      "end_frame": 911,
+      "is_strong": false
+    },
+    {
+      "word": "dog's",
+      "start": 30.38,
+      "end": 30.66,
+      "probability": 0.9427,
+      "start_frame": 911,
+      "end_frame": 920,
+      "is_strong": false
+    },
+    {
+      "word": "name,",
+      "start": 30.66,
+      "end": 30.74,
+      "probability": 0.9945,
+      "start_frame": 920,
+      "end_frame": 922,
+      "is_strong": false
+    },
+    {
+      "word": "son?",
+      "start": 30.86,
+      "end": 30.98,
+      "probability": 0.9812,
+      "start_frame": 926,
+      "end_frame": 929,
+      "is_strong": false
+    },
+    {
+      "word": "Biscuit",
+      "start": 31.46,
+      "end": 31.72,
+      "probability": 0.8093,
+      "start_frame": 944,
+      "end_frame": 952,
+      "is_strong": true
+    },
+    {
+      "word": "was",
+      "start": 31.72,
+      "end": 31.82,
+      "probability": 0.9786,
+      "start_frame": 952,
+      "end_frame": 955,
+      "is_strong": false
+    },
+    {
+      "word": "sitting",
+      "start": 31.82,
+      "end": 32.0,
+      "probability": 0.9479,
+      "start_frame": 955,
+      "end_frame": 960,
+      "is_strong": true
+    },
+    {
+      "word": "on",
+      "start": 32.0,
+      "end": 32.1,
+      "probability": 0.9969,
+      "start_frame": 960,
+      "end_frame": 963,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 32.1,
+      "end": 32.2,
+      "probability": 0.9968,
+      "start_frame": 963,
+      "end_frame": 966,
+      "is_strong": false
+    },
+    {
+      "word": "foot.",
+      "start": 32.2,
+      "end": 32.44,
+      "probability": 0.9896,
+      "start_frame": 966,
+      "end_frame": 973,
+      "is_strong": false
+    },
+    {
+      "word": "That",
+      "start": 32.82,
+      "end": 32.94,
+      "probability": 0.9901,
+      "start_frame": 985,
+      "end_frame": 988,
+      "is_strong": false
+    },
+    {
+      "word": "dog",
+      "start": 32.94,
+      "end": 33.14,
+      "probability": 0.9968,
+      "start_frame": 988,
+      "end_frame": 994,
+      "is_strong": false
+    },
+    {
+      "word": "has",
+      "start": 33.14,
+      "end": 33.28,
+      "probability": 0.8601,
+      "start_frame": 994,
+      "end_frame": 998,
+      "is_strong": false
+    },
+    {
+      "word": "slept",
+      "start": 33.28,
+      "end": 33.44,
+      "probability": 0.9817,
+      "start_frame": 998,
+      "end_frame": 1003,
+      "is_strong": false
+    },
+    {
+      "word": "on",
+      "start": 33.44,
+      "end": 33.56,
+      "probability": 0.996,
+      "start_frame": 1003,
+      "end_frame": 1007,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 33.56,
+      "end": 33.68,
+      "probability": 0.9986,
+      "start_frame": 1007,
+      "end_frame": 1010,
+      "is_strong": false
+    },
+    {
+      "word": "bed",
+      "start": 33.68,
+      "end": 33.82,
+      "probability": 0.9977,
+      "start_frame": 1010,
+      "end_frame": 1015,
+      "is_strong": false
+    },
+    {
+      "word": "for",
+      "start": 33.82,
+      "end": 33.98,
+      "probability": 0.9954,
+      "start_frame": 1015,
+      "end_frame": 1019,
+      "is_strong": false
+    },
+    {
+      "word": "nine",
+      "start": 33.98,
+      "end": 34.18,
+      "probability": 0.7985,
+      "start_frame": 1019,
+      "end_frame": 1025,
+      "is_strong": false
+    },
+    {
+      "word": "years,",
+      "start": 34.18,
+      "end": 34.5,
+      "probability": 0.9972,
+      "start_frame": 1025,
+      "end_frame": 1035,
+      "is_strong": true
+    },
+    {
+      "word": "and",
+      "start": 34.8,
+      "end": 34.84,
+      "probability": 0.7608,
+      "start_frame": 1044,
+      "end_frame": 1045,
+      "is_strong": false
+    },
+    {
+      "word": "I",
+      "start": 34.84,
+      "end": 34.94,
+      "probability": 0.9937,
+      "start_frame": 1045,
+      "end_frame": 1048,
+      "is_strong": false
+    },
+    {
+      "word": "looked",
+      "start": 34.94,
+      "end": 35.06,
+      "probability": 0.9886,
+      "start_frame": 1048,
+      "end_frame": 1052,
+      "is_strong": false
+    },
+    {
+      "word": "at",
+      "start": 35.06,
+      "end": 35.2,
+      "probability": 0.9705,
+      "start_frame": 1052,
+      "end_frame": 1056,
+      "is_strong": false
+    },
+    {
+      "word": "him",
+      "start": 35.2,
+      "end": 35.3,
+      "probability": 0.9659,
+      "start_frame": 1056,
+      "end_frame": 1059,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 35.3,
+      "end": 35.34,
+      "probability": 0.9834,
+      "start_frame": 1059,
+      "end_frame": 1060,
+      "is_strong": false
+    },
+    {
+      "word": "said,",
+      "start": 35.34,
+      "end": 35.5,
+      "probability": 0.9935,
+      "start_frame": 1060,
+      "end_frame": 1065,
+      "is_strong": false
+    },
+    {
+      "word": "Sir,",
+      "start": 35.84,
+      "end": 36.02,
+      "probability": 0.5663,
+      "start_frame": 1075,
+      "end_frame": 1081,
+      "is_strong": false
+    },
+    {
+      "word": "whose",
+      "start": 36.3,
+      "end": 36.4,
+      "probability": 0.4142,
+      "start_frame": 1089,
+      "end_frame": 1092,
+      "is_strong": false
+    },
+    {
+      "word": "dog",
+      "start": 36.4,
+      "end": 36.58,
+      "probability": 0.9989,
+      "start_frame": 1092,
+      "end_frame": 1097,
+      "is_strong": false
+    },
+    {
+      "word": "is",
+      "start": 36.58,
+      "end": 36.72,
+      "probability": 0.9986,
+      "start_frame": 1097,
+      "end_frame": 1102,
+      "is_strong": false
+    },
+    {
+      "word": "this?",
+      "start": 36.72,
+      "end": 36.82,
+      "probability": 0.9978,
+      "start_frame": 1102,
+      "end_frame": 1105,
+      "is_strong": false
+    },
+    {
+      "word": "Sorry,",
+      "start": 37.34,
+      "end": 37.54,
+      "probability": 0.9704,
+      "start_frame": 1120,
+      "end_frame": 1126,
+      "is_strong": false
+    },
+    {
+      "word": "Biscuit.",
+      "start": 37.62,
+      "end": 37.88,
+      "probability": 0.8908,
+      "start_frame": 1129,
+      "end_frame": 1136,
+      "is_strong": true
+    },
+    {
+      "word": "The",
+      "start": 38.24,
+      "end": 38.32,
+      "probability": 0.9815,
+      "start_frame": 1147,
+      "end_frame": 1150,
+      "is_strong": false
+    },
+    {
+      "word": "man",
+      "start": 38.32,
+      "end": 38.46,
+      "probability": 0.9962,
+      "start_frame": 1150,
+      "end_frame": 1154,
+      "is_strong": false
+    },
+    {
+      "word": "looked",
+      "start": 38.46,
+      "end": 38.6,
+      "probability": 0.9919,
+      "start_frame": 1154,
+      "end_frame": 1158,
+      "is_strong": false
+    },
+    {
+      "word": "out",
+      "start": 38.6,
+      "end": 38.74,
+      "probability": 0.6173,
+      "start_frame": 1158,
+      "end_frame": 1162,
+      "is_strong": false
+    },
+    {
+      "word": "at",
+      "start": 38.74,
+      "end": 38.82,
+      "probability": 0.9429,
+      "start_frame": 1162,
+      "end_frame": 1165,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 38.82,
+      "end": 38.94,
+      "probability": 0.9979,
+      "start_frame": 1165,
+      "end_frame": 1168,
+      "is_strong": false
+    },
+    {
+      "word": "arm,",
+      "start": 38.94,
+      "end": 39.12,
+      "probability": 0.9969,
+      "start_frame": 1168,
+      "end_frame": 1174,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 39.32,
+      "end": 39.36,
+      "probability": 0.988,
+      "start_frame": 1180,
+      "end_frame": 1181,
+      "is_strong": false
+    },
+    {
+      "word": "my",
+      "start": 39.36,
+      "end": 39.46,
+      "probability": 0.9978,
+      "start_frame": 1181,
+      "end_frame": 1184,
+      "is_strong": false
+    },
+    {
+      "word": "sleeve",
+      "start": 39.46,
+      "end": 39.66,
+      "probability": 0.8905,
+      "start_frame": 1184,
+      "end_frame": 1190,
+      "is_strong": false
+    },
+    {
+      "word": "was",
+      "start": 39.66,
+      "end": 39.82,
+      "probability": 0.999,
+      "start_frame": 1190,
+      "end_frame": 1195,
+      "is_strong": false
+    },
+    {
+      "word": "up.",
+      "start": 39.82,
+      "end": 39.94,
+      "probability": 0.9969,
+      "start_frame": 1195,
+      "end_frame": 1198,
+      "is_strong": false
+    },
+    {
+      "word": "Grandma",
+      "start": 40.32,
+      "end": 40.48,
+      "probability": 0.7651,
+      "start_frame": 1210,
+      "end_frame": 1214,
+      "is_strong": true
+    },
+    {
+      "word": "pulled",
+      "start": 40.48,
+      "end": 40.7,
+      "probability": 0.9842,
+      "start_frame": 1214,
+      "end_frame": 1221,
+      "is_strong": false
+    },
+    {
+      "word": "it",
+      "start": 40.7,
+      "end": 40.82,
+      "probability": 0.9957,
+      "start_frame": 1221,
+      "end_frame": 1225,
+      "is_strong": false
+    },
+    {
+      "word": "down",
+      "start": 40.82,
+      "end": 40.98,
+      "probability": 0.9972,
+      "start_frame": 1225,
+      "end_frame": 1229,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 40.98,
+      "end": 41.1,
+      "probability": 0.9058,
+      "start_frame": 1229,
+      "end_frame": 1233,
+      "is_strong": false
+    },
+    {
+      "word": "said,",
+      "start": 41.1,
+      "end": 41.26,
+      "probability": 0.9951,
+      "start_frame": 1233,
+      "end_frame": 1238,
+      "is_strong": false
+    },
+    {
+      "word": "Leave",
+      "start": 41.62,
+      "end": 41.76,
+      "probability": 0.6933,
+      "start_frame": 1249,
+      "end_frame": 1253,
+      "is_strong": false
+    },
+    {
+      "word": "him,",
+      "start": 41.76,
+      "end": 41.96,
+      "probability": 0.9957,
+      "start_frame": 1253,
+      "end_frame": 1259,
+      "is_strong": false
+    },
+    {
+      "word": "he's",
+      "start": 42.18,
+      "end": 42.34,
+      "probability": 0.9742,
+      "start_frame": 1265,
+      "end_frame": 1270,
+      "is_strong": false
+    },
+    {
+      "word": "tired.",
+      "start": 42.34,
+      "end": 42.58,
+      "probability": 0.9991,
+      "start_frame": 1270,
+      "end_frame": 1277,
+      "is_strong": false
+    },
+    {
+      "word": "He",
+      "start": 42.94,
+      "end": 43.02,
+      "probability": 0.9874,
+      "start_frame": 1288,
+      "end_frame": 1291,
+      "is_strong": false
+    },
+    {
+      "word": "doesn't",
+      "start": 43.02,
+      "end": 43.2,
+      "probability": 0.9979,
+      "start_frame": 1291,
+      "end_frame": 1296,
+      "is_strong": true
+    },
+    {
+      "word": "even",
+      "start": 43.2,
+      "end": 43.3,
+      "probability": 0.9921,
+      "start_frame": 1296,
+      "end_frame": 1299,
+      "is_strong": false
+    },
+    {
+      "word": "know",
+      "start": 43.3,
+      "end": 43.5,
+      "probability": 0.9985,
+      "start_frame": 1299,
+      "end_frame": 1305,
+      "is_strong": false
+    },
+    {
+      "word": "me.",
+      "start": 43.5,
+      "end": 43.66,
+      "probability": 0.9987,
+      "start_frame": 1305,
+      "end_frame": 1310,
+      "is_strong": false
+    },
+    {
+      "word": "She",
+      "start": 44.02,
+      "end": 44.14,
+      "probability": 0.9842,
+      "start_frame": 1321,
+      "end_frame": 1324,
+      "is_strong": false
+    },
+    {
+      "word": "shut",
+      "start": 44.14,
+      "end": 44.28,
+      "probability": 0.7873,
+      "start_frame": 1324,
+      "end_frame": 1328,
+      "is_strong": false
+    },
+    {
+      "word": "the",
+      "start": 44.28,
+      "end": 44.4,
+      "probability": 0.9978,
+      "start_frame": 1328,
+      "end_frame": 1332,
+      "is_strong": false
+    },
+    {
+      "word": "door",
+      "start": 44.4,
+      "end": 44.54,
+      "probability": 0.9989,
+      "start_frame": 1332,
+      "end_frame": 1336,
+      "is_strong": false
+    },
+    {
+      "word": "and",
+      "start": 44.54,
+      "end": 44.7,
+      "probability": 0.8531,
+      "start_frame": 1336,
+      "end_frame": 1341,
+      "is_strong": false
+    },
+    {
+      "word": "whispered,",
+      "start": 44.7,
+      "end": 45.04,
+      "probability": 0.9842,
+      "start_frame": 1341,
+      "end_frame": 1351,
+      "is_strong": true
+    },
+    {
+      "word": "You",
+      "start": 45.3,
+      "end": 45.42,
+      "probability": 0.5379,
+      "start_frame": 1359,
+      "end_frame": 1363,
+      "is_strong": false
+    },
+    {
+      "word": "blink",
+      "start": 45.42,
+      "end": 45.62,
+      "probability": 0.6947,
+      "start_frame": 1363,
+      "end_frame": 1369,
+      "is_strong": false
+    },
+    {
+      "word": "too",
+      "start": 45.62,
+      "end": 45.84,
+      "probability": 0.9515,
+      "start_frame": 1369,
+      "end_frame": 1375,
+      "is_strong": false
+    },
+    {
+      "word": "much.",
+      "start": 45.84,
+      "end": 46.06,
+      "probability": 0.9997,
+      "start_frame": 1375,
+      "end_frame": 1382,
+      "is_strong": false
+    },
+    {
+      "word": "I've",
+      "start": 46.42,
+      "end": 46.56,
+      "probability": 0.967,
+      "start_frame": 1393,
+      "end_frame": 1397,
+      "is_strong": false
+    },
+    {
+      "word": "been",
+      "start": 46.56,
+      "end": 46.64,
+      "probability": 0.9987,
+      "start_frame": 1397,
+      "end_frame": 1399,
+      "is_strong": false
+    },
+    {
+      "word": "pretending",
+      "start": 46.64,
+      "end": 46.94,
+      "probability": 0.9903,
+      "start_frame": 1399,
+      "end_frame": 1408,
+      "is_strong": true
+    },
+    {
+      "word": "for",
+      "start": 46.94,
+      "end": 47.18,
+      "probability": 0.9906,
+      "start_frame": 1408,
+      "end_frame": 1415,
+      "is_strong": false
+    },
+    {
+      "word": "sixty",
+      "start": 47.18,
+      "end": 47.44,
+      "probability": 0.5234,
+      "start_frame": 1415,
+      "end_frame": 1423,
+      "is_strong": false
+    },
+    {
+      "word": "years.",
+      "start": 47.44,
+      "end": 47.78,
+      "probability": 0.9965,
+      "start_frame": 1423,
+      "end_frame": 1433,
+      "is_strong": true
+    },
+    {
+      "word": "I'll",
+      "start": 48.2,
+      "end": 48.32,
+      "probability": 0.9923,
+      "start_frame": 1446,
+      "end_frame": 1450,
+      "is_strong": false
+    },
+    {
+      "word": "teach",
+      "start": 48.32,
+      "end": 48.46,
+      "probability": 0.997,
+      "start_frame": 1450,
+      "end_frame": 1454,
+      "is_strong": false
+    },
+    {
+      "word": "you.",
+      "start": 48.46,
+      "end": 48.7,
+      "probability": 0.9958,
+      "start_frame": 1454,
+      "end_frame": 1461,
+      "is_strong": false
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "text": "In this town, you forget everything the night you turned 12.",
+      "start": 0.0,
+      "end": 2.16,
+      "words": [
+        {
+          "word": "In",
+          "start": 0.0,
+          "end": 0.16,
+          "probability": 0.7187,
+          "start_frame": 0,
+          "end_frame": 5,
+          "is_strong": false
+        },
+        {
+          "word": "this",
+          "start": 0.16,
+          "end": 0.28,
+          "probability": 0.9521,
+          "start_frame": 5,
+          "end_frame": 8,
+          "is_strong": false
+        },
+        {
+          "word": "town,",
+          "start": 0.28,
+          "end": 0.46,
+          "probability": 0.9916,
+          "start_frame": 8,
+          "end_frame": 14,
+          "is_strong": false
+        },
+        {
+          "word": "you",
+          "start": 0.78,
+          "end": 0.86,
+          "probability": 0.9826,
+          "start_frame": 23,
+          "end_frame": 26,
+          "is_strong": false
+        },
+        {
+          "word": "forget",
+          "start": 0.86,
+          "end": 1.04,
+          "probability": 0.9923,
+          "start_frame": 26,
+          "end_frame": 31,
+          "is_strong": false
+        },
+        {
+          "word": "everything",
+          "start": 1.04,
+          "end": 1.46,
+          "probability": 0.9711,
+          "start_frame": 31,
+          "end_frame": 44,
+          "is_strong": true
+        },
+        {
+          "word": "the",
+          "start": 1.46,
+          "end": 1.6,
+          "probability": 0.5,
+          "start_frame": 44,
+          "end_frame": 48,
+          "is_strong": false
+        },
+        {
+          "word": "night",
+          "start": 1.6,
+          "end": 1.7,
+          "probability": 0.9894,
+          "start_frame": 48,
+          "end_frame": 51,
+          "is_strong": false
+        },
+        {
+          "word": "you",
+          "start": 1.7,
+          "end": 1.82,
+          "probability": 0.9979,
+          "start_frame": 51,
+          "end_frame": 55,
+          "is_strong": false
+        },
+        {
+          "word": "turned",
+          "start": 1.82,
+          "end": 1.94,
+          "probability": 0.6745,
+          "start_frame": 55,
+          "end_frame": 58,
+          "is_strong": false
+        },
+        {
+          "word": "12.",
+          "start": 1.94,
+          "end": 2.16,
+          "probability": 0.8398,
+          "start_frame": 58,
+          "end_frame": 65,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 0,
+      "end_frame": 65
+    },
+    {
+      "id": 1,
+      "text": "I turned 12 at midnight.",
+      "start": 2.56,
+      "end": 3.48,
+      "words": [
+        {
+          "word": "I",
+          "start": 2.56,
+          "end": 2.78,
+          "probability": 0.9838,
+          "start_frame": 77,
+          "end_frame": 83,
+          "is_strong": false
+        },
+        {
+          "word": "turned",
+          "start": 2.78,
+          "end": 2.88,
+          "probability": 0.9754,
+          "start_frame": 83,
+          "end_frame": 86,
+          "is_strong": false
+        },
+        {
+          "word": "12",
+          "start": 2.88,
+          "end": 3.12,
+          "probability": 0.8979,
+          "start_frame": 86,
+          "end_frame": 94,
+          "is_strong": false
+        },
+        {
+          "word": "at",
+          "start": 3.12,
+          "end": 3.28,
+          "probability": 0.9868,
+          "start_frame": 94,
+          "end_frame": 98,
+          "is_strong": false
+        },
+        {
+          "word": "midnight.",
+          "start": 3.28,
+          "end": 3.48,
+          "probability": 0.9987,
+          "start_frame": 98,
+          "end_frame": 104,
+          "is_strong": true
+        }
+      ],
+      "start_frame": 77,
+      "end_frame": 104
+    },
+    {
+      "id": 2,
+      "text": "My best friend Gus turned 12 on Monday, and on Tuesday, he shook my hand and asked me my name.",
+      "start": 3.88,
+      "end": 7.52,
+      "words": [
+        {
+          "word": "My",
+          "start": 3.88,
+          "end": 4.06,
+          "probability": 0.9889,
+          "start_frame": 116,
+          "end_frame": 122,
+          "is_strong": false
+        },
+        {
+          "word": "best",
+          "start": 4.06,
+          "end": 4.2,
+          "probability": 0.9947,
+          "start_frame": 122,
+          "end_frame": 126,
+          "is_strong": false
+        },
+        {
+          "word": "friend",
+          "start": 4.2,
+          "end": 4.34,
+          "probability": 0.9924,
+          "start_frame": 126,
+          "end_frame": 130,
+          "is_strong": false
+        },
+        {
+          "word": "Gus",
+          "start": 4.34,
+          "end": 4.54,
+          "probability": 0.9044,
+          "start_frame": 130,
+          "end_frame": 136,
+          "is_strong": false
+        },
+        {
+          "word": "turned",
+          "start": 4.54,
+          "end": 4.74,
+          "probability": 0.9901,
+          "start_frame": 136,
+          "end_frame": 142,
+          "is_strong": false
+        },
+        {
+          "word": "12",
+          "start": 4.74,
+          "end": 4.92,
+          "probability": 0.9574,
+          "start_frame": 142,
+          "end_frame": 148,
+          "is_strong": false
+        },
+        {
+          "word": "on",
+          "start": 4.92,
+          "end": 5.08,
+          "probability": 0.9959,
+          "start_frame": 148,
+          "end_frame": 152,
+          "is_strong": false
+        },
+        {
+          "word": "Monday,",
+          "start": 5.08,
+          "end": 5.32,
+          "probability": 0.9962,
+          "start_frame": 152,
+          "end_frame": 160,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 5.56,
+          "end": 5.64,
+          "probability": 0.9757,
+          "start_frame": 167,
+          "end_frame": 169,
+          "is_strong": false
+        },
+        {
+          "word": "on",
+          "start": 5.64,
+          "end": 5.7,
+          "probability": 0.9962,
+          "start_frame": 169,
+          "end_frame": 171,
+          "is_strong": false
+        },
+        {
+          "word": "Tuesday,",
+          "start": 5.7,
+          "end": 6.0,
+          "probability": 0.9954,
+          "start_frame": 171,
+          "end_frame": 180,
+          "is_strong": true
+        },
+        {
+          "word": "he",
+          "start": 6.24,
+          "end": 6.3,
+          "probability": 0.9948,
+          "start_frame": 187,
+          "end_frame": 189,
+          "is_strong": false
+        },
+        {
+          "word": "shook",
+          "start": 6.3,
+          "end": 6.42,
+          "probability": 0.9838,
+          "start_frame": 189,
+          "end_frame": 193,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 6.42,
+          "end": 6.56,
+          "probability": 0.9991,
+          "start_frame": 193,
+          "end_frame": 197,
+          "is_strong": false
+        },
+        {
+          "word": "hand",
+          "start": 6.56,
+          "end": 6.76,
+          "probability": 0.9893,
+          "start_frame": 197,
+          "end_frame": 203,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 6.76,
+          "end": 6.94,
+          "probability": 0.9571,
+          "start_frame": 203,
+          "end_frame": 208,
+          "is_strong": false
+        },
+        {
+          "word": "asked",
+          "start": 6.94,
+          "end": 7.14,
+          "probability": 0.9921,
+          "start_frame": 208,
+          "end_frame": 214,
+          "is_strong": false
+        },
+        {
+          "word": "me",
+          "start": 7.14,
+          "end": 7.22,
+          "probability": 0.9936,
+          "start_frame": 214,
+          "end_frame": 217,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 7.22,
+          "end": 7.34,
+          "probability": 0.9931,
+          "start_frame": 217,
+          "end_frame": 220,
+          "is_strong": false
+        },
+        {
+          "word": "name.",
+          "start": 7.34,
+          "end": 7.52,
+          "probability": 0.9994,
+          "start_frame": 220,
+          "end_frame": 226,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 116,
+      "end_frame": 226
+    },
+    {
+      "id": 3,
+      "text": "Guys, that man owes me five dollars.",
+      "start": 7.88,
+      "end": 9.46,
+      "words": [
+        {
+          "word": "Guys,",
+          "start": 7.88,
+          "end": 8.1,
+          "probability": 0.595,
+          "start_frame": 236,
+          "end_frame": 243,
+          "is_strong": false
+        },
+        {
+          "word": "that",
+          "start": 8.4,
+          "end": 8.5,
+          "probability": 0.9759,
+          "start_frame": 252,
+          "end_frame": 255,
+          "is_strong": false
+        },
+        {
+          "word": "man",
+          "start": 8.5,
+          "end": 8.66,
+          "probability": 0.9961,
+          "start_frame": 255,
+          "end_frame": 260,
+          "is_strong": false
+        },
+        {
+          "word": "owes",
+          "start": 8.66,
+          "end": 8.8,
+          "probability": 0.992,
+          "start_frame": 260,
+          "end_frame": 264,
+          "is_strong": false
+        },
+        {
+          "word": "me",
+          "start": 8.8,
+          "end": 8.92,
+          "probability": 0.9993,
+          "start_frame": 264,
+          "end_frame": 268,
+          "is_strong": false
+        },
+        {
+          "word": "five",
+          "start": 8.92,
+          "end": 9.18,
+          "probability": 0.4093,
+          "start_frame": 268,
+          "end_frame": 275,
+          "is_strong": false
+        },
+        {
+          "word": "dollars.",
+          "start": 9.18,
+          "end": 9.46,
+          "probability": 0.9894,
+          "start_frame": 275,
+          "end_frame": 284,
+          "is_strong": true
+        }
+      ],
+      "start_frame": 236,
+      "end_frame": 284
+    },
+    {
+      "id": 4,
+      "text": "So I took a marker and wrote my dog's name on my arm.",
+      "start": 9.84,
+      "end": 11.68,
+      "words": [
+        {
+          "word": "So",
+          "start": 9.84,
+          "end": 10.04,
+          "probability": 0.986,
+          "start_frame": 295,
+          "end_frame": 301,
+          "is_strong": false
+        },
+        {
+          "word": "I",
+          "start": 10.04,
+          "end": 10.1,
+          "probability": 0.9362,
+          "start_frame": 301,
+          "end_frame": 303,
+          "is_strong": false
+        },
+        {
+          "word": "took",
+          "start": 10.1,
+          "end": 10.18,
+          "probability": 0.9985,
+          "start_frame": 303,
+          "end_frame": 305,
+          "is_strong": false
+        },
+        {
+          "word": "a",
+          "start": 10.18,
+          "end": 10.3,
+          "probability": 0.9745,
+          "start_frame": 305,
+          "end_frame": 309,
+          "is_strong": false
+        },
+        {
+          "word": "marker",
+          "start": 10.3,
+          "end": 10.46,
+          "probability": 0.9702,
+          "start_frame": 309,
+          "end_frame": 314,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 10.46,
+          "end": 10.7,
+          "probability": 0.9363,
+          "start_frame": 314,
+          "end_frame": 321,
+          "is_strong": false
+        },
+        {
+          "word": "wrote",
+          "start": 10.7,
+          "end": 10.78,
+          "probability": 0.9927,
+          "start_frame": 321,
+          "end_frame": 323,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 10.78,
+          "end": 10.92,
+          "probability": 0.9984,
+          "start_frame": 323,
+          "end_frame": 328,
+          "is_strong": false
+        },
+        {
+          "word": "dog's",
+          "start": 10.92,
+          "end": 11.2,
+          "probability": 0.8609,
+          "start_frame": 328,
+          "end_frame": 336,
+          "is_strong": false
+        },
+        {
+          "word": "name",
+          "start": 11.2,
+          "end": 11.3,
+          "probability": 0.9994,
+          "start_frame": 336,
+          "end_frame": 339,
+          "is_strong": false
+        },
+        {
+          "word": "on",
+          "start": 11.3,
+          "end": 11.42,
+          "probability": 0.9967,
+          "start_frame": 339,
+          "end_frame": 343,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 11.42,
+          "end": 11.54,
+          "probability": 0.9978,
+          "start_frame": 343,
+          "end_frame": 346,
+          "is_strong": false
+        },
+        {
+          "word": "arm.",
+          "start": 11.54,
+          "end": 11.68,
+          "probability": 0.7784,
+          "start_frame": 346,
+          "end_frame": 350,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 295,
+      "end_frame": 350
+    },
+    {
+      "id": 5,
+      "text": "Biscuit, tongue laugh, it was the only plan I had.",
+      "start": 12.06,
+      "end": 14.08,
+      "words": [
+        {
+          "word": "Biscuit,",
+          "start": 12.06,
+          "end": 12.3,
+          "probability": 0.9063,
+          "start_frame": 362,
+          "end_frame": 369,
+          "is_strong": true
+        },
+        {
+          "word": "tongue",
+          "start": 12.64,
+          "end": 12.82,
+          "probability": 0.8493,
+          "start_frame": 379,
+          "end_frame": 385,
+          "is_strong": false
+        },
+        {
+          "word": "laugh,",
+          "start": 12.82,
+          "end": 13.02,
+          "probability": 0.3097,
+          "start_frame": 385,
+          "end_frame": 391,
+          "is_strong": false
+        },
+        {
+          "word": "it",
+          "start": 13.26,
+          "end": 13.32,
+          "probability": 0.973,
+          "start_frame": 398,
+          "end_frame": 400,
+          "is_strong": false
+        },
+        {
+          "word": "was",
+          "start": 13.32,
+          "end": 13.4,
+          "probability": 0.9982,
+          "start_frame": 400,
+          "end_frame": 402,
+          "is_strong": false
+        },
+        {
+          "word": "the",
+          "start": 13.4,
+          "end": 13.48,
+          "probability": 0.9935,
+          "start_frame": 402,
+          "end_frame": 404,
+          "is_strong": false
+        },
+        {
+          "word": "only",
+          "start": 13.48,
+          "end": 13.58,
+          "probability": 0.9992,
+          "start_frame": 404,
+          "end_frame": 407,
+          "is_strong": false
+        },
+        {
+          "word": "plan",
+          "start": 13.58,
+          "end": 13.74,
+          "probability": 0.8875,
+          "start_frame": 407,
+          "end_frame": 412,
+          "is_strong": false
+        },
+        {
+          "word": "I",
+          "start": 13.74,
+          "end": 13.88,
+          "probability": 0.9899,
+          "start_frame": 412,
+          "end_frame": 416,
+          "is_strong": false
+        },
+        {
+          "word": "had.",
+          "start": 13.88,
+          "end": 14.08,
+          "probability": 0.9987,
+          "start_frame": 416,
+          "end_frame": 422,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 362,
+      "end_frame": 422
+    },
+    {
+      "id": 6,
+      "text": "At 11.55, the lantern man came down our street.",
+      "start": 14.5,
+      "end": 16.52,
+      "words": [
+        {
+          "word": "At",
+          "start": 14.5,
+          "end": 14.62,
+          "probability": 0.9878,
+          "start_frame": 435,
+          "end_frame": 439,
+          "is_strong": false
+        },
+        {
+          "word": "11",
+          "start": 14.62,
+          "end": 14.74,
+          "probability": 0.8559,
+          "start_frame": 439,
+          "end_frame": 442,
+          "is_strong": false
+        },
+        {
+          "word": ".55,",
+          "start": 14.74,
+          "end": 15.18,
+          "probability": 0.7169,
+          "start_frame": 442,
+          "end_frame": 455,
+          "is_strong": true
+        },
+        {
+          "word": "the",
+          "start": 15.5,
+          "end": 15.54,
+          "probability": 0.9873,
+          "start_frame": 465,
+          "end_frame": 466,
+          "is_strong": false
+        },
+        {
+          "word": "lantern",
+          "start": 15.54,
+          "end": 15.74,
+          "probability": 0.5667,
+          "start_frame": 466,
+          "end_frame": 472,
+          "is_strong": true
+        },
+        {
+          "word": "man",
+          "start": 15.74,
+          "end": 15.9,
+          "probability": 0.3102,
+          "start_frame": 472,
+          "end_frame": 477,
+          "is_strong": false
+        },
+        {
+          "word": "came",
+          "start": 15.9,
+          "end": 16.06,
+          "probability": 0.997,
+          "start_frame": 477,
+          "end_frame": 482,
+          "is_strong": false
+        },
+        {
+          "word": "down",
+          "start": 16.06,
+          "end": 16.22,
+          "probability": 0.9974,
+          "start_frame": 482,
+          "end_frame": 487,
+          "is_strong": false
+        },
+        {
+          "word": "our",
+          "start": 16.22,
+          "end": 16.32,
+          "probability": 0.9909,
+          "start_frame": 487,
+          "end_frame": 490,
+          "is_strong": false
+        },
+        {
+          "word": "street.",
+          "start": 16.32,
+          "end": 16.52,
+          "probability": 0.9917,
+          "start_frame": 490,
+          "end_frame": 496,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 435,
+      "end_frame": 496
+    },
+    {
+      "id": 7,
+      "text": "If you still remember, you leave with them, and nobody comes back.",
+      "start": 16.92,
+      "end": 19.38,
+      "words": [
+        {
+          "word": "If",
+          "start": 16.92,
+          "end": 17.0,
+          "probability": 0.9892,
+          "start_frame": 508,
+          "end_frame": 510,
+          "is_strong": false
+        },
+        {
+          "word": "you",
+          "start": 17.0,
+          "end": 17.08,
+          "probability": 0.9974,
+          "start_frame": 510,
+          "end_frame": 512,
+          "is_strong": false
+        },
+        {
+          "word": "still",
+          "start": 17.08,
+          "end": 17.2,
+          "probability": 0.9956,
+          "start_frame": 512,
+          "end_frame": 516,
+          "is_strong": false
+        },
+        {
+          "word": "remember,",
+          "start": 17.2,
+          "end": 17.48,
+          "probability": 0.9987,
+          "start_frame": 516,
+          "end_frame": 524,
+          "is_strong": true
+        },
+        {
+          "word": "you",
+          "start": 17.76,
+          "end": 17.82,
+          "probability": 0.9964,
+          "start_frame": 533,
+          "end_frame": 535,
+          "is_strong": false
+        },
+        {
+          "word": "leave",
+          "start": 17.82,
+          "end": 17.96,
+          "probability": 0.9745,
+          "start_frame": 535,
+          "end_frame": 539,
+          "is_strong": false
+        },
+        {
+          "word": "with",
+          "start": 17.96,
+          "end": 18.16,
+          "probability": 0.9988,
+          "start_frame": 539,
+          "end_frame": 545,
+          "is_strong": false
+        },
+        {
+          "word": "them,",
+          "start": 18.16,
+          "end": 18.34,
+          "probability": 0.8743,
+          "start_frame": 545,
+          "end_frame": 550,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 18.54,
+          "end": 18.62,
+          "probability": 0.9944,
+          "start_frame": 556,
+          "end_frame": 559,
+          "is_strong": false
+        },
+        {
+          "word": "nobody",
+          "start": 18.62,
+          "end": 18.88,
+          "probability": 0.9739,
+          "start_frame": 559,
+          "end_frame": 566,
+          "is_strong": false
+        },
+        {
+          "word": "comes",
+          "start": 18.88,
+          "end": 19.12,
+          "probability": 0.9961,
+          "start_frame": 566,
+          "end_frame": 574,
+          "is_strong": false
+        },
+        {
+          "word": "back.",
+          "start": 19.12,
+          "end": 19.38,
+          "probability": 0.9997,
+          "start_frame": 574,
+          "end_frame": 581,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 508,
+      "end_frame": 581
+    },
+    {
+      "id": 8,
+      "text": "The bell rang 12 times.",
+      "start": 19.78,
+      "end": 20.76,
+      "words": [
+        {
+          "word": "The",
+          "start": 19.78,
+          "end": 19.86,
+          "probability": 0.9857,
+          "start_frame": 593,
+          "end_frame": 596,
+          "is_strong": false
+        },
+        {
+          "word": "bell",
+          "start": 19.86,
+          "end": 20.04,
+          "probability": 0.9859,
+          "start_frame": 596,
+          "end_frame": 601,
+          "is_strong": false
+        },
+        {
+          "word": "rang",
+          "start": 20.04,
+          "end": 20.2,
+          "probability": 0.9985,
+          "start_frame": 601,
+          "end_frame": 606,
+          "is_strong": false
+        },
+        {
+          "word": "12",
+          "start": 20.2,
+          "end": 20.48,
+          "probability": 0.5845,
+          "start_frame": 606,
+          "end_frame": 614,
+          "is_strong": false
+        },
+        {
+          "word": "times.",
+          "start": 20.48,
+          "end": 20.76,
+          "probability": 0.9975,
+          "start_frame": 614,
+          "end_frame": 623,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 593,
+      "end_frame": 623
+    },
+    {
+      "id": 9,
+      "text": "I shut my eyes and waited to forget.",
+      "start": 21.24,
+      "end": 22.6,
+      "words": [
+        {
+          "word": "I",
+          "start": 21.24,
+          "end": 21.32,
+          "probability": 0.994,
+          "start_frame": 637,
+          "end_frame": 640,
+          "is_strong": false
+        },
+        {
+          "word": "shut",
+          "start": 21.32,
+          "end": 21.44,
+          "probability": 0.9877,
+          "start_frame": 640,
+          "end_frame": 643,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 21.44,
+          "end": 21.62,
+          "probability": 0.999,
+          "start_frame": 643,
+          "end_frame": 649,
+          "is_strong": false
+        },
+        {
+          "word": "eyes",
+          "start": 21.62,
+          "end": 21.8,
+          "probability": 0.9978,
+          "start_frame": 649,
+          "end_frame": 654,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 21.8,
+          "end": 22.08,
+          "probability": 0.7124,
+          "start_frame": 654,
+          "end_frame": 662,
+          "is_strong": false
+        },
+        {
+          "word": "waited",
+          "start": 22.08,
+          "end": 22.28,
+          "probability": 0.9924,
+          "start_frame": 662,
+          "end_frame": 668,
+          "is_strong": false
+        },
+        {
+          "word": "to",
+          "start": 22.28,
+          "end": 22.42,
+          "probability": 0.994,
+          "start_frame": 668,
+          "end_frame": 673,
+          "is_strong": false
+        },
+        {
+          "word": "forget.",
+          "start": 22.42,
+          "end": 22.6,
+          "probability": 0.9952,
+          "start_frame": 673,
+          "end_frame": 678,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 637,
+      "end_frame": 678
+    },
+    {
+      "id": 10,
+      "text": "I opened them, and I still knew my name.",
+      "start": 23.08,
+      "end": 24.64,
+      "words": [
+        {
+          "word": "I",
+          "start": 23.08,
+          "end": 23.2,
+          "probability": 0.9968,
+          "start_frame": 692,
+          "end_frame": 696,
+          "is_strong": false
+        },
+        {
+          "word": "opened",
+          "start": 23.2,
+          "end": 23.38,
+          "probability": 0.991,
+          "start_frame": 696,
+          "end_frame": 701,
+          "is_strong": false
+        },
+        {
+          "word": "them,",
+          "start": 23.38,
+          "end": 23.54,
+          "probability": 0.8991,
+          "start_frame": 701,
+          "end_frame": 706,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 23.8,
+          "end": 23.86,
+          "probability": 0.9971,
+          "start_frame": 714,
+          "end_frame": 716,
+          "is_strong": false
+        },
+        {
+          "word": "I",
+          "start": 23.86,
+          "end": 23.94,
+          "probability": 0.9966,
+          "start_frame": 716,
+          "end_frame": 718,
+          "is_strong": false
+        },
+        {
+          "word": "still",
+          "start": 23.94,
+          "end": 24.16,
+          "probability": 0.938,
+          "start_frame": 718,
+          "end_frame": 725,
+          "is_strong": false
+        },
+        {
+          "word": "knew",
+          "start": 24.16,
+          "end": 24.32,
+          "probability": 0.9945,
+          "start_frame": 725,
+          "end_frame": 730,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 24.32,
+          "end": 24.46,
+          "probability": 0.9989,
+          "start_frame": 730,
+          "end_frame": 734,
+          "is_strong": false
+        },
+        {
+          "word": "name.",
+          "start": 24.46,
+          "end": 24.64,
+          "probability": 0.9995,
+          "start_frame": 734,
+          "end_frame": 739,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 692,
+      "end_frame": 739
+    },
+    {
+      "id": 11,
+      "text": "I still knew about the five dollars.",
+      "start": 25.02,
+      "end": 26.18,
+      "words": [
+        {
+          "word": "I",
+          "start": 25.02,
+          "end": 25.12,
+          "probability": 0.9969,
+          "start_frame": 751,
+          "end_frame": 754,
+          "is_strong": false
+        },
+        {
+          "word": "still",
+          "start": 25.12,
+          "end": 25.32,
+          "probability": 0.9779,
+          "start_frame": 754,
+          "end_frame": 760,
+          "is_strong": false
+        },
+        {
+          "word": "knew",
+          "start": 25.32,
+          "end": 25.48,
+          "probability": 0.9989,
+          "start_frame": 760,
+          "end_frame": 764,
+          "is_strong": false
+        },
+        {
+          "word": "about",
+          "start": 25.48,
+          "end": 25.62,
+          "probability": 0.9988,
+          "start_frame": 764,
+          "end_frame": 769,
+          "is_strong": false
+        },
+        {
+          "word": "the",
+          "start": 25.62,
+          "end": 25.74,
+          "probability": 0.9971,
+          "start_frame": 769,
+          "end_frame": 772,
+          "is_strong": false
+        },
+        {
+          "word": "five",
+          "start": 25.74,
+          "end": 25.9,
+          "probability": 0.977,
+          "start_frame": 772,
+          "end_frame": 777,
+          "is_strong": false
+        },
+        {
+          "word": "dollars.",
+          "start": 25.9,
+          "end": 26.18,
+          "probability": 0.9979,
+          "start_frame": 777,
+          "end_frame": 785,
+          "is_strong": true
+        }
+      ],
+      "start_frame": 751,
+      "end_frame": 785
+    },
+    {
+      "id": 12,
+      "text": "I remembered everything.",
+      "start": 26.58,
+      "end": 27.3,
+      "words": [
+        {
+          "word": "I",
+          "start": 26.58,
+          "end": 26.66,
+          "probability": 0.9984,
+          "start_frame": 797,
+          "end_frame": 800,
+          "is_strong": false
+        },
+        {
+          "word": "remembered",
+          "start": 26.66,
+          "end": 26.92,
+          "probability": 0.9918,
+          "start_frame": 800,
+          "end_frame": 808,
+          "is_strong": true
+        },
+        {
+          "word": "everything.",
+          "start": 26.92,
+          "end": 27.3,
+          "probability": 0.9904,
+          "start_frame": 808,
+          "end_frame": 819,
+          "is_strong": true
+        }
+      ],
+      "start_frame": 797,
+      "end_frame": 819
+    },
+    {
+      "id": 13,
+      "text": "A man not held his lantern up to my face and said,",
+      "start": 27.3,
+      "end": 29.82,
+      "words": [
+        {
+          "word": "A",
+          "start": 27.3,
+          "end": 27.94,
+          "probability": 0.2633,
+          "start_frame": 819,
+          "end_frame": 838,
+          "is_strong": true
+        },
+        {
+          "word": "man",
+          "start": 27.94,
+          "end": 28.08,
+          "probability": 0.9872,
+          "start_frame": 838,
+          "end_frame": 842,
+          "is_strong": false
+        },
+        {
+          "word": "not",
+          "start": 28.08,
+          "end": 28.3,
+          "probability": 0.6456,
+          "start_frame": 842,
+          "end_frame": 849,
+          "is_strong": false
+        },
+        {
+          "word": "held",
+          "start": 28.3,
+          "end": 28.74,
+          "probability": 0.269,
+          "start_frame": 849,
+          "end_frame": 862,
+          "is_strong": true
+        },
+        {
+          "word": "his",
+          "start": 28.74,
+          "end": 28.88,
+          "probability": 0.9966,
+          "start_frame": 862,
+          "end_frame": 866,
+          "is_strong": false
+        },
+        {
+          "word": "lantern",
+          "start": 28.88,
+          "end": 29.04,
+          "probability": 0.9388,
+          "start_frame": 866,
+          "end_frame": 871,
+          "is_strong": true
+        },
+        {
+          "word": "up",
+          "start": 29.04,
+          "end": 29.2,
+          "probability": 0.9819,
+          "start_frame": 871,
+          "end_frame": 876,
+          "is_strong": false
+        },
+        {
+          "word": "to",
+          "start": 29.2,
+          "end": 29.24,
+          "probability": 0.9888,
+          "start_frame": 876,
+          "end_frame": 877,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 29.24,
+          "end": 29.34,
+          "probability": 0.9894,
+          "start_frame": 877,
+          "end_frame": 880,
+          "is_strong": false
+        },
+        {
+          "word": "face",
+          "start": 29.34,
+          "end": 29.54,
+          "probability": 0.9991,
+          "start_frame": 880,
+          "end_frame": 886,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 29.54,
+          "end": 29.66,
+          "probability": 0.958,
+          "start_frame": 886,
+          "end_frame": 890,
+          "is_strong": false
+        },
+        {
+          "word": "said,",
+          "start": 29.66,
+          "end": 29.82,
+          "probability": 0.9988,
+          "start_frame": 890,
+          "end_frame": 895,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 819,
+      "end_frame": 895
+    },
+    {
+      "id": 14,
+      "text": "What's your dog's name, son?",
+      "start": 30.16,
+      "end": 30.98,
+      "words": [
+        {
+          "word": "What's",
+          "start": 30.16,
+          "end": 30.32,
+          "probability": 0.5351,
+          "start_frame": 905,
+          "end_frame": 910,
+          "is_strong": false
+        },
+        {
+          "word": "your",
+          "start": 30.32,
+          "end": 30.38,
+          "probability": 0.979,
+          "start_frame": 910,
+          "end_frame": 911,
+          "is_strong": false
+        },
+        {
+          "word": "dog's",
+          "start": 30.38,
+          "end": 30.66,
+          "probability": 0.9427,
+          "start_frame": 911,
+          "end_frame": 920,
+          "is_strong": false
+        },
+        {
+          "word": "name,",
+          "start": 30.66,
+          "end": 30.74,
+          "probability": 0.9945,
+          "start_frame": 920,
+          "end_frame": 922,
+          "is_strong": false
+        },
+        {
+          "word": "son?",
+          "start": 30.86,
+          "end": 30.98,
+          "probability": 0.9812,
+          "start_frame": 926,
+          "end_frame": 929,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 905,
+      "end_frame": 929
+    },
+    {
+      "id": 15,
+      "text": "Biscuit was sitting on my foot.",
+      "start": 31.46,
+      "end": 32.44,
+      "words": [
+        {
+          "word": "Biscuit",
+          "start": 31.46,
+          "end": 31.72,
+          "probability": 0.8093,
+          "start_frame": 944,
+          "end_frame": 952,
+          "is_strong": true
+        },
+        {
+          "word": "was",
+          "start": 31.72,
+          "end": 31.82,
+          "probability": 0.9786,
+          "start_frame": 952,
+          "end_frame": 955,
+          "is_strong": false
+        },
+        {
+          "word": "sitting",
+          "start": 31.82,
+          "end": 32.0,
+          "probability": 0.9479,
+          "start_frame": 955,
+          "end_frame": 960,
+          "is_strong": true
+        },
+        {
+          "word": "on",
+          "start": 32.0,
+          "end": 32.1,
+          "probability": 0.9969,
+          "start_frame": 960,
+          "end_frame": 963,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 32.1,
+          "end": 32.2,
+          "probability": 0.9968,
+          "start_frame": 963,
+          "end_frame": 966,
+          "is_strong": false
+        },
+        {
+          "word": "foot.",
+          "start": 32.2,
+          "end": 32.44,
+          "probability": 0.9896,
+          "start_frame": 966,
+          "end_frame": 973,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 944,
+      "end_frame": 973
+    },
+    {
+      "id": 16,
+      "text": "That dog has slept on my bed for nine years, and I looked at him and said,",
+      "start": 32.82,
+      "end": 35.5,
+      "words": [
+        {
+          "word": "That",
+          "start": 32.82,
+          "end": 32.94,
+          "probability": 0.9901,
+          "start_frame": 985,
+          "end_frame": 988,
+          "is_strong": false
+        },
+        {
+          "word": "dog",
+          "start": 32.94,
+          "end": 33.14,
+          "probability": 0.9968,
+          "start_frame": 988,
+          "end_frame": 994,
+          "is_strong": false
+        },
+        {
+          "word": "has",
+          "start": 33.14,
+          "end": 33.28,
+          "probability": 0.8601,
+          "start_frame": 994,
+          "end_frame": 998,
+          "is_strong": false
+        },
+        {
+          "word": "slept",
+          "start": 33.28,
+          "end": 33.44,
+          "probability": 0.9817,
+          "start_frame": 998,
+          "end_frame": 1003,
+          "is_strong": false
+        },
+        {
+          "word": "on",
+          "start": 33.44,
+          "end": 33.56,
+          "probability": 0.996,
+          "start_frame": 1003,
+          "end_frame": 1007,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 33.56,
+          "end": 33.68,
+          "probability": 0.9986,
+          "start_frame": 1007,
+          "end_frame": 1010,
+          "is_strong": false
+        },
+        {
+          "word": "bed",
+          "start": 33.68,
+          "end": 33.82,
+          "probability": 0.9977,
+          "start_frame": 1010,
+          "end_frame": 1015,
+          "is_strong": false
+        },
+        {
+          "word": "for",
+          "start": 33.82,
+          "end": 33.98,
+          "probability": 0.9954,
+          "start_frame": 1015,
+          "end_frame": 1019,
+          "is_strong": false
+        },
+        {
+          "word": "nine",
+          "start": 33.98,
+          "end": 34.18,
+          "probability": 0.7985,
+          "start_frame": 1019,
+          "end_frame": 1025,
+          "is_strong": false
+        },
+        {
+          "word": "years,",
+          "start": 34.18,
+          "end": 34.5,
+          "probability": 0.9972,
+          "start_frame": 1025,
+          "end_frame": 1035,
+          "is_strong": true
+        },
+        {
+          "word": "and",
+          "start": 34.8,
+          "end": 34.84,
+          "probability": 0.7608,
+          "start_frame": 1044,
+          "end_frame": 1045,
+          "is_strong": false
+        },
+        {
+          "word": "I",
+          "start": 34.84,
+          "end": 34.94,
+          "probability": 0.9937,
+          "start_frame": 1045,
+          "end_frame": 1048,
+          "is_strong": false
+        },
+        {
+          "word": "looked",
+          "start": 34.94,
+          "end": 35.06,
+          "probability": 0.9886,
+          "start_frame": 1048,
+          "end_frame": 1052,
+          "is_strong": false
+        },
+        {
+          "word": "at",
+          "start": 35.06,
+          "end": 35.2,
+          "probability": 0.9705,
+          "start_frame": 1052,
+          "end_frame": 1056,
+          "is_strong": false
+        },
+        {
+          "word": "him",
+          "start": 35.2,
+          "end": 35.3,
+          "probability": 0.9659,
+          "start_frame": 1056,
+          "end_frame": 1059,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 35.3,
+          "end": 35.34,
+          "probability": 0.9834,
+          "start_frame": 1059,
+          "end_frame": 1060,
+          "is_strong": false
+        },
+        {
+          "word": "said,",
+          "start": 35.34,
+          "end": 35.5,
+          "probability": 0.9935,
+          "start_frame": 1060,
+          "end_frame": 1065,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 985,
+      "end_frame": 1065
+    },
+    {
+      "id": 17,
+      "text": "Sir, whose dog is this?",
+      "start": 35.84,
+      "end": 36.82,
+      "words": [
+        {
+          "word": "Sir,",
+          "start": 35.84,
+          "end": 36.02,
+          "probability": 0.5663,
+          "start_frame": 1075,
+          "end_frame": 1081,
+          "is_strong": false
+        },
+        {
+          "word": "whose",
+          "start": 36.3,
+          "end": 36.4,
+          "probability": 0.4142,
+          "start_frame": 1089,
+          "end_frame": 1092,
+          "is_strong": false
+        },
+        {
+          "word": "dog",
+          "start": 36.4,
+          "end": 36.58,
+          "probability": 0.9989,
+          "start_frame": 1092,
+          "end_frame": 1097,
+          "is_strong": false
+        },
+        {
+          "word": "is",
+          "start": 36.58,
+          "end": 36.72,
+          "probability": 0.9986,
+          "start_frame": 1097,
+          "end_frame": 1102,
+          "is_strong": false
+        },
+        {
+          "word": "this?",
+          "start": 36.72,
+          "end": 36.82,
+          "probability": 0.9978,
+          "start_frame": 1102,
+          "end_frame": 1105,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 1075,
+      "end_frame": 1105
+    },
+    {
+      "id": 18,
+      "text": "Sorry, Biscuit.",
+      "start": 37.34,
+      "end": 37.88,
+      "words": [
+        {
+          "word": "Sorry,",
+          "start": 37.34,
+          "end": 37.54,
+          "probability": 0.9704,
+          "start_frame": 1120,
+          "end_frame": 1126,
+          "is_strong": false
+        },
+        {
+          "word": "Biscuit.",
+          "start": 37.62,
+          "end": 37.88,
+          "probability": 0.8908,
+          "start_frame": 1129,
+          "end_frame": 1136,
+          "is_strong": true
+        }
+      ],
+      "start_frame": 1120,
+      "end_frame": 1136
+    },
+    {
+      "id": 19,
+      "text": "The man looked out at my arm, and my sleeve was up.",
+      "start": 38.24,
+      "end": 39.94,
+      "words": [
+        {
+          "word": "The",
+          "start": 38.24,
+          "end": 38.32,
+          "probability": 0.9815,
+          "start_frame": 1147,
+          "end_frame": 1150,
+          "is_strong": false
+        },
+        {
+          "word": "man",
+          "start": 38.32,
+          "end": 38.46,
+          "probability": 0.9962,
+          "start_frame": 1150,
+          "end_frame": 1154,
+          "is_strong": false
+        },
+        {
+          "word": "looked",
+          "start": 38.46,
+          "end": 38.6,
+          "probability": 0.9919,
+          "start_frame": 1154,
+          "end_frame": 1158,
+          "is_strong": false
+        },
+        {
+          "word": "out",
+          "start": 38.6,
+          "end": 38.74,
+          "probability": 0.6173,
+          "start_frame": 1158,
+          "end_frame": 1162,
+          "is_strong": false
+        },
+        {
+          "word": "at",
+          "start": 38.74,
+          "end": 38.82,
+          "probability": 0.9429,
+          "start_frame": 1162,
+          "end_frame": 1165,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 38.82,
+          "end": 38.94,
+          "probability": 0.9979,
+          "start_frame": 1165,
+          "end_frame": 1168,
+          "is_strong": false
+        },
+        {
+          "word": "arm,",
+          "start": 38.94,
+          "end": 39.12,
+          "probability": 0.9969,
+          "start_frame": 1168,
+          "end_frame": 1174,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 39.32,
+          "end": 39.36,
+          "probability": 0.988,
+          "start_frame": 1180,
+          "end_frame": 1181,
+          "is_strong": false
+        },
+        {
+          "word": "my",
+          "start": 39.36,
+          "end": 39.46,
+          "probability": 0.9978,
+          "start_frame": 1181,
+          "end_frame": 1184,
+          "is_strong": false
+        },
+        {
+          "word": "sleeve",
+          "start": 39.46,
+          "end": 39.66,
+          "probability": 0.8905,
+          "start_frame": 1184,
+          "end_frame": 1190,
+          "is_strong": false
+        },
+        {
+          "word": "was",
+          "start": 39.66,
+          "end": 39.82,
+          "probability": 0.999,
+          "start_frame": 1190,
+          "end_frame": 1195,
+          "is_strong": false
+        },
+        {
+          "word": "up.",
+          "start": 39.82,
+          "end": 39.94,
+          "probability": 0.9969,
+          "start_frame": 1195,
+          "end_frame": 1198,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 1147,
+      "end_frame": 1198
+    },
+    {
+      "id": 20,
+      "text": "Grandma pulled it down and said,",
+      "start": 40.32,
+      "end": 41.26,
+      "words": [
+        {
+          "word": "Grandma",
+          "start": 40.32,
+          "end": 40.48,
+          "probability": 0.7651,
+          "start_frame": 1210,
+          "end_frame": 1214,
+          "is_strong": true
+        },
+        {
+          "word": "pulled",
+          "start": 40.48,
+          "end": 40.7,
+          "probability": 0.9842,
+          "start_frame": 1214,
+          "end_frame": 1221,
+          "is_strong": false
+        },
+        {
+          "word": "it",
+          "start": 40.7,
+          "end": 40.82,
+          "probability": 0.9957,
+          "start_frame": 1221,
+          "end_frame": 1225,
+          "is_strong": false
+        },
+        {
+          "word": "down",
+          "start": 40.82,
+          "end": 40.98,
+          "probability": 0.9972,
+          "start_frame": 1225,
+          "end_frame": 1229,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 40.98,
+          "end": 41.1,
+          "probability": 0.9058,
+          "start_frame": 1229,
+          "end_frame": 1233,
+          "is_strong": false
+        },
+        {
+          "word": "said,",
+          "start": 41.1,
+          "end": 41.26,
+          "probability": 0.9951,
+          "start_frame": 1233,
+          "end_frame": 1238,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 1210,
+      "end_frame": 1238
+    },
+    {
+      "id": 21,
+      "text": "Leave him, he's tired.",
+      "start": 41.62,
+      "end": 42.58,
+      "words": [
+        {
+          "word": "Leave",
+          "start": 41.62,
+          "end": 41.76,
+          "probability": 0.6933,
+          "start_frame": 1249,
+          "end_frame": 1253,
+          "is_strong": false
+        },
+        {
+          "word": "him,",
+          "start": 41.76,
+          "end": 41.96,
+          "probability": 0.9957,
+          "start_frame": 1253,
+          "end_frame": 1259,
+          "is_strong": false
+        },
+        {
+          "word": "he's",
+          "start": 42.18,
+          "end": 42.34,
+          "probability": 0.9742,
+          "start_frame": 1265,
+          "end_frame": 1270,
+          "is_strong": false
+        },
+        {
+          "word": "tired.",
+          "start": 42.34,
+          "end": 42.58,
+          "probability": 0.9991,
+          "start_frame": 1270,
+          "end_frame": 1277,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 1249,
+      "end_frame": 1277
+    },
+    {
+      "id": 22,
+      "text": "He doesn't even know me.",
+      "start": 42.94,
+      "end": 43.66,
+      "words": [
+        {
+          "word": "He",
+          "start": 42.94,
+          "end": 43.02,
+          "probability": 0.9874,
+          "start_frame": 1288,
+          "end_frame": 1291,
+          "is_strong": false
+        },
+        {
+          "word": "doesn't",
+          "start": 43.02,
+          "end": 43.2,
+          "probability": 0.9979,
+          "start_frame": 1291,
+          "end_frame": 1296,
+          "is_strong": true
+        },
+        {
+          "word": "even",
+          "start": 43.2,
+          "end": 43.3,
+          "probability": 0.9921,
+          "start_frame": 1296,
+          "end_frame": 1299,
+          "is_strong": false
+        },
+        {
+          "word": "know",
+          "start": 43.3,
+          "end": 43.5,
+          "probability": 0.9985,
+          "start_frame": 1299,
+          "end_frame": 1305,
+          "is_strong": false
+        },
+        {
+          "word": "me.",
+          "start": 43.5,
+          "end": 43.66,
+          "probability": 0.9987,
+          "start_frame": 1305,
+          "end_frame": 1310,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 1288,
+      "end_frame": 1310
+    },
+    {
+      "id": 23,
+      "text": "She shut the door and whispered,",
+      "start": 44.02,
+      "end": 45.04,
+      "words": [
+        {
+          "word": "She",
+          "start": 44.02,
+          "end": 44.14,
+          "probability": 0.9842,
+          "start_frame": 1321,
+          "end_frame": 1324,
+          "is_strong": false
+        },
+        {
+          "word": "shut",
+          "start": 44.14,
+          "end": 44.28,
+          "probability": 0.7873,
+          "start_frame": 1324,
+          "end_frame": 1328,
+          "is_strong": false
+        },
+        {
+          "word": "the",
+          "start": 44.28,
+          "end": 44.4,
+          "probability": 0.9978,
+          "start_frame": 1328,
+          "end_frame": 1332,
+          "is_strong": false
+        },
+        {
+          "word": "door",
+          "start": 44.4,
+          "end": 44.54,
+          "probability": 0.9989,
+          "start_frame": 1332,
+          "end_frame": 1336,
+          "is_strong": false
+        },
+        {
+          "word": "and",
+          "start": 44.54,
+          "end": 44.7,
+          "probability": 0.8531,
+          "start_frame": 1336,
+          "end_frame": 1341,
+          "is_strong": false
+        },
+        {
+          "word": "whispered,",
+          "start": 44.7,
+          "end": 45.04,
+          "probability": 0.9842,
+          "start_frame": 1341,
+          "end_frame": 1351,
+          "is_strong": true
+        }
+      ],
+      "start_frame": 1321,
+      "end_frame": 1351
+    },
+    {
+      "id": 24,
+      "text": "You blink too much.",
+      "start": 45.3,
+      "end": 46.06,
+      "words": [
+        {
+          "word": "You",
+          "start": 45.3,
+          "end": 45.42,
+          "probability": 0.5379,
+          "start_frame": 1359,
+          "end_frame": 1363,
+          "is_strong": false
+        },
+        {
+          "word": "blink",
+          "start": 45.42,
+          "end": 45.62,
+          "probability": 0.6947,
+          "start_frame": 1363,
+          "end_frame": 1369,
+          "is_strong": false
+        },
+        {
+          "word": "too",
+          "start": 45.62,
+          "end": 45.84,
+          "probability": 0.9515,
+          "start_frame": 1369,
+          "end_frame": 1375,
+          "is_strong": false
+        },
+        {
+          "word": "much.",
+          "start": 45.84,
+          "end": 46.06,
+          "probability": 0.9997,
+          "start_frame": 1375,
+          "end_frame": 1382,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 1359,
+      "end_frame": 1382
+    },
+    {
+      "id": 25,
+      "text": "I've been pretending for sixty years.",
+      "start": 46.42,
+      "end": 47.78,
+      "words": [
+        {
+          "word": "I've",
+          "start": 46.42,
+          "end": 46.56,
+          "probability": 0.967,
+          "start_frame": 1393,
+          "end_frame": 1397,
+          "is_strong": false
+        },
+        {
+          "word": "been",
+          "start": 46.56,
+          "end": 46.64,
+          "probability": 0.9987,
+          "start_frame": 1397,
+          "end_frame": 1399,
+          "is_strong": false
+        },
+        {
+          "word": "pretending",
+          "start": 46.64,
+          "end": 46.94,
+          "probability": 0.9903,
+          "start_frame": 1399,
+          "end_frame": 1408,
+          "is_strong": true
+        },
+        {
+          "word": "for",
+          "start": 46.94,
+          "end": 47.18,
+          "probability": 0.9906,
+          "start_frame": 1408,
+          "end_frame": 1415,
+          "is_strong": false
+        },
+        {
+          "word": "sixty",
+          "start": 47.18,
+          "end": 47.44,
+          "probability": 0.5234,
+          "start_frame": 1415,
+          "end_frame": 1423,
+          "is_strong": false
+        },
+        {
+          "word": "years.",
+          "start": 47.44,
+          "end": 47.78,
+          "probability": 0.9965,
+          "start_frame": 1423,
+          "end_frame": 1433,
+          "is_strong": true
+        }
+      ],
+      "start_frame": 1393,
+      "end_frame": 1433
+    },
+    {
+      "id": 26,
+      "text": "I'll teach you.",
+      "start": 48.2,
+      "end": 48.7,
+      "words": [
+        {
+          "word": "I'll",
+          "start": 48.2,
+          "end": 48.32,
+          "probability": 0.9923,
+          "start_frame": 1446,
+          "end_frame": 1450,
+          "is_strong": false
+        },
+        {
+          "word": "teach",
+          "start": 48.32,
+          "end": 48.46,
+          "probability": 0.997,
+          "start_frame": 1450,
+          "end_frame": 1454,
+          "is_strong": false
+        },
+        {
+          "word": "you.",
+          "start": 48.46,
+          "end": 48.7,
+          "probability": 0.9958,
+          "start_frame": 1454,
+          "end_frame": 1461,
+          "is_strong": false
+        }
+      ],
+      "start_frame": 1446,
+      "end_frame": 1461
+    }
+  ]
+}
