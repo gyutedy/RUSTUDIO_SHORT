@@ -5,9 +5,12 @@
     "Workspace": { "$className": "Workspace" },
     "Lighting": { "$className": "Lighting" },
     "StarterGui": { "$className": "StarterGui" },
-    "ServerScriptService": {
-      "$className": "ServerScriptService",
-      "Director": { "$path": "src/Director.luau" }
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Director": { "$path": "src/Director.client.luau" }
+      }
     },
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",

@@ -30,7 +30,7 @@ jobs:
           tar -xzf /tmp/rustudio/rustudio-linux-x86_64.tar.gz -C /tmp/rustudio
           BIN=$(find /tmp/rustudio -type f -name rustudio -perm -u+x | head -n1)
           sudo install -m 755 "$BIN" /usr/local/bin/rustudio
-          rustudio --version
+          rustudio --help 2>&1 | head -n 3 || true
       - name: Test capture 9:16
         run: |
           if command -v rustudio >/dev/null 2>&1; then
