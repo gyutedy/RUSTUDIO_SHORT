@@ -1904,11 +1904,7 @@ function Town.build()
     Lighting.Ambient = Color3.fromRGB(120, 130, 160)
     Lighting.OutdoorAmbient = Color3.fromRGB(150, 160, 190)
     Lighting.Brightness = 2.4
-    local sun = Instance.new("DirectionalLight")
-    sun.Name = "KeyLight"
-    sun.Color = Color3.fromRGB(255, 243, 218)
-    sun.Brightness = 2.1
-    sun.Parent = Lighting
+    Lighting.ColorShift_Top = Color3.fromRGB(255, 243, 218)
 
     return root
 end
