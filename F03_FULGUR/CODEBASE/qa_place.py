@@ -30,9 +30,13 @@ def main():
         print(checked.stderr.strip()[:400])
 
     preview = out.parent / "qa_preview.png"
-    run(["rhr", "preview", str(place), "--device", "phone", "--out", str(preview)])
+    res = run(["rhr", "scene", str(place), "--view", "iso", "--out", str(preview)], check=False)
+    if res.returncode != 0:
+        print((res.stdout or "")[-800:])
+        print((res.stderr or "")[-800:])
+        raise SystemExit(f"rhr scene failed ({res.returncode})")
     if not preview.exists():
-        raise SystemExit("rhr preview produced no image")
+        raise SystemExit("rhr scene produced no image")
 
     if shutil.which("ffmpeg"):
         subprocess.run(
