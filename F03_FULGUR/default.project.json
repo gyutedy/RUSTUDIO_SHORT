@@ -15,7 +15,6 @@
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
       "Town": { "$path": "src/Town.luau" },
-      "Cast": { "$path": "src/Cast.luau" },
       "Generated": {
         "$className": "Folder",
         "timing": { "$path": "src/generated/timing.luau" },
