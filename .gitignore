@@ -13,3 +13,6 @@ __pycache__/
 !**/.gitkeep
 F03_FULGUR/OUT/chunks/
 F04_MACHINA/OUT/chunks/
+.tmp/
+studio_content/
+studio_content.tar.gz

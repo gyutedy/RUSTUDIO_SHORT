@@ -1,0 +1,47 @@
+name: STUDIO CONTENT — Figer le contenu Roblox sur Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag de la Release"
+        required: false
+        default: 'studio-content'
+
+concurrency:
+  group: rustudio-studio-content
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer rustudio
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download --repo rustudio-org/rustudio --dir /tmp/rustudio --pattern 'rustudio-linux-x86_64.tar.gz' --clobber
+          tar -xzf /tmp/rustudio/rustudio-linux-x86_64.tar.gz -C /tmp/rustudio
+          BIN=$(find /tmp/rustudio -type f -name rustudio -perm -u+x | head -n1)
+          sudo install -m 755 "$BIN" /usr/local/bin/rustudio
+      - name: Télécharger le contenu Studio une fois
+        env:
+          RUSTUDIO_STUDIO_DOWNLOAD_DIR: ${{ github.workspace }}/studio_content
+          RUSTUDIO_NO_DIALOG: '1'
+        run: |
+          rustudio --install-studio-content
+          cat studio_content/.rustudio-studio-version
+          du -sh studio_content
+      - name: Archiver
+        run: tar -czf studio_content.tar.gz studio_content
+      - name: Publier sur la Release
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.tag }}"
+          gh release delete "$TAG" --yes || true
+          gh release create "$TAG" studio_content.tar.gz --title "Studio content (figé)" --notes "Contenu intégré Roblox récupéré une fois depuis setup.rbxcdn.com via rustudio --install-studio-content. Utilisé en CI via RUSTUDIO_STUDIO_DIR + RUSTUDIO_NO_STUDIO_FETCH=1."
