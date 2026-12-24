@@ -26,14 +26,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: |
-          gh release download --repo rustudio-org/rustudio --dir /tmp/rustudio --pattern '*linux*' --clobber || true
+          gh release download --repo rustudio-org/rustudio --dir /tmp/rustudio --pattern 'rustudio-linux-x86_64.tar.gz' --clobber
+          tar -xzf /tmp/rustudio/rustudio-linux-x86_64.tar.gz -C /tmp/rustudio
           BIN=$(find /tmp/rustudio -type f -name rustudio -perm -u+x | head -n1)
-          if [ -n "$BIN" ]; then
-            sudo install -m 755 "$BIN" /usr/local/bin/rustudio
-          else
-            echo "[warn] binaire rustudio absent — mesure de vitesse impossible"
-          fi
-          rustudio --version || true
+          sudo install -m 755 "$BIN" /usr/local/bin/rustudio
+          rustudio --version
       - name: Test capture 9:16
         run: |
           if command -v rustudio >/dev/null 2>&1; then

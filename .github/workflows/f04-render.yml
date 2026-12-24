@@ -31,19 +31,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: |
-          gh release download --repo rustudio-org/rustudio --dir /tmp/rustudio --pattern '*linux*' --clobber || true
-          if compgen -G "/tmp/rustudio/*.tar.gz" > /dev/null; then
-            tar -xzf /tmp/rustudio/*.tar.gz -C /tmp/rustudio
-          elif compgen -G "/tmp/rustudio/*.zip" > /dev/null; then
-            unzip -o /tmp/rustudio/*.zip -d /tmp/rustudio
-          fi
+          gh release download --repo rustudio-org/rustudio --dir /tmp/rustudio --pattern 'rustudio-linux-x86_64.tar.gz' --clobber
+          tar -xzf /tmp/rustudio/rustudio-linux-x86_64.tar.gz -C /tmp/rustudio
           BIN=$(find /tmp/rustudio -type f -name rustudio -perm -u+x | head -n1)
-          if [ -n "$BIN" ]; then
-            sudo install -m 755 "$BIN" /usr/local/bin/rustudio
-          else
-            cargo install --locked --path /tmp/rustudio 2>/dev/null || echo "[warn] rustudio non installé"
-          fi
-          rustudio --version || true
+          sudo install -m 755 "$BIN" /usr/local/bin/rustudio
+          rustudio --version
       - name: Capturer les frames
         env:
           RUSTUDIO_DETERMINISTIC: '1'
