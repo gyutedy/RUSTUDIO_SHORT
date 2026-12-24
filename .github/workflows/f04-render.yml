@@ -40,7 +40,7 @@ jobs:
         env:
           RUSTUDIO_DETERMINISTIC: '1'
           RUSTUDIO_MCP_TOKEN: ${{ secrets.RUSTUDIO_MCP_TOKEN || 'rustudio-local' }}
-        run: python F04_MACHINA/CODEBASE/render.py --launch
+        run: python F04_MACHINA/CODEBASE/render.py
       - name: Assembler le MP4
         run: python F04_MACHINA/CODEBASE/mux.py
       - name: Validation
