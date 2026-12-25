@@ -47,8 +47,8 @@ def build(timing, qa=None):
         ang = (math.pi / 4 - i * 0.24) % (2 * math.pi)
         r = float(ov.get('radius', radius)) * 1.15
         cam = ov.get('camera') or {
-            'position': [round(math.cos(ang) * r, 4), round(math.sin(ang) * r, 4), round(9.0 + (i % 3) * 0.8, 4)],
-            'look_at': [0.0, 0.0, 1.2],
+            'position': [round(math.cos(ang) * r, 4), round(math.sin(ang) * r, 4), round(6.5 + (i % 3) * 0.6, 4)],
+            'look_at': [0.0, 0.0, 1.0],
         }
         shots.append({
             'at': round(t0, 4),

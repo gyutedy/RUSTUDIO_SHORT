@@ -143,6 +143,8 @@ def append_rig(path):
             bpy.context.scene.collection.children.link(coll)
     objs = [o for c in dst.collections if c for o in c.all_objects]
     for o in objs:
+        if o.parent is None:
+            o.scale = (0.4, 0.4, 0.4)
         if o.type == 'MESH':
             key = o.name.lower().replace(' ', '')
             col = NOOB.get(key)
