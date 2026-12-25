@@ -84,6 +84,16 @@ def log_bounds(label, objs):
         print(f"[bounds] {label}: min={tuple(round(v,2) for v in mn)} max={tuple(round(v,2) for v in mx)} size={tuple(round(v,2) for v in (mx-mn))}", flush=True)
 
 
+def solid_material(name, color):
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    mat.diffuse_color = color
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get('Principled BSDF')
+    if bsdf:
+        bsdf.inputs['Base Color'].default_value = color
+    return mat
+
+
 def sync_diffuse_colors():
     """Workbench reads material.diffuse_color; copy from Principled BSDF base color."""
     for mat in bpy.data.materials:
@@ -109,17 +119,6 @@ def import_glb(path):
     bpy.ops.import_scene.gltf(filepath=str(path))
     objs = [o for o in bpy.data.objects if o not in before]
     sync_diffuse_colors()
-    # Flat bas-relief decors (XY plane, thin Z) -> stand up as a street backdrop
-    pts = [o.matrix_world @ Vector(c) for o in objs if o.type == 'MESH' for c in o.bound_box]
-    if pts:
-        mn = Vector((min(p[i] for p in pts) for i in range(3)))
-        mx = Vector((max(p[i] for p in pts) for i in range(3)))
-        size = mx - mn
-        if size.z < 1.0 and size.x > 4.0 and size.y > 4.0:
-            for o in objs:
-                if o.parent is None:
-                    o.rotation_euler.x += math.radians(90)
-            bpy.context.view_layer.update()
     ground_decor(objs)
     log_bounds(path.name, objs)
     return objs
@@ -143,18 +142,14 @@ def append_rig(path):
         if coll and coll.name not in bpy.context.scene.collection.children:
             bpy.context.scene.collection.children.link(coll)
     objs = [o for c in dst.collections if c for o in c.all_objects]
-    # Rotate only root objects (armature / top-level) from Y-up to Z-up
     for o in objs:
-        if o.parent is None:
-            o.rotation_euler = (math.radians(90), 0.0, 0.0)
         if o.type == 'MESH':
             key = o.name.lower().replace(' ', '')
             col = NOOB.get(key)
             if col:
-                o.color = col
-                for m in o.data.materials:
-                    if m:
-                        m.diffuse_color = col
+                mat = solid_material('Noob_' + key, col)
+                o.data.materials.clear()
+                o.data.materials.append(mat)
             if 'man head' in key or 'woman head' in key:
                 o.hide_render = True
                 o.hide_viewport = True
@@ -190,7 +185,7 @@ def ground_decor(objs):
     for o in objs:
         if o.parent is None:
             o.location.x -= cx
-            o.location.y -= cy + 9.0  # stand backdrop behind the character
+            o.location.y -= cy
             o.location.z -= mn.z
     bpy.context.view_layer.update()
 
