@@ -91,6 +91,7 @@ def import_glb(path):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
     objs = [o for o in bpy.data.objects if o not in before]
+    ground_decor(objs)
     log_bounds(path.name, objs)
     return objs
 
@@ -102,6 +103,11 @@ def append_rig(path):
         if coll and coll.name not in bpy.context.scene.collection.children:
             bpy.context.scene.collection.children.link(coll)
     objs = [o for c in dst.collections if c for o in c.all_objects]
+    # Roblox Starter Rigs are Y-up; Blender is Z-up. Rotate root objects -90 deg around X.
+    for o in objs:
+        if o.parent is None:
+            o.rotation_euler = (math.radians(-90), 0.0, 0.0)
+    bpy.context.view_layer.update()
     log_bounds(path.name, objs)
     return objs
 
@@ -118,6 +124,30 @@ def face_material(name):
     tex.image = bpy.data.images.load(str(p), check_existing=True)
     nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
     return mat
+
+
+def ground_decor(objs):
+    """Center decor on XY and rest its lowest point on Z=0, once per decor."""
+    from mathutils import Vector
+    pts = [o.matrix_world @ Vector(c) for o in objs if o.type == 'MESH' for c in o.bound_box]
+    if not pts:
+        return
+    mn = Vector((min(p[i] for p in pts) for i in range(3)))
+    mx = Vector((max(p[i] for p in pts) for i in range(3)))
+    cx, cy = (mn.x + mx.x) / 2, (mn.y + mx.y) / 2
+    for o in objs:
+        if o.parent is None:
+            o.location.x -= cx
+            o.location.y -= cy
+            o.location.z -= mn.z
+    bpy.context.view_layer.update()
+
+
+def rig_ground_offset(objs):
+    """Return Z offset that rests the rig's feet on Z=0."""
+    from mathutils import Vector
+    pts = [o.matrix_world @ Vector(c) for o in objs if o.type == 'MESH' for c in o.bound_box]
+    return Vector((0.0, 0.0, -min(p.z for p in pts))) if pts else Vector((0, 0, 0))
 
 
 def pose_char(objs, pose, t):
@@ -169,6 +199,7 @@ def main():
     decor_cache = {}
     rig_cache = {}
     face_cache = {}
+    rig_offset = {}
     obj_cache = {}
     cur_decor = cur_rig = cur_face = None
 
@@ -194,6 +225,7 @@ def main():
             obj_cache['rig'] = rig_cache[rname]
             for o in obj_cache['rig']:
                 o.hide_render = False
+            rig_offset[rname] = rig_ground_offset(obj_cache['rig'])
             cur_rig = rname
         if fname != cur_face:
             mat = face_cache.setdefault(fname, face_material(fname))
@@ -206,7 +238,7 @@ def main():
         cp = shot.get('character_pos') or [0.0, 0.0, 0.0]
         for o in obj_cache.get('rig', []):
             if o.parent is None:
-                o.location = Vector(cp)
+                o.location = Vector(cp) + rig_offset.get(rname, Vector((0, 0, 0)))
         pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps)
         c = shot['camera']
         cam.location = Vector(c['position'])
