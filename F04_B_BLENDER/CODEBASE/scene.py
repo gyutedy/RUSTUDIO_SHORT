@@ -50,6 +50,8 @@ def scene_setup():
         sh.show_shadows = True
         sh.show_cavity = True
         sh.studio_light = 'paint.sl'
+        sh.background_type = 'VIEWPORT'
+        sh.background_color = (0.45, 0.72, 0.95)
     sc.render.resolution_x, sc.render.resolution_y = W, H
     sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = 'PNG'
@@ -72,10 +74,25 @@ def scene_setup():
     return sc, cam
 
 
+def log_bounds(label, objs):
+    from mathutils import Vector
+    pts = []
+    for o in objs:
+        if o.type == 'MESH':
+            for c in o.bound_box:
+                pts.append(o.matrix_world @ Vector(c))
+    if pts:
+        mn = Vector((min(p[i] for p in pts) for i in range(3)))
+        mx = Vector((max(p[i] for p in pts) for i in range(3)))
+        print(f"[bounds] {label}: min={tuple(round(v,2) for v in mn)} max={tuple(round(v,2) for v in mx)} size={tuple(round(v,2) for v in (mx-mn))}", flush=True)
+
+
 def import_glb(path):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
-    return [o for o in bpy.data.objects if o not in before]
+    objs = [o for o in bpy.data.objects if o not in before]
+    log_bounds(path.name, objs)
+    return objs
 
 
 def append_rig(path):
@@ -84,7 +101,9 @@ def append_rig(path):
     for coll in dst.collections:
         if coll and coll.name not in bpy.context.scene.collection.children:
             bpy.context.scene.collection.children.link(coll)
-    return [o for c in dst.collections if c for o in c.all_objects]
+    objs = [o for c in dst.collections if c for o in c.all_objects]
+    log_bounds(path.name, objs)
+    return objs
 
 
 def face_material(name):
