@@ -120,13 +120,10 @@ def append_rig(path):
         if coll and coll.name not in bpy.context.scene.collection.children:
             bpy.context.scene.collection.children.link(coll)
     objs = [o for c in dst.collections if c for o in c.all_objects]
-    # Roblox Starter Rigs are Y-up; Blender is Z-up. Rotate +90 deg around X (head up).
+    print('[rig] collections:', [c.name for c in dst.collections if c], flush=True)
     for o in objs:
-        if o.parent is None:
-            o.rotation_euler = (math.radians(90), 0.0, 0.0)
-    sync_diffuse_colors()
-    bpy.context.view_layer.update()
-    log_bounds(path.name, objs)
+        if o.type == 'MESH':
+            log_bounds('  mesh:' + o.name, [o])
     return objs
 
 
