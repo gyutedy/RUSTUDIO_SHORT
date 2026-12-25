@@ -44,10 +44,10 @@ def build(timing, qa=None):
         ov = overrides.get(i, {})
         decor = ov.get('decor') or (DECOR_ORDER[min(i, len(DECOR_ORDER) - 1)] if i < len(DECOR_ORDER)
                                     else DECOR_ORDER[(i % (len(DECOR_ORDER) - 1)) + 1])
-        ang = (i * 0.55) % (2 * math.pi)
+        ang = (math.pi / 2 - i * 0.28) % (2 * math.pi)
         r = float(ov.get('radius', radius))
         cam = ov.get('camera') or {
-            'position': [round(math.cos(ang) * r, 4), round(math.sin(ang) * r, 4), round(3.2 + (i % 3) * 0.5, 4)],
+            'position': [round(math.cos(ang) * r, 4), round(math.sin(ang) * r, 4), round(3.4 + (i % 3) * 0.4, 4)],
             'look_at': [0.0, 0.0, 2.6],
         }
         shots.append({
