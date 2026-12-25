@@ -46,22 +46,18 @@ def scene_setup():
     if sc.render.engine == 'BLENDER_WORKBENCH':
         sh = sc.display.shading
         sh.light = 'STUDIO'
-        sh.color_type = 'MATERIAL'
+        sh.color_type = 'TEXTURE'
         sh.show_shadows = True
         sh.show_cavity = True
         sh.studio_light = 'paint.sl'
-        sh.background_type = 'VIEWPORT'
-        sh.background_color = (0.45, 0.72, 0.95)
+        sh.background_type = 'WORLD'
     sc.render.resolution_x, sc.render.resolution_y = W, H
     sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = 'PNG'
     sc.render.film_transparent = False
     sc.world = bpy.data.worlds.new('Sky')
-    sc.world.use_nodes = True
-    bg = sc.world.node_tree.nodes.get('Background')
-    if bg:
-        bg.inputs['Color'].default_value = (0.45, 0.72, 0.95, 1.0)
-        bg.inputs['Strength'].default_value = 1.0
+    sc.world.use_nodes = False
+    sc.world.color = (0.45, 0.72, 0.95)
     sun = bpy.data.lights.new('Sun', type='SUN')
     sun.energy = 2.6
     sun_obj = bpy.data.objects.new('Sun', sun)
@@ -87,10 +83,31 @@ def log_bounds(label, objs):
         print(f"[bounds] {label}: min={tuple(round(v,2) for v in mn)} max={tuple(round(v,2) for v in mx)} size={tuple(round(v,2) for v in (mx-mn))}", flush=True)
 
 
+def sync_diffuse_colors():
+    """Workbench reads material.diffuse_color; copy from Principled BSDF base color."""
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or not mat.node_tree:
+            continue
+        bsdf = next((n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+        if not bsdf:
+            continue
+        inp = bsdf.inputs.get('Base Color')
+        if not inp:
+            continue
+        if inp.is_linked:
+            src = inp.links[0].from_node
+            if src.type == 'TEX_IMAGE' and src.image:
+                mat.diffuse_color = (0.95, 0.80, 0.30, 1.0)
+                continue
+        c = inp.default_value
+        mat.diffuse_color = (c[0], c[1], c[2], 1.0)
+
+
 def import_glb(path):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
     objs = [o for o in bpy.data.objects if o not in before]
+    sync_diffuse_colors()
     ground_decor(objs)
     log_bounds(path.name, objs)
     return objs
@@ -103,10 +120,11 @@ def append_rig(path):
         if coll and coll.name not in bpy.context.scene.collection.children:
             bpy.context.scene.collection.children.link(coll)
     objs = [o for c in dst.collections if c for o in c.all_objects]
-    # Roblox Starter Rigs are Y-up; Blender is Z-up. Rotate root objects -90 deg around X.
+    # Roblox Starter Rigs are Y-up; Blender is Z-up. Rotate +90 deg around X (head up).
     for o in objs:
         if o.parent is None:
-            o.rotation_euler = (math.radians(-90), 0.0, 0.0)
+            o.rotation_euler = (math.radians(90), 0.0, 0.0)
+    sync_diffuse_colors()
     bpy.context.view_layer.update()
     log_bounds(path.name, objs)
     return objs
@@ -123,6 +141,7 @@ def face_material(name):
     tex = nt.nodes.new('ShaderNodeTexImage')
     tex.image = bpy.data.images.load(str(p), check_existing=True)
     nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    mat.diffuse_color = (0.98, 0.82, 0.28, 1.0)
     return mat
 
 
