@@ -67,8 +67,16 @@ jobs:
           root = Path('F04_B_BLENDER')
           layout = json.loads((root/'OUT_B/layout.json').read_text())
           shots = layout['shots']
-          # 1 still per shot (first frame of each shot), deterministic
-          frames = ','.join(str(s['frame']) for s in shots[:16])
+          # 1 still per shot, capped to first 2 decors to avoid Blender glTF multi-import crash
+          decors = []
+          frames = []
+          for s in shots:
+              if s['decor'] not in decors:
+                  decors.append(s['decor'])
+              if len(decors) > 2:
+                  break
+              frames.append(str(s['frame']))
+          frames = ','.join(frames)
           subprocess.run(['blender','--background','--python',str(root/'CODEBASE/scene.py'),'--',
                           '--frames', frames, '--out', str(root/'OUT_B/qa_stills')], check=True)
           for p in sorted((root/'OUT_B/qa_stills').glob('frame_*.png')):
@@ -82,7 +90,11 @@ jobs:
             --file F04_B_BLENDER/OUT_B/layout.json \
             "Read qa_prompt.md and the shot stills. Write ONLY F04_B_BLENDER/OUT_B/qa.json following the exact schema in qa_prompt.md. Fix framing/pose/QA issues you see; do not write or edit any Python code." \
             < /dev/null
-          python F04_B_BLENDER/CODEBASE/make_layout.py --qa F04_B_BLENDER/OUT_B/qa.json
+          if [ -f F04_B_BLENDER/OUT_B/qa.json ]; then
+            python F04_B_BLENDER/CODEBASE/make_layout.py --qa F04_B_BLENDER/OUT_B/qa.json
+          else
+            echo "::warning::qa.json absent, layout deterministe conserve"
+          fi
       - name: Capturer les frames (bpy déterministe)
         env:
           RUSTUDIO_DETERMINISTIC: '1'
