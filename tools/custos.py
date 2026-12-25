@@ -10,12 +10,14 @@ CONTRACTS = {
     "F02": ["timing.json"],
     "F03": ["place.rbxlx", "poses.json", "sheet.jpg"],
     "F04": ["final.mp4", "render.v1.json"],
+    "F04B": ["final.mp4", "render.v1.json"],
 }
 OUT = {
     "F01": ROOT / "F01_CERVEAU/OUT",
     "F02": ROOT / "F02_GRIMALDUS/OUT",
     "F03": ROOT / "F03_FULGUR/OUT",
     "F04": ROOT / "F04_MACHINA/OUT",
+    "F04B": ROOT / "F04_B_BLENDER/OUT_B",
 }
 
 

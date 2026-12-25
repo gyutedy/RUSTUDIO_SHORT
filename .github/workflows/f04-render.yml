@@ -64,7 +64,8 @@ jobs:
           git config user.email "rustudio-bot@users.noreply.github.com"
           git add -f F04_MACHINA/OUT/render.v1.json
           git diff --staged --quiet || git commit -m "ci(F04): render ${{ inputs.run_id }}"
-          git push
+          git pull --rebase origin main || true
+          git push || true
       - name: Artifact
         uses: actions/upload-artifact@v4
         with:

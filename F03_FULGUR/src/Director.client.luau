@@ -74,14 +74,54 @@ local function ensureWorld()
     end
     Town.build()
     townBuilt = true
-    local player = Players.LocalPlayer
-    if player then
-        if player.Character then
-            applyAppearance(player.Character)
+end
+
+local function applyNow(character)
+    if not character then return end
+    local colors = character:FindFirstChildOfClass("BodyColors")
+    if colors then
+        local yellow = Color3.fromRGB(245, 205, 48)
+        local blue = Color3.fromRGB(13, 105, 172)
+        local green = Color3.fromRGB(164, 189, 71)
+        colors.HeadColor3 = yellow
+        colors.LeftArmColor3 = yellow
+        colors.RightArmColor3 = yellow
+        colors.TorsoColor3 = blue
+        colors.LeftLegColor3 = green
+        colors.RightLegColor3 = green
+        for _, partName in ipairs({"Head", "Left Arm", "Right Arm", "Torso", "Left Leg", "Right Leg"}) do
+            local part = character:FindFirstChild(partName)
+            if part and part:IsA("BasePart") then
+                local c = (partName == "Torso" and blue)
+                    or ((partName == "Left Leg" or partName == "Right Leg") and green)
+                    or yellow
+                part.Color = c
+            end
         end
-        player.CharacterAdded:Connect(applyAppearance)
+    end
+    local head = character:FindFirstChild("Head")
+    if head then
+        for _, child in ipairs(head:GetChildren()) do
+            if child:IsA("Decal") or child:IsA("Texture") then
+                child:Destroy()
+            end
+        end
+        local decal = Instance.new("Decal")
+        decal.Name = "ClassicFace"
+        decal.Face = Enum.NormalId.Front
+        decal.Texture = FACE_PATH .. (currentFace or "smile") .. ".png"
+        decal.Parent = head
     end
 end
+
+RenderStepped:Connect(function()
+    local frame = math.floor((os.clock() - startClock) * fps + 0.5) + 1
+    Director.setFrame(frame)
+    local player = Players.LocalPlayer
+    if player and player.Character then
+        applyNow(player.Character)
+    end
+end)
 
 local function activeWord(frame)
     local found

@@ -1,6 +1,6 @@
-# RUSTUDIO — In This Town (v1)
+# RUSTUDIO — In This Town (v2)
 
-Short vertical 1080x1920 @30fps, "In this town" storyline, rendered 100% in code with rustudio (real Luau, R6, wgpu), orchestrated from Telegram (F00) + Gemini Chat (F01) + GitHub Actions (F02/F03/F04).
+Short vertical 1080x1920 @30fps, "In this town" storyline, orchestrated from Telegram (F00) + Gemini Chat (F01) + GitHub Actions (F02/F03/F04). **F04 is a router with two exclusive render engines**: F04-A (rustudio, frozen) and F04-B (Blender + deterministic `bpy`, DeepSeek only for framing/poses/QA).
 
 ## Frigates
 | Frigate | Where | Owns | IN -> OUT |
@@ -8,14 +8,18 @@ Short vertical 1080x1920 @30fps, "In this town" storyline, rendered 100% in code
 | F00_MASTER_OF_WATCH | Cloudflare Worker + GitHub Actions | Telegram commands, gates, dispatch, delivery | update -> bot_config.json |
 | F01_CERVEAU | Gemini Chat | story + voice | brief -> story.v1.json + audio_clean.mp3 |
 | F02_GRIMALDUS | GitHub Actions | whisper word timing | audio_clean.mp3 -> timing.json |
-| F03_FULGUR | GitHub Actions | place + poses + QA | timing.json -> place.rbxlx + poses.json + sheet.jpg |
-| F04_MACHINA | GitHub Actions | frames + mux + QA | place + poses -> final.mp4 + render.v1.json |
+| F03_FULGUR | GitHub Actions | place + poses + QA (A) | timing.json -> place.rbxlx + poses.json + sheet.jpg |
+| F04 (router) | GitHub Actions | chooses A or B, exclusive | timing.json -> final.mp4 + render.v1.json |
+| F04-A MACHINA | GitHub Actions | rustudio frames + mux + QA (FROZEN) | place + poses -> OUT_A/final.mp4 |
+| F04-B BLENDER | GitHub Actions | bpy frames + mux + QA | timing.json + assets -> OUT_B/final.mp4 |
 
 ## Canonical contracts
 - `audio_clean.mp3` is produced once by F01 and read by F02 and F04. Never edit after F02.
 - `timing.json` (`rustudio.timing.v1`) is the single clock: `meta.fps = 30`, `words[]`, `segments[]`, `is_strong`, `meta.total_frames == round(meta.duration_seconds * 30)`.
-- `Director.luau` is a pure function of `t = frame / 30`. No `os.clock()`, no cumulative physics, no `math.random()`.
+- `Director.luau` (A) and `scene.py` (B) are pure functions of `t = frame / 30`. No `os.clock()`, no cumulative physics, no `math.random()`.
 - `render.py` caps `shot_path` at 3000 poses per call (100s @30fps) and chunks beyond that.
+- F04-A and F04-B write to **separate folders** (`F04_MACHINA/OUT/` vs `F04_B_BLENDER/OUT_B/`); never overwrite the other engine's `final.mp4`.
+- F04-B: DeepSeek (`opencode run`, free Zen model) produces only `layout.json` (camera framing, poses, QA fixes). `scene.py` (`bpy`) renders deterministically from `timing.json` + `layout.json` + frozen assets. DeepSeek never writes render code.
 
 ## Gates (human, re-armed)
 1. F01 -> F02: operator approves script and silences.
@@ -24,7 +28,7 @@ Short vertical 1080x1920 @30fps, "In this town" storyline, rendered 100% in code
 
 ## Rules
 - One active frigate at a time; `busy` is derived from real GitHub run status.
-- One capability, one owner; no second render engine.
+- One capability, one owner; **one router F04 with two exclusive sub-engines A/B**, never both active at once.
 - `run_id = RS_YYYYMMDD_HHMM`. Secret names prefixed `rustudio-`.
 - Secrets only in GitHub Secrets / Cloudflare Worker secrets, never in files or chat.
 - Bot Telegram is dedicated to this project; never reuse another project's token.

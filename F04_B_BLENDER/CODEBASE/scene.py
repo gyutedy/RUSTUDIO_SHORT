@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""F04-B deterministic Blender renderer.
+
+Invoked inside Blender: blender --background --python scene.py -- --frame N [--frame M ...]
+or with --start/--end for a contiguous range. Pure function of (frame, layout.json,
+timing.json, frozen assets). No os.clock, no cumulative physics, no randomness.
+"""
+import argparse
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / 'F04_B_BLENDER' / 'assets'
+W, H = 1080, 1920
+
+
+def parse_args():
+    argv = sys.argv
+    argv = argv[argv.index('--') + 1:] if '--' in argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--layout', default=str(ROOT / 'F04_B_BLENDER/OUT_B/layout.json'))
+    ap.add_argument('--frames', default='', help='comma-separated frame indices')
+    ap.add_argument('--start', type=int, default=0)
+    ap.add_argument('--end', type=int, default=-1)
+    ap.add_argument('--out', default=str(ROOT / 'F04_B_BLENDER/OUT_B/frames'))
+    ap.add_argument('--width', type=int, default=W)
+    ap.add_argument('--height', type=int, default=H)
+    return ap.parse_args(argv)
+
+
+def scene_setup():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    for engine in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE', 'BLENDER_WORKBENCH'):
+        try:
+            sc.render.engine = engine
+            break
+        except TypeError:
+            continue
+    sc.render.resolution_x, sc.render.resolution_y = W, H
+    sc.render.resolution_percentage = 100
+    sc.render.image_settings.file_format = 'PNG'
+    sc.render.film_transparent = False
+    sc.world = bpy.data.worlds.new('Sky')
+    sc.world.use_nodes = True
+    bg = sc.world.node_tree.nodes.get('Background')
+    if bg:
+        bg.inputs['Color'].default_value = (0.45, 0.72, 0.95, 1.0)
+        bg.inputs['Strength'].default_value = 1.0
+    sun = bpy.data.lights.new('Sun', type='SUN')
+    sun.energy = 2.6
+    sun_obj = bpy.data.objects.new('Sun', sun)
+    sc.collection.objects.link(sun_obj)
+    sun_obj.rotation_euler = (math.radians(35), 0, math.radians(25))
+    cam_data = bpy.data.cameras.new('Camera')
+    cam = bpy.data.objects.new('Camera', cam_data)
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    return sc, cam
+
+
+def import_glb(path):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    return [o for o in bpy.data.objects if o not in before]
+
+
+def append_rig(path):
+    with bpy.data.libraries.load(str(path), link=False) as (src, dst):
+        dst.collections = src.collections
+    for coll in dst.collections:
+        if coll and coll.name not in bpy.context.scene.collection.children:
+            bpy.context.scene.collection.children.link(coll)
+    return [o for c in dst.collections if c for o in c.all_objects]
+
+
+def face_material(name):
+    p = ASSETS / 'faces' / name
+    if not p.exists():
+        return None
+    mat = bpy.data.materials.get('Face_' + name) or bpy.data.materials.new('Face_' + name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get('Principled BSDF')
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.image = bpy.data.images.load(str(p), check_existing=True)
+    nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
+    return mat
+
+
+def pose_char(objs, pose, t):
+    """Deterministic pose from (pose name, t). Idle motion, never cumulative."""
+    sw = math.sin(t * 3.2) * 0.12
+    if pose == 'freeze':
+        sw = 0.0
+    for o in objs:
+        if o.type != 'ARMATURE' or not o.pose:
+            continue
+        for b in o.pose.bones:
+            n = b.name.lower()
+            if 'head' in n:
+                b.rotation_euler = (0.0, 0.0, sw * 0.5)
+            elif 'upperarm' in n or 'arm' in n:
+                if pose == 'point':
+                    b.rotation_euler = (math.radians(-65), 0.0, 0.0)
+                elif pose == 'react':
+                    b.rotation_euler = (math.radians(-25), 0.0, sw)
+                else:
+                    b.rotation_euler = (0.0, 0.0, sw)
+
+
+def active_shot(shots, frame):
+    cur = shots[0]
+    for s in shots:
+        if s['frame'] <= frame:
+            cur = s
+        else:
+            break
+    return cur
+
+
+def main():
+    a = parse_args()
+    layout = json.loads(Path(a.layout).read_text(encoding='utf-8'))
+    shots = layout['shots']
+    fps = layout['fps']
+    total = layout['total_frames']
+    if a.frames:
+        frames = [int(x) for x in a.frames.split(',') if x.strip()]
+    else:
+        end = a.end if a.end >= 0 else total - 1
+        frames = list(range(a.start, min(end + 1, total)))
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    sc, cam = scene_setup()
+
+    decor_cache = {}
+    rig_cache = {}
+    face_cache = {}
+    obj_cache = {}
+    cur_decor = cur_rig = cur_face = None
+
+    for frame in frames:
+        shot = active_shot(shots, frame)
+        dname = shot['decor']
+        rname = shot['rig']
+        fname = shot['face']
+        if dname != cur_decor:
+            for o in obj_cache.get('decor', []):
+                o.hide_render = True
+            if dname not in decor_cache:
+                decor_cache[dname] = import_glb(ASSETS / 'decors' / dname)
+            obj_cache['decor'] = decor_cache[dname]
+            for o in obj_cache['decor']:
+                o.hide_render = False
+            cur_decor = dname
+        if rname != cur_rig:
+            for o in obj_cache.get('rig', []):
+                o.hide_render = True
+            if rname not in rig_cache:
+                rig_cache[rname] = append_rig(ASSETS / 'rigs' / rname)
+            obj_cache['rig'] = rig_cache[rname]
+            for o in obj_cache['rig']:
+                o.hide_render = False
+            cur_rig = rname
+        if fname != cur_face:
+            mat = face_cache.setdefault(fname, face_material(fname))
+            if mat:
+                for o in obj_cache.get('rig', []):
+                    if o.type == 'MESH' and ('head' in o.name.lower() or o.data.name.lower().startswith('head')):
+                        o.data.materials.clear()
+                        o.data.materials.append(mat)
+            cur_face = fname
+        cp = shot.get('character_pos') or [0.0, 0.0, 0.0]
+        for o in obj_cache.get('rig', []):
+            if o.parent is None:
+                o.location = Vector(cp)
+        pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps)
+        c = shot['camera']
+        cam.location = Vector(c['position'])
+        direction = Vector(c['look_at']) - cam.location
+        cam.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
+        sc.render.filepath = str(out / f'frame_{frame:05d}.png')
+        bpy.ops.render.render(write_still=True)
+
+    print(f"[scene] rendered {len(frames)} frames -> {out}")
+
+
+if __name__ == '__main__':
+    main()

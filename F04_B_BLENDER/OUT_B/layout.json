@@ -1,0 +1,712 @@
+{
+  "schema_version": "rustudio.layout.v1",
+  "fps": 30,
+  "total_frames": 1461,
+  "duration_seconds": 48.7,
+  "camera_radius_min": 9.0,
+  "shots": [
+    {
+      "at": 0.0,
+      "end": 2.16,
+      "frame": 0,
+      "decor": "low_poly_city_v2.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Classic Roblox Face.png",
+      "pose": "idle",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          11.0,
+          3.0,
+          0.0
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 2.56,
+      "end": 3.48,
+      "frame": 77,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Friendly Smile.png",
+      "pose": "point",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          9.3778,
+          3.6,
+          5.7496
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 3.88,
+      "end": 7.52,
+      "frame": 116,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Shocked.png",
+      "pose": "react",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          4.9896,
+          4.2,
+          9.8033
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 7.88,
+      "end": 9.46,
+      "frame": 236,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Happy Wink.png",
+      "pose": "freeze",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -0.8703,
+          3.0,
+          10.9655
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 9.84,
+      "end": 11.68,
+      "frame": 295,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Classic Roblox Face.png",
+      "pose": "idle",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -6.4735,
+          3.6,
+          8.8935
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 12.06,
+      "end": 14.08,
+      "frame": 362,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Friendly Smile.png",
+      "pose": "point",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -10.1673,
+          4.2,
+          4.1983
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 14.5,
+      "end": 16.52,
+      "frame": 435,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Shocked.png",
+      "pose": "react",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -10.8623,
+          3.0,
+          -1.7352
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 16.92,
+      "end": 19.38,
+      "frame": 508,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Happy Wink.png",
+      "pose": "freeze",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -8.3534,
+          3.6,
+          -7.1569
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 19.78,
+      "end": 20.76,
+      "frame": 593,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Classic Roblox Face.png",
+      "pose": "idle",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -3.3807,
+          4.2,
+          -10.4676
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 21.24,
+      "end": 22.6,
+      "frame": 637,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Friendly Smile.png",
+      "pose": "point",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          2.5892,
+          3.0,
+          -10.6909
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 23.08,
+      "end": 24.64,
+      "frame": 692,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Shocked.png",
+      "pose": "react",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          7.7954,
+          3.6,
+          -7.7609
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 25.02,
+      "end": 26.18,
+      "frame": 751,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Happy Wink.png",
+      "pose": "freeze",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          10.7023,
+          4.2,
+          -2.5419
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 26.58,
+      "end": 27.3,
+      "frame": 797,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Classic Roblox Face.png",
+      "pose": "idle",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          10.4526,
+          3.0,
+          3.427
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 27.3,
+      "end": 29.82,
+      "frame": 819,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Friendly Smile.png",
+      "pose": "point",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          7.1198,
+          3.6,
+          8.385
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 30.16,
+      "end": 30.98,
+      "frame": 905,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Shocked.png",
+      "pose": "react",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          1.6871,
+          4.2,
+          10.8699
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 31.46,
+      "end": 32.44,
+      "frame": 944,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Happy Wink.png",
+      "pose": "freeze",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -4.2432,
+          3.0,
+          10.1486
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 32.82,
+      "end": 35.5,
+      "frame": 985,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Classic Roblox Face.png",
+      "pose": "idle",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -8.922,
+          3.6,
+          6.4341
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 35.84,
+      "end": 36.82,
+      "frame": 1075,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Friendly Smile.png",
+      "pose": "point",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -10.9693,
+          4.2,
+          0.8218
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 37.34,
+      "end": 37.88,
+      "frame": 1120,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Shocked.png",
+      "pose": "react",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -9.7811,
+          3.0,
+          -5.0329
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 38.24,
+      "end": 39.94,
+      "frame": 1147,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Happy Wink.png",
+      "pose": "freeze",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -5.708,
+          3.6,
+          -9.4031
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 40.32,
+      "end": 41.26,
+      "frame": 1210,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Classic Roblox Face.png",
+      "pose": "idle",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          0.0487,
+          4.2,
+          -10.9999
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 41.62,
+      "end": 42.58,
+      "frame": 1249,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Friendly Smile.png",
+      "pose": "point",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          5.791,
+          3.0,
+          -9.3522
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 42.94,
+      "end": 43.66,
+      "frame": 1288,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Shocked.png",
+      "pose": "react",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          9.8253,
+          3.6,
+          -4.9461
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 44.02,
+      "end": 45.04,
+      "frame": 1321,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Happy Wink.png",
+      "pose": "freeze",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          10.9616,
+          4.2,
+          0.9189
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 45.3,
+      "end": 46.06,
+      "frame": 1359,
+      "decor": "modern_house_low_poly.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Classic Roblox Face.png",
+      "pose": "idle",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          8.8647,
+          3.0,
+          6.5128
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 46.42,
+      "end": 47.78,
+      "frame": 1393,
+      "decor": "low_poly_kitchen_simple.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Friendly Smile.png",
+      "pose": "point",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          4.1532,
+          3.6,
+          10.1858
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "at": 48.2,
+      "end": 48.7,
+      "frame": 1446,
+      "decor": "classroom_model_1.glb",
+      "rig": "Rigs/Starter_Blocky_Rig.blend",
+      "face": "Shocked.png",
+      "pose": "react",
+      "character_pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "camera": {
+        "position": [
+          -1.7833,
+          4.2,
+          10.8545
+        ],
+        "look_at": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    }
+  ],
+  "qa": {}
+}

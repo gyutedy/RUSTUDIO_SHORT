@@ -10,6 +10,7 @@ __pycache__/
 *.jpg
 *.jpeg
 *.gif
+!F04_B_BLENDER/assets/faces/*.png
 !**/.gitkeep
 F03_FULGUR/OUT/chunks/
 F04_MACHINA/OUT/chunks/

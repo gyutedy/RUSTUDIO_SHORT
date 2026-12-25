@@ -1,0 +1,139 @@
+name: F04-B BLENDER — Rendu bpy/DeepSeek
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Identifiant du run"
+        required: false
+      total_frames:
+        description: "Frames attendues"
+        required: false
+      qa:
+        description: "Passer l'auto-QA DeepSeek (true/false)"
+        required: false
+        default: "false"
+      limit_frames:
+        description: "Limiter à N frames (smoke), 0 = tout"
+        required: false
+        default: "0"
+
+concurrency:
+  group: rustudio-f04
+  cancel-in-progress: false
+
+jobs:
+  render_b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Système (Mesa / EGL logiciel)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            ffmpeg libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 \
+            libxkbcommon0 libxi6 libxrender1 libxfixes3 libxext6 libx11-6 libsm6 libice6 libvulkan1
+      - name: Installer Blender
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: '4.2'
+      - name: Installer OpenCode (DeepSeek gratuit Zen)
+        run: npm install --global opencode-ai
+      - name: Vérifier les assets
+        run: |
+          du -sh F04_B_BLENDER/assets/*
+          ls -1 F04_B_BLENDER/assets/decors/
+          blender --version | head -n 1
+          opencode --version
+      - name: Layout déterministe (depuis timing.json)
+        run: python F04_B_BLENDER/CODEBASE/make_layout.py
+      - name: Auto-QA DeepSeek (cadrage / poses uniquement)
+        if: ${{ inputs.qa == 'true' }}
+        env:
+          RUSTUDIO_DETERMINISTIC: '1'
+        run: |
+          mkdir -p F04_B_BLENDER/OUT_B/qa_stills
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          root = Path('F04_B_BLENDER')
+          layout = json.loads((root/'OUT_B/layout.json').read_text())
+          shots = layout['shots']
+          # 1 still per shot (first frame of each shot), deterministic
+          frames = ','.join(str(s['frame']) for s in shots[:16])
+          subprocess.run(['blender','--background','--python',str(root/'CODEBASE/scene.py'),'--',
+                          '--frames', frames, '--out', str(root/'OUT_B/qa_stills')], check=True)
+          for p in sorted((root/'OUT_B/qa_stills').glob('frame_*.png')):
+              (root/'OUT_B/qa_stills'/p.name.replace('frame_','shot_')).write_bytes(p.read_bytes())
+              p.unlink()
+          PY
+          timeout 900 opencode run --standalone --auto \
+            -m opencode/deepseek-v4.1-flash-free \
+            --file F04_B_BLENDER/CODEBASE/qa_prompt.md \
+            --file F04_B_BLENDER/OUT_B/qa_stills \
+            --file F04_B_BLENDER/OUT_B/layout.json \
+            "Read qa_prompt.md and the shot stills. Write ONLY F04_B_BLENDER/OUT_B/qa.json following the exact schema in qa_prompt.md. Fix framing/pose/QA issues you see; do not write or edit any Python code." \
+            < /dev/null
+          python F04_B_BLENDER/CODEBASE/make_layout.py --qa F04_B_BLENDER/OUT_B/qa.json
+      - name: Capturer les frames (bpy déterministe)
+        env:
+          RUSTUDIO_DETERMINISTIC: '1'
+        run: |
+          if [ "${{ inputs.limit_frames }}" != "0" ] && [ -n "${{ inputs.limit_frames }}" ]; then
+            python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          root = Path('F04_B_BLENDER')
+          layout = json.loads((root/'OUT_B/layout.json').read_text())
+          n = int("${{ inputs.limit_frames }}")
+          subprocess.run(['python', str(root/'CODEBASE/render_b.py'), '--dry-run'], check=True)
+          subprocess.run(['blender','--background','--python',str(root/'CODEBASE/scene.py'),'--',
+                          '--start','0','--end',str(n-1),'--out',str(root/'OUT_B/frames')], check=True)
+          fps = layout['fps']
+          pngs = sorted((root/'OUT_B/frames').glob('frame_*.png'))
+          (root/'OUT_B/frames_manifest.json').write_text(json.dumps({
+              'fps': fps, 'total_frames': len(pngs), 'chunk_sizes': [len(pngs)],
+              'frames': [str(p) for p in pngs]}, indent=2))
+          PY
+          else
+            python F04_B_BLENDER/CODEBASE/render_b.py
+          fi
+      - name: Assembler le MP4 (mux.py partagé)
+        run: python F04_MACHINA/CODEBASE/mux.py --out F04_B_BLENDER/OUT_B
+      - name: Validation
+        run: |
+          python tools/pilot.py check-render --video F04_B_BLENDER/OUT_B/final.mp4
+          python tools/custos.py --frigate F04B --mode check-out
+      - name: Commit rapport
+        run: |
+          git config user.name "rustudio-bot"
+          git config user.email "rustudio-bot@users.noreply.github.com"
+          git add -f F04_B_BLENDER/OUT_B/render.v1.json F04_B_BLENDER/OUT_B/layout.json
+          git diff --staged --quiet || git commit -m "ci(F04B): render ${{ inputs.run_id }}"
+          git pull --rebase origin main || true
+          git push || true
+      - name: Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: final_b
+          path: |
+            F04_B_BLENDER/OUT_B/final.mp4
+            F04_B_BLENDER/OUT_B/contact.jpg
+            F04_B_BLENDER/OUT_B/render.v1.json
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p release_b
+          cp F04_B_BLENDER/OUT_B/final.mp4 release_b/
+          cp F04_B_BLENDER/OUT_B/contact.jpg release_b/
+          printf '{"frigate":"F04B","run_id":"%s","media":"final.mp4"}\n' "${{ inputs.run_id }}" > release_b/delivery.json
+          gh release create "F04B_${{ inputs.run_id }}" release_b/* --title "F04B ${{ inputs.run_id }}" --notes "vidéo finale Blender" || true

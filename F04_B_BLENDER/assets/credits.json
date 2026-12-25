@@ -1,0 +1,11 @@
+{
+  "schema_version": "rustudio.credits.v1",
+  "status": "pending",
+  "models": [
+    { "file": "low_poly_city_v2.glb", "author": "", "license": "", "url": "", "role": "opening_street" },
+    { "file": "modern_house_low_poly.glb", "author": "", "license": "", "url": "", "role": "house" },
+    { "file": "classroom_model_1.glb", "author": "", "license": "", "url": "", "role": "classroom" },
+    { "file": "low_poly_kitchen_simple.glb", "source": "low_poly_kitchen_with_surprise.glb", "author": "", "license": "", "url": "", "role": "kitchen" }
+  ],
+  "rigs": { "name": "Roblox Starter Rigs v1.2", "author": "Softy & ChillingParibes", "url": "https://softgb.gumroad.com/l/robloxstarterrigs", "license": "personal+commercial, redistribution prohibited" }
+}
