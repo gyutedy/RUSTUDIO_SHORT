@@ -1,0 +1,20 @@
+{
+  "schema_version": "rustudio.render.v1",
+  "video_file": "final.mp4",
+  "duration_s": 0.2,
+  "frames": 6,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "chunks": 1,
+  "loudness_lufs": -14,
+  "checks": {
+    "duration_verified": true,
+    "resolution_verified": true,
+    "contact_sheet_opened": true
+  },
+  "gaps": [],
+  "verdict": "KEEP"
+}
