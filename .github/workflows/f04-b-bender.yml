@@ -108,11 +108,19 @@ jobs:
           fi
       - name: Assembler le MP4 (mux.py partagé)
         run: |
+          CONTACT_FPS=$(python -c "
+          import json
+          m=json.load(open('F04_B_BLENDER/OUT_B/frames_manifest.json'))
+          dur=m['total_frames']/m['fps']
+          print('1/4' if dur>=16 else str(round(12/max(dur,0.2),4)))
+          ")
+          echo "contact_fps=$CONTACT_FPS"
           python F04_MACHINA/CODEBASE/mux.py \
             --out F04_B_BLENDER/OUT_B \
             --manifest F04_B_BLENDER/OUT_B/frames_manifest.json \
             --timing F02_GRIMALDUS/OUT/timing.json \
-            --audio F01_CERVEAU/OUT/audio_clean.mp3
+            --audio F01_CERVEAU/OUT/audio_clean.mp3 \
+            --contact-fps "$CONTACT_FPS"
       - name: Validation
         run: |
           python tools/pilot.py check-render --video F04_B_BLENDER/OUT_B/final.mp4

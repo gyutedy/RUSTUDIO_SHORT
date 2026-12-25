@@ -37,12 +37,19 @@ def parse_args():
 def scene_setup():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
-    for engine in ('BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE', 'BLENDER_WORKBENCH'):
+    for engine in ('BLENDER_WORKBENCH', 'BLENDER_EEVEE_NEXT', 'BLENDER_EEVEE'):
         try:
             sc.render.engine = engine
             break
         except TypeError:
             continue
+    if sc.render.engine == 'BLENDER_WORKBENCH':
+        sh = sc.display.shading
+        sh.light = 'STUDIO'
+        sh.color_type = 'MATERIAL'
+        sh.show_shadows = True
+        sh.show_cavity = True
+        sh.studio_light = 'paint.sl'
     sc.render.resolution_x, sc.render.resolution_y = W, H
     sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = 'PNG'

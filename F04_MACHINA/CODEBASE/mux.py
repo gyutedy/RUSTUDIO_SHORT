@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--audio", default=str(ROOT / "F01_CERVEAU/OUT/audio_clean.mp3"))
     ap.add_argument("--manifest", default=str(ROOT / "F04_MACHINA/OUT/frames_manifest.json"))
     ap.add_argument("--out", default=str(ROOT / "F04_MACHINA/OUT"))
+    ap.add_argument("--contact-fps", default="1/4")
     a = ap.parse_args()
 
     out = Path(a.out)
@@ -108,7 +109,7 @@ def main():
 
     contact = out / "contact.jpg"
     run(["ffmpeg", "-y", "-v", "error", "-i", str(final),
-         "-vf", "fps=1/4,scale=270:480,tile=4x4", "-frames:v", "1", "-q:v", "2",
+         "-vf", f"fps={a.contact_fps},scale=270:480,tile=4x4", "-frames:v", "1", "-q:v", "2",
          str(contact)])
 
     info = ffprobe(final)
