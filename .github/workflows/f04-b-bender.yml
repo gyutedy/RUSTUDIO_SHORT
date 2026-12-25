@@ -96,9 +96,9 @@ jobs:
           n = int("${{ inputs.limit_frames }}")
           subprocess.run(['python', str(root/'CODEBASE/render_b.py'), '--dry-run'], check=True)
           subprocess.run(['blender','--background','--python',str(root/'CODEBASE/scene.py'),'--',
-                          '--start','0','--end',str(n-1),'--out',str(root/'OUT_B/frames')], check=True)
+                          '--start','0','--end',str(n-1),'--out',str(root/'OUT_B/frames_src')], check=True)
           fps = layout['fps']
-          pngs = sorted((root/'OUT_B/frames').glob('frame_*.png'))
+          pngs = sorted((root/'OUT_B/frames_src').glob('frame_*.png'))
           (root/'OUT_B/frames_manifest.json').write_text(json.dumps({
               'fps': fps, 'total_frames': len(pngs), 'chunk_sizes': [len(pngs)],
               'frames': [str(p) for p in pngs]}, indent=2))
