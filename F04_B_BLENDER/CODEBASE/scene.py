@@ -197,6 +197,7 @@ def append_rig(path):
     objs = [o for c in dst.collections if c for o in c.all_objects]
     for o in objs:
         if o.parent is None:
+            o.rotation_euler = (math.radians(90), 0.0, 0.0)
             o.scale = (0.18, 0.18, 0.18)
         if o.type == 'MESH':
             key = o.name.lower().replace(' ', '')
