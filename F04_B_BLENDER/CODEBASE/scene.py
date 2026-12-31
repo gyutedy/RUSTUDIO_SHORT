@@ -131,6 +131,52 @@ def load_decor(path, dy=-9.0):
     return objs
 
 
+def box(name, size, pos, color, coll):
+    mat = solid_material('Street_' + name, color)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=pos)
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = size
+    o.data.materials.clear()
+    o.data.materials.append(mat)
+    for c in list(o.users_collection):
+        c.objects.unlink(o)
+    coll.objects.link(o)
+    return o
+
+
+def build_street(dy=-4.0):
+    """Procedural Roblox-style 3D street (ground, road, colorful houses) — deterministic."""
+    coll = bpy.data.collections.new('Street3D')
+    bpy.context.scene.collection.children.link(coll)
+    y = dy
+    box('Ground', (40, 40, 0.2), (0, y, -0.1), (0.40, 0.87, 0.27, 1.0), coll)
+    box('Road', (4.0, 40, 0.08), (0, y, 0.04), (0.28, 0.32, 0.40, 1.0), coll)
+    for i in range(-8, 9):
+        box('Lane_' + str(i), (0.12, 0.02, 1.0), (0, y + i * 2.2, 0.09),
+            (1.0, 0.88, 0.12, 1.0), coll)
+    house_colors = [
+        (1.0, 0.90, 0.32, 1.0), (0.46, 0.90, 1.0, 1.0), (1.0, 0.71, 0.41, 1.0),
+        (0.81, 0.60, 0.98, 1.0), (1.0, 0.96, 0.84, 1.0),
+    ]
+    roof_colors = [
+        (1.0, 0.20, 0.24, 1.0), (0.09, 0.43, 0.88, 1.0), (0.60, 0.31, 0.15, 1.0),
+    ]
+    for side in (-1, 1):
+        for j in range(-3, 4):
+            hx = side * 5.0
+            hy = y + j * 3.4
+            c = house_colors[(j + 3 + (side > 0)) % len(house_colors)]
+            r = roof_colors[(j + 3 + (side > 0)) % len(roof_colors)]
+            box(f'House_{side}_{j}', (3.2, 2.6, 2.4), (hx, hy, 1.2), c, coll)
+            box(f'Roof_{side}_{j}', (3.5, 2.9, 0.2), (hx, hy, 2.5), r, coll)
+            box(f'Door_{side}_{j}', (0.6, 0.12, 1.1), (hx, hy - side * 1.35, 0.55), r, coll)
+            for wx in (-0.9, 0.9):
+                box(f'Win_{side}_{j}_{wx}', (0.5, 0.1, 0.6),
+                    (hx + wx, hy - side * 1.35, 1.55), (0.61, 0.96, 1.0, 1.0), coll)
+    return list(coll.all_objects)
+
+
 NOOB = {
     'head': (0.96, 0.80, 0.19, 1.0),
     'leftarm': (0.96, 0.80, 0.19, 1.0),
@@ -276,8 +322,11 @@ def main():
             for o in obj_cache.get('decor', []):
                 o.hide_render = True
             if dname not in decor_cache:
-                baked = ASSETS / 'baked' / (Path(dname).stem + '.blend')
-                decor_cache[dname] = load_decor(baked, float(shot.get('decor_y', -9.0)))
+                if dname == 'STREET_3D':
+                    decor_cache[dname] = build_street()
+                else:
+                    baked = ASSETS / 'baked' / (Path(dname).stem + '.blend')
+                    decor_cache[dname] = load_decor(baked, float(shot.get('decor_y', -4.0)))
             obj_cache['decor'] = decor_cache[dname]
             for o in obj_cache['decor']:
                 o.hide_render = False

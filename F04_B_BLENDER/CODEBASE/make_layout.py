@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DECOR_ORDER = [
-    'brookhaven_rp.glb',           # 0.0 s -> "In this town" opening street (3D Roblox town)
+    'STREET_3D',                   # 0.0 s -> procedural 3D Roblox street (opening)
     'modern_house_low_poly.glb',
     'low_poly_kitchen.glb',
     'classroom_model_1.glb',
@@ -24,7 +24,7 @@ DECOR_ORDER = [
 FACES = ['Classic Roblox Face.png', 'Friendly Smile.png', 'Shocked.png', 'Happy Wink.png']
 POSES = ['idle', 'point', 'react', 'freeze']
 RIG = 'Rigs/Starter_Blocky_Rig.blend'
-DECOR_Y = -9.0
+DECOR_Y = -4.0
 
 
 def build(timing, qa=None):
@@ -52,7 +52,7 @@ def build(timing, qa=None):
         # Camera in +Y (front of character), slight yaw for variety
         yaw = ((i % 5) - 2) * 0.12
         if i == 0:
-            r, z, look_z, kind = 9.5, 1.7, 0.9, 'opening'
+            r, z, look_z, kind = 6.5, 1.5, 0.85, 'opening'
         elif close:
             r, z, look_z, kind = 3.4, 1.15, 0.85, 'close'
         elif i % 3 == 1:

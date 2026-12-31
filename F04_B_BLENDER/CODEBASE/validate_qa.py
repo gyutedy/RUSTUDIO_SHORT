@@ -55,8 +55,8 @@ def main():
             if not isinstance(pos, list) or len(pos) != 3:
                 print('bad camera.position', key, file=sys.stderr)
                 return 1
-    if '0' in shots and shots['0'].get('decor') and shots['0']['decor'] != 'brookhaven_rp.glb':
-        print('shot 0 must be brookhaven_rp.glb', file=sys.stderr)
+    if '0' in shots and shots['0'].get('decor') and shots['0']['decor'] != 'STREET_3D':
+        print('shot 0 must be STREET_3D', file=sys.stderr)
         return 1
     print(f'qa.json OK ({len(shots)} shot overrides)')
     return 0
