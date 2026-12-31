@@ -188,15 +188,26 @@ NOOB = {
 
 
 def append_rig(path):
-    """Load a pre-baked upright rig (no runtime rotation/scaling)."""
+    want = 'Starter Blocky Rig'
     with bpy.data.libraries.load(str(path), link=False) as (src, dst):
-        dst.collections = [n for n in src.collections if n == 'Rig']
-    coll = next((c for c in dst.collections if c), None)
-    if coll is None:
-        raise RuntimeError(f'no Rig collection in {path}')
-    if coll.name not in bpy.context.scene.collection.children:
-        bpy.context.scene.collection.children.link(coll)
-    objs = list(coll.all_objects)
+        dst.collections = [n for n in src.collections if n == want]
+    for coll in dst.collections:
+        if coll and coll.name not in bpy.context.scene.collection.children:
+            bpy.context.scene.collection.children.link(coll)
+    objs = [o for c in dst.collections if c for o in c.all_objects]
+    for o in objs:
+        if o.parent is None:
+            o.scale = (0.18, 0.18, 0.18)
+        if o.type == 'MESH':
+            key = o.name.lower().replace(' ', '')
+            col = NOOB.get(key)
+            if col:
+                mat = solid_material('Noob_' + key, col)
+                o.data.materials.clear()
+                o.data.materials.append(mat)
+            if 'man head' in key or 'woman head' in key:
+                o.hide_render = True
+                o.hide_viewport = True
     bpy.context.view_layer.update()
     log_bounds(path.name, objs)
     return objs
@@ -235,10 +246,9 @@ def ground_decor(objs):
 
 
 def rig_ground_offset(objs):
-    """Return Z offset that rests the rig's feet on Z=0."""
+    """Z offset: rig's local Z is centered (-1.79..1.84); feet sit ~1.79 below origin."""
     from mathutils import Vector
-    pts = [o.matrix_world @ Vector(c) for o in objs if o.type == 'MESH' for c in o.bound_box]
-    return Vector((0.0, 0.0, -min(p.z for p in pts))) if pts else Vector((0, 0, 0))
+    return Vector((0.0, 0.0, 0.0))
 
 
 def pose_char(objs, pose, t, strong=False):
@@ -324,12 +334,11 @@ def main():
             for o in obj_cache.get('rig', []):
                 o.hide_render = True
             if rname not in rig_cache:
-                baked = ASSETS / 'baked' / (Path(rname).stem + '.blend')
-                rig_cache[rname] = append_rig(baked)
+                rig_cache[rname] = append_rig(ASSETS / 'rigs' / rname)
             obj_cache['rig'] = rig_cache[rname]
             for o in obj_cache['rig']:
                 o.hide_render = False
-            rig_offset[rname] = Vector((0, 0, 0))
+            rig_offset[rname] = rig_ground_offset(obj_cache['rig'])
             cur_rig = rname
         if fname != cur_face:
             mat = face_cache.setdefault(fname, face_material(fname))
