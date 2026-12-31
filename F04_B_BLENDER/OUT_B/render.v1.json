@@ -1,7 +1,7 @@
 {
   "schema_version": "rustudio.render.v1",
   "video_file": "final.mp4",
-  "duration_s": 4.8667,
+  "duration_s": 4.866,
   "frames": 146,
   "resolution": [
     1080,
