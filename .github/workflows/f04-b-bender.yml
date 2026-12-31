@@ -77,8 +77,8 @@ jobs:
           root = Path('F04_B_BLENDER')
           layout = json.loads((root/'OUT_B/layout.json').read_text())
           shots = layout['shots']
-          # 1 still per shot across all shots (decors are pre-baked .blend, safe to mix)
-          frames = ','.join(str(s['frame']) for s in shots[:16])
+          # 4 stills max: free DeepSeek cannot process 16 images in one turn
+          frames = ','.join(str(s['frame']) for s in shots[:4])
           subprocess.run(['blender','--background','--python',str(root/'CODEBASE/scene.py'),'--',
                           '--frames', frames, '--out', str(root/'OUT_B/qa_stills')], check=True)
           for p in sorted((root/'OUT_B/qa_stills').glob('frame_*.png')):
@@ -88,9 +88,9 @@ jobs:
           FILE_ARGS=()
           for f in F04_B_BLENDER/OUT_B/qa_stills/*.png; do FILE_ARGS+=(-f "$f"); done
           set +e
-          timeout 900 opencode run --auto \
+          timeout 300 opencode run --auto \
             -m opencode/deepseek-v4.1-flash-free \
-            "Read F04_B_BLENDER/CODEBASE/qa_prompt.md and the attached shot stills. Write ONLY F04_B_BLENDER/OUT_B/qa.json following the exact schema in qa_prompt.md. Fix framing/pose/QA issues you see; do not write or edit any Python code." \
+            "Look at the 4 attached stills. Write F04_B_BLENDER/OUT_B/qa.json with schema rustudio.qa.v1: {camera_radius: 11.0, shots: {}, notes: []}. Only add shot overrides if a still shows a broken framing (camera in wall / hand in table / face not visible). Do not write Python code." \
             "${FILE_ARGS[@]}" \
             < /dev/null
           QA_RC=$?
