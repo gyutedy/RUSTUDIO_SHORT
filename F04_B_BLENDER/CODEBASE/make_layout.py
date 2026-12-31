@@ -24,7 +24,7 @@ DECOR_ORDER = [
 FACES = ['Classic Roblox Face.png', 'Friendly Smile.png', 'Shocked.png', 'Happy Wink.png']
 POSES = ['idle', 'point', 'react', 'freeze']
 RIG = 'Rigs/Starter_Blocky_Rig.blend'
-DECOR_Y = 0.0     # decor centered on the character (interiors surround the actor)
+DECOR_Y = -11.0   # GLB decors sit behind the character; camera + actor stay clear in front
 
 
 def build(timing, qa=None):
