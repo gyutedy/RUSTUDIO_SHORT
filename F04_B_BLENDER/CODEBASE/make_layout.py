@@ -53,7 +53,7 @@ def build(timing, qa=None):
         yaw = ((i % 5) - 2) * 0.12
         # Camera at eye height (~4.4) for a 5-unit character, looking at face (~4.4)
         if i == 0:
-            r, z, look_z, kind = 11.0, 4.6, 3.6, 'opening'
+            r, z, look_z, kind = 11.0, 5.0, 3.0, 'opening'
         elif close:
             r, z, look_z, kind = 5.0, 4.6, 4.3, 'close'
         elif i % 3 == 1:
@@ -65,8 +65,7 @@ def build(timing, qa=None):
             'position': [round(math.sin(yaw) * r, 4), round(math.cos(yaw) * r, 4), z],
             'look_at': [0.0, 0.0, look_z],
         }
-        step = (i % 4) - 1.5
-        cp = ov.get('character_pos') or [round(step * 0.3, 4), 0.0, 0.0]
+        cp = ov.get('character_pos') or [0.0, 0.0, 0.0]
         shots.append({
             'at': round(t0, 4),
             'end': round(t1, 4),

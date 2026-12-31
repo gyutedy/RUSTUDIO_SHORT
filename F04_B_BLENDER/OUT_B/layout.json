@@ -15,7 +15,7 @@
       "face": "Classic Roblox Face.png",
       "pose": "idle",
       "character_pos": [
-        -0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -24,12 +24,12 @@
         "position": [
           -2.6147,
           10.6847,
-          4.6
+          5.0
         ],
         "look_at": [
           0.0,
           0.0,
-          3.6
+          3.0
         ]
       },
       "shot_kind": "opening",
@@ -45,7 +45,7 @@
       "face": "Friendly Smile.png",
       "pose": "point",
       "character_pos": [
-        -0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -75,7 +75,7 @@
       "face": "Shocked.png",
       "pose": "react",
       "character_pos": [
-        0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -105,7 +105,7 @@
       "face": "Happy Wink.png",
       "pose": "idle",
       "character_pos": [
-        0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -135,7 +135,7 @@
       "face": "Classic Roblox Face.png",
       "pose": "point",
       "character_pos": [
-        -0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -165,7 +165,7 @@
       "face": "Friendly Smile.png",
       "pose": "react",
       "character_pos": [
-        -0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -195,7 +195,7 @@
       "face": "Shocked.png",
       "pose": "idle",
       "character_pos": [
-        0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -225,7 +225,7 @@
       "face": "Happy Wink.png",
       "pose": "point",
       "character_pos": [
-        0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -255,7 +255,7 @@
       "face": "Classic Roblox Face.png",
       "pose": "react",
       "character_pos": [
-        -0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -285,7 +285,7 @@
       "face": "Friendly Smile.png",
       "pose": "idle",
       "character_pos": [
-        -0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -315,7 +315,7 @@
       "face": "Shocked.png",
       "pose": "point",
       "character_pos": [
-        0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -345,7 +345,7 @@
       "face": "Happy Wink.png",
       "pose": "react",
       "character_pos": [
-        0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -375,7 +375,7 @@
       "face": "Classic Roblox Face.png",
       "pose": "idle",
       "character_pos": [
-        -0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -405,7 +405,7 @@
       "face": "Friendly Smile.png",
       "pose": "point",
       "character_pos": [
-        -0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -435,7 +435,7 @@
       "face": "Shocked.png",
       "pose": "react",
       "character_pos": [
-        0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -465,7 +465,7 @@
       "face": "Happy Wink.png",
       "pose": "idle",
       "character_pos": [
-        0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -495,7 +495,7 @@
       "face": "Classic Roblox Face.png",
       "pose": "point",
       "character_pos": [
-        -0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -525,7 +525,7 @@
       "face": "Friendly Smile.png",
       "pose": "react",
       "character_pos": [
-        -0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -555,7 +555,7 @@
       "face": "Shocked.png",
       "pose": "idle",
       "character_pos": [
-        0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -585,7 +585,7 @@
       "face": "Happy Wink.png",
       "pose": "point",
       "character_pos": [
-        0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -615,7 +615,7 @@
       "face": "Classic Roblox Face.png",
       "pose": "react",
       "character_pos": [
-        -0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -645,7 +645,7 @@
       "face": "Friendly Smile.png",
       "pose": "idle",
       "character_pos": [
-        -0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -675,7 +675,7 @@
       "face": "Shocked.png",
       "pose": "point",
       "character_pos": [
-        0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -705,7 +705,7 @@
       "face": "Happy Wink.png",
       "pose": "react",
       "character_pos": [
-        0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -735,7 +735,7 @@
       "face": "Classic Roblox Face.png",
       "pose": "idle",
       "character_pos": [
-        -0.45,
+        0.0,
         0.0,
         0.0
       ],
@@ -765,7 +765,7 @@
       "face": "Friendly Smile.png",
       "pose": "point",
       "character_pos": [
-        -0.15,
+        0.0,
         0.0,
         0.0
       ],
@@ -795,7 +795,7 @@
       "face": "Shocked.png",
       "pose": "react",
       "character_pos": [
-        0.15,
+        0.0,
         0.0,
         0.0
       ],

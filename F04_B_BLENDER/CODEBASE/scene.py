@@ -189,7 +189,7 @@ NOOB = {
 
 CHAR_HEIGHT = 5.0   # Roblox R6 human scale (matches decor TARGET_HEIGHT=8)
 HEAD_Z = 4.45       # head center for a 5-unit character
-FACE_SIZE = 0.52    # face quad half-size (head ~1.1 wide)
+FACE_SIZE = 0.42    # face quad half-size (head ~1.1 wide)
 
 
 def append_rig(path):
@@ -300,7 +300,7 @@ def pose_char(objs, pose, t, strong=False):
     """
     phase = t * 6.0
     swing = math.radians(32) * math.sin(phase)
-    dx = (t * 1.2) % 6.0 - 3.0
+    dx = math.sin(t * 1.2) * 0.8
     if pose == 'freeze':
         swing, dx = 0.0, 0.0
     elif strong:
