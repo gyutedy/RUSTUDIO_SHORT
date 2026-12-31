@@ -221,11 +221,35 @@ def face_material(name):
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes.get('Principled BSDF')
+    for n in list(nt.nodes):
+        if n.type == 'TEX_IMAGE':
+            nt.nodes.remove(n)
     tex = nt.nodes.new('ShaderNodeTexImage')
     tex.image = bpy.data.images.load(str(p), check_existing=True)
     nt.links.new(tex.outputs['Color'], bsdf.inputs['Base Color'])
     mat.diffuse_color = (0.98, 0.82, 0.28, 1.0)
     return mat
+
+
+def face_plane(name):
+    """Create a UV-mapped quad for the face, placed on the head's front (+Y)."""
+    mat = face_material(name)
+    if not mat:
+        return None
+    old = bpy.data.objects.get('FacePlane')
+    if old:
+        bpy.data.objects.remove(old, do_unlink=True)
+    mesh = bpy.data.meshes.new('FacePlaneMesh')
+    s = 0.075
+    mesh.from_pydata([(-s, 0, -s), (s, 0, -s), (s, 0, s), (-s, 0, s)], [], [(0, 1, 2, 3)])
+    uv = mesh.uv_layers.new(name='UVMap')
+    for i, co in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
+        uv.data[i].uv = co
+    mesh.materials.append(mat)
+    mesh.update()
+    obj = bpy.data.objects.new('FacePlane', mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
 
 
 def ground_decor(objs):
@@ -340,14 +364,6 @@ def main():
                 o.hide_render = False
             rig_offset[rname] = rig_ground_offset(obj_cache['rig'])
             cur_rig = rname
-        if fname != cur_face:
-            mat = face_cache.setdefault(fname, face_material(fname))
-            if mat:
-                for o in obj_cache.get('rig', []):
-                    if o.type == 'MESH' and ('head' in o.name.lower() or o.data.name.lower().startswith('head')):
-                        o.data.materials.clear()
-                        o.data.materials.append(mat)
-            cur_face = fname
         cp = shot.get('character_pos') or [0.0, 0.0, 0.0]
         strong = frame in strong_frames
         bob = pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps, strong)
@@ -356,6 +372,15 @@ def main():
             if o.parent is None:
                 o.location = Vector(cp) + rig_offset.get(rname, Vector((0, 0, 0))) + Vector((0, 0, bob))
                 o.rotation_euler.z = yaw
+        if fname != cur_face:
+            face_plane(fname)
+            cur_face = fname
+        fp = bpy.data.objects.get('FacePlane')
+        if fp:
+            cam = shot['camera']['position']
+            cam_dir = Vector((cam[0] - cp[0], cam[1] - cp[1], 0.0)).normalized()
+            fp.location = Vector((cp[0], cp[1], 0.0)) + cam_dir * 0.115 + Vector((0, 0, 0.86 + bob))
+            fp.rotation_euler = (0.0, 0.0, math.atan2(cam_dir.y, cam_dir.x) - math.pi / 2)
         c = shot['camera']
         cam.location = Vector(c['position'])
         direction = Vector(c['look_at']) - cam.location
