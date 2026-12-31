@@ -5,6 +5,9 @@ Produces rustudio.layout.v1 from timing.json (single clock) + frozen asset list.
 Pure function of timing.json + optional qa.json (DeepSeek framing/pose/QA fixes only).
 DeepSeek never writes render code: it only edits qa.json fields (camera radius,
 shot list, pose names, face names). scene.py renders deterministically from this.
+
+Staging rule: decor sits BEHIND at Y=-9, character at Y=0, camera in +Y facing
+the character's front (face visible). Shot 0 opens on Brookhaven street.
 """
 import argparse
 import json
@@ -13,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DECOR_ORDER = [
-    'low_poly_city_v2.glb',        # 0.0 s -> "In this town..." opening street
+    'brookhaven_rp.glb',           # 0.0 s -> "In this town" opening street (3D Roblox town)
     'modern_house_low_poly.glb',
     'low_poly_kitchen.glb',
     'classroom_model_1.glb',
@@ -21,6 +24,7 @@ DECOR_ORDER = [
 FACES = ['Classic Roblox Face.png', 'Friendly Smile.png', 'Shocked.png', 'Happy Wink.png']
 POSES = ['idle', 'point', 'react', 'freeze']
 RIG = 'Rigs/Starter_Blocky_Rig.blend'
+DECOR_Y = -9.0
 
 
 def build(timing, qa=None):
@@ -30,8 +34,8 @@ def build(timing, qa=None):
     duration = timing['meta']['duration_seconds']
     segments = timing.get('segments') or []
     overrides = {int(k): v for k, v in (qa.get('shots') or {}).items()}
-    radius = float(qa.get('camera_radius', 9.0))
-    radius = max(radius, 3.0)
+    radius = max(float(qa.get('camera_radius', 9.0)), 3.0)
+    rig_yaw = float(qa.get('rig_yaw', 0.0))
     shots = []
     strong = [w for w in timing.get('words', []) if w.get('is_strong')]
 
@@ -44,39 +48,38 @@ def build(timing, qa=None):
         ov = overrides.get(i, {})
         decor = ov.get('decor') or (DECOR_ORDER[min(i, len(DECOR_ORDER) - 1)] if i < len(DECOR_ORDER)
                                     else DECOR_ORDER[(i % (len(DECOR_ORDER) - 1)) + 1])
-        # Alternate: street establishing / medium / close-up on the face
-        kind = i % 3
         close = (i % 3 == 2) or (i % 2 == 1 and any(t0 <= w['start'] <= t1 for w in strong))
+        # Camera in +Y (front of character), slight yaw for variety
+        yaw = ((i % 5) - 2) * 0.12
         if i == 0:
-            r, z, look_z = 11.0, 2.4, 1.0     # opening street, character + town
-        elif close or kind == 2:
-            r, z, look_z = 3.2, 1.35, 0.95    # close-up on face
-        elif kind == 1:
-            r, z, look_z = 6.0, 1.9, 0.9      # medium shot
+            r, z, look_z, kind = 9.5, 1.7, 0.9, 'opening'
+        elif close:
+            r, z, look_z, kind = 3.4, 1.15, 0.85, 'close'
+        elif i % 3 == 1:
+            r, z, look_z, kind = 5.5, 1.35, 0.85, 'medium'
         else:
-            r, z, look_z = 9.0, 2.3, 0.9      # wide street
+            r, z, look_z, kind = 8.0, 1.6, 0.9, 'wide'
         r = float(ov.get('radius', r))
-        ang = (math.pi / 2 + ((i % 5) - 2) * 0.22) % (2 * math.pi)
-        face_word = strong[i % len(strong)]['word'].strip('[]') if strong else ''
         cam = ov.get('camera') or {
-            'position': [round(math.cos(ang) * r, 4), round(math.sin(ang) * r, 4), z],
+            'position': [round(math.sin(yaw) * r, 4), round(math.cos(yaw) * r, 4), z],
             'look_at': [0.0, 0.0, look_z],
         }
-        # Character moves between shots so it is never static
         step = (i % 4) - 1.5
-        cp = ov.get('character_pos') or [round(step * 0.35, 4), 0.0, 0.0]
+        cp = ov.get('character_pos') or [round(step * 0.3, 4), 0.0, 0.0]
         shots.append({
             'at': round(t0, 4),
             'end': round(t1, 4),
             'frame': frame,
             'decor': decor,
+            'decor_y': DECOR_Y,
             'rig': RIG,
             'face': ov.get('face') or FACES[i % len(FACES)],
             'pose': ov.get('pose') or POSES[0 if i == 0 else (i % 3)],
             'character_pos': cp,
+            'rig_yaw': rig_yaw,
             'camera': cam,
-            'shot_kind': 'opening' if i == 0 else ('close' if (close or kind == 2) else ('medium' if kind == 1 else 'wide')),
-            'cue': face_word,
+            'shot_kind': kind,
+            'cue': strong[i % len(strong)]['word'].strip('[]') if strong else '',
         })
 
     return {
@@ -84,7 +87,7 @@ def build(timing, qa=None):
         'fps': fps,
         'total_frames': total,
         'duration_seconds': duration,
-        'camera_radius_min': 9.0,
+        'decor_y': DECOR_Y,
         'shots': shots,
         'qa': qa,
     }

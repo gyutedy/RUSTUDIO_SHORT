@@ -114,8 +114,8 @@ def sync_diffuse_colors():
         mat.diffuse_color = (c[0], c[1], c[2], 1.0)
 
 
-def load_decor(path):
-    """Load a pre-baked .blend decor (never import glTF at render time)."""
+def load_decor(path, dy=-9.0):
+    """Load a pre-baked .blend decor and place it BEHIND the character (never glTF)."""
     with bpy.data.libraries.load(str(path), link=False) as (src, dst):
         dst.collections = [n for n in src.collections if n == 'Decor']
     coll = next((c for c in dst.collections if c), None)
@@ -123,7 +123,12 @@ def load_decor(path):
         raise RuntimeError(f'no Decor collection in {path}')
     if coll.name not in bpy.context.scene.collection.children:
         bpy.context.scene.collection.children.link(coll)
-    return list(coll.all_objects)
+    objs = list(coll.all_objects)
+    for o in objs:
+        if o.parent is None:
+            o.location.y += dy
+    bpy.context.view_layer.update()
+    return objs
 
 
 NOOB = {
@@ -272,7 +277,7 @@ def main():
                 o.hide_render = True
             if dname not in decor_cache:
                 baked = ASSETS / 'baked' / (Path(dname).stem + '.blend')
-                decor_cache[dname] = load_decor(baked)
+                decor_cache[dname] = load_decor(baked, float(shot.get('decor_y', -9.0)))
             obj_cache['decor'] = decor_cache[dname]
             for o in obj_cache['decor']:
                 o.hide_render = False
@@ -298,9 +303,11 @@ def main():
         cp = shot.get('character_pos') or [0.0, 0.0, 0.0]
         strong = frame in strong_frames
         bob = pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps, strong)
+        yaw = math.radians(float(shot.get('rig_yaw', 0.0)))
         for o in obj_cache.get('rig', []):
             if o.parent is None:
                 o.location = Vector(cp) + rig_offset.get(rname, Vector((0, 0, 0))) + Vector((0, 0, bob))
+                o.rotation_euler.z = yaw
         c = shot['camera']
         cam.location = Vector(c['position'])
         direction = Vector(c['look_at']) - cam.location
