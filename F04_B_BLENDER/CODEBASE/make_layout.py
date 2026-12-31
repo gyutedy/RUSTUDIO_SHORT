@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DECOR_ORDER = [
     'low_poly_city_v2.glb',        # 0.0 s -> "In this town..." opening street
     'modern_house_low_poly.glb',
-    'low_poly_kitchen_simple.glb',
+    'low_poly_kitchen.glb',
     'classroom_model_1.glb',
 ]
 FACES = ['Classic Roblox Face.png', 'Friendly Smile.png', 'Shocked.png', 'Happy Wink.png']
