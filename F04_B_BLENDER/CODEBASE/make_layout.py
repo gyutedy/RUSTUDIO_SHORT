@@ -35,7 +35,7 @@ def build(timing, qa=None):
     segments = timing.get('segments') or []
     overrides = {int(k): v for k, v in (qa.get('shots') or {}).items()}
     radius = max(float(qa.get('camera_radius', 9.0)), 3.0)
-    rig_yaw = float(qa.get('rig_yaw', 0.0))
+    rig_yaw = float(qa.get('rig_yaw', 180.0))
     shots = []
     strong = [w for w in timing.get('words', []) if w.get('is_strong')]
 
