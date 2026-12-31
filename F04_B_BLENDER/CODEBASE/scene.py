@@ -377,8 +377,8 @@ def main():
             cur_face = fname
         fp = bpy.data.objects.get('FacePlane')
         if fp:
-            cam = shot['camera']['position']
-            cam_dir = Vector((cam[0] - cp[0], cam[1] - cp[1], 0.0)).normalized()
+            cam_pos = shot['camera']['position']
+            cam_dir = Vector((cam_pos[0] - cp[0], cam_pos[1] - cp[1], 0.0)).normalized()
             fp.location = Vector((cp[0], cp[1], 0.0)) + cam_dir * 0.115 + Vector((0, 0, 0.86 + bob))
             fp.rotation_euler = (0.0, 0.0, math.atan2(cam_dir.y, cam_dir.x) - math.pi / 2)
         c = shot['camera']
