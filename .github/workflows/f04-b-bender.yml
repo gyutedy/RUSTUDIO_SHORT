@@ -90,8 +90,8 @@ jobs:
           set +e
           timeout 900 opencode run --auto \
             -m opencode/deepseek-v4.1-flash-free \
-            "${FILE_ARGS[@]}" \
             "Read F04_B_BLENDER/CODEBASE/qa_prompt.md and the attached shot stills. Write ONLY F04_B_BLENDER/OUT_B/qa.json following the exact schema in qa_prompt.md. Fix framing/pose/QA issues you see; do not write or edit any Python code." \
+            "${FILE_ARGS[@]}" \
             < /dev/null
           QA_RC=$?
           set -e
