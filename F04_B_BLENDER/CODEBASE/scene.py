@@ -240,7 +240,7 @@ def face_plane(name):
     if old:
         bpy.data.objects.remove(old, do_unlink=True)
     mesh = bpy.data.meshes.new('FacePlaneMesh')
-    s = 0.075
+    s = 0.055
     mesh.from_pydata([(-s, 0, -s), (s, 0, -s), (s, 0, s), (-s, 0, s)], [], [(0, 1, 2, 3)])
     uv = mesh.uv_layers.new(name='UVMap')
     for i, co in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
@@ -379,7 +379,7 @@ def main():
         if fp:
             cam_pos = shot['camera']['position']
             cam_dir = Vector((cam_pos[0] - cp[0], cam_pos[1] - cp[1], 0.0)).normalized()
-            fp.location = Vector((cp[0], cp[1], 0.0)) + cam_dir * 0.115 + Vector((0, 0, 0.86 + bob))
+            fp.location = Vector((cp[0], cp[1], 0.0)) + cam_dir * 0.105 + Vector((0, 0, 0.82 + bob))
             fp.rotation_euler = (0.0, 0.0, math.atan2(cam_dir.y, cam_dir.x) - math.pi / 2)
         c = shot['camera']
         cam.location = Vector(c['position'])
