@@ -24,7 +24,7 @@ DECOR_ORDER = [
 FACES = ['Classic Roblox Face.png', 'Friendly Smile.png', 'Shocked.png', 'Happy Wink.png']
 POSES = ['idle', 'point', 'react', 'freeze']
 RIG = 'Rigs/Starter_Blocky_Rig.blend'
-DECOR_Y = -4.0
+DECOR_Y = 0.0     # decor centered on the character (interiors surround the actor)
 
 
 def build(timing, qa=None):
@@ -51,14 +51,15 @@ def build(timing, qa=None):
         close = (i % 3 == 2) or (i % 2 == 1 and any(t0 <= w['start'] <= t1 for w in strong))
         # Camera in +Y (front of character), slight yaw for variety
         yaw = ((i % 5) - 2) * 0.12
+        # Camera at eye height (~4.4) for a 5-unit character, looking at face (~4.4)
         if i == 0:
-            r, z, look_z, kind = 6.5, 1.5, 0.85, 'opening'
+            r, z, look_z, kind = 11.0, 4.6, 3.6, 'opening'
         elif close:
-            r, z, look_z, kind = 3.4, 1.15, 0.85, 'close'
+            r, z, look_z, kind = 5.0, 4.6, 4.3, 'close'
         elif i % 3 == 1:
-            r, z, look_z, kind = 5.5, 1.35, 0.85, 'medium'
+            r, z, look_z, kind = 7.5, 4.8, 3.8, 'medium'
         else:
-            r, z, look_z, kind = 8.0, 1.6, 0.9, 'wide'
+            r, z, look_z, kind = 9.5, 5.0, 3.4, 'wide'
         r = float(ov.get('radius', r))
         cam = ov.get('camera') or {
             'position': [round(math.sin(yaw) * r, 4), round(math.cos(yaw) * r, 4), z],

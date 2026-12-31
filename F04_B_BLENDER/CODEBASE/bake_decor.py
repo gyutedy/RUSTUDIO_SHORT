@@ -15,7 +15,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-TARGET_SIZE = 20.0
+TARGET_HEIGHT = 8.0   # Roblox human scale: door ~4-5, ceiling ~7-8 for a 5-unit character
 MAX_MESHES = 250
 
 
@@ -76,8 +76,10 @@ def main():
     roots = roots_of(list(bpy.data.objects))
 
     mn, mx = world_bounds(meshes)
-    longest = max((mx - mn)) if mn else 0.0
-    scale = (TARGET_SIZE / longest) if longest > 0 else 1.0
+    height = (mx - mn).z if mn else 0.0
+    if height <= 0:
+        height = max((mx - mn)) if mn else 0.0
+    scale = (TARGET_HEIGHT / height) if height > 0 else 1.0
     for o in roots:
         o.scale *= scale
     bpy.context.view_layer.update()

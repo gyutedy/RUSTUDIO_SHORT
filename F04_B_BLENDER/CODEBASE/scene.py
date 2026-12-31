@@ -145,15 +145,15 @@ def box(name, size, pos, color, coll):
     return o
 
 
-def build_street(dy=-4.0):
-    """Procedural Roblox-style 3D street (ground, road, colorful houses) — deterministic."""
+def build_street(dy=0.0):
+    """Procedural Roblox-style 3D street at human scale (houses ~8, character 5)."""
     coll = bpy.data.collections.new('Street3D')
     bpy.context.scene.collection.children.link(coll)
     y = dy
-    box('Ground', (40, 40, 0.2), (0, y, -0.1), (0.40, 0.87, 0.27, 1.0), coll)
-    box('Road', (4.0, 40, 0.08), (0, y, 0.04), (0.28, 0.32, 0.40, 1.0), coll)
-    for i in range(-8, 9):
-        box('Lane_' + str(i), (0.12, 0.02, 1.0), (0, y + i * 2.2, 0.09),
+    box('Ground', (80, 80, 0.3), (0, y, -0.15), (0.40, 0.87, 0.27, 1.0), coll)
+    box('Road', (9.0, 80, 0.1), (0, y, 0.05), (0.28, 0.32, 0.40, 1.0), coll)
+    for i in range(-10, 11):
+        box('Lane_' + str(i), (0.3, 0.04, 2.8), (0, y + i * 3.6, 0.11),
             (1.0, 0.88, 0.12, 1.0), coll)
     house_colors = [
         (1.0, 0.90, 0.32, 1.0), (0.46, 0.90, 1.0, 1.0), (1.0, 0.71, 0.41, 1.0),
@@ -163,17 +163,17 @@ def build_street(dy=-4.0):
         (1.0, 0.20, 0.24, 1.0), (0.09, 0.43, 0.88, 1.0), (0.60, 0.31, 0.15, 1.0),
     ]
     for side in (-1, 1):
-        for j in range(-3, 4):
-            hx = side * 5.0
-            hy = y + j * 3.4
-            c = house_colors[(j + 3 + (side > 0)) % len(house_colors)]
-            r = roof_colors[(j + 3 + (side > 0)) % len(roof_colors)]
-            box(f'House_{side}_{j}', (3.2, 2.6, 2.4), (hx, hy, 1.2), c, coll)
-            box(f'Roof_{side}_{j}', (3.5, 2.9, 0.2), (hx, hy, 2.5), r, coll)
-            box(f'Door_{side}_{j}', (0.6, 0.12, 1.1), (hx, hy - side * 1.35, 0.55), r, coll)
-            for wx in (-0.9, 0.9):
-                box(f'Win_{side}_{j}_{wx}', (0.5, 0.1, 0.6),
-                    (hx + wx, hy - side * 1.35, 1.55), (0.61, 0.96, 1.0, 1.0), coll)
+        for j in range(-4, 5):
+            hx = side * 11.0
+            hy = y + j * 8.0
+            c = house_colors[(j + 4 + (side > 0)) % len(house_colors)]
+            r = roof_colors[(j + 4 + (side > 0)) % len(roof_colors)]
+            box(f'House_{side}_{j}', (8.0, 6.5, 7.0), (hx, hy, 3.5), c, coll)
+            box(f'Roof_{side}_{j}', (8.6, 7.1, 0.6), (hx, hy, 7.3), r, coll)
+            box(f'Door_{side}_{j}', (1.8, 0.3, 4.2), (hx, hy - side * 3.4, 2.1), r, coll)
+            for wx in (-2.4, 2.4):
+                box(f'Win_{side}_{j}_{wx}', (1.6, 0.25, 1.9),
+                    (hx + wx, hy - side * 3.4, 5.0), (0.61, 0.96, 1.0, 1.0), coll)
     return list(coll.all_objects)
 
 
@@ -187,6 +187,11 @@ NOOB = {
 }
 
 
+CHAR_HEIGHT = 5.0   # Roblox R6 human scale (matches decor TARGET_HEIGHT=8)
+HEAD_Z = 4.45       # head center for a 5-unit character
+FACE_SIZE = 0.52    # face quad half-size (head ~1.1 wide)
+
+
 def append_rig(path):
     want = 'Starter Blocky Rig'
     with bpy.data.libraries.load(str(path), link=False) as (src, dst):
@@ -195,21 +200,33 @@ def append_rig(path):
         if coll and coll.name not in bpy.context.scene.collection.children:
             bpy.context.scene.collection.children.link(coll)
     objs = [o for c in dst.collections if c for o in c.all_objects]
+    body = []
     for o in objs:
-        if o.parent is None:
-            o.scale = (0.18, 0.18, 0.18)
         if o.type == 'MESH':
             key = o.name.lower().replace(' ', '')
-            col = NOOB.get(key)
-            if col:
-                mat = solid_material('Noob_' + key, col)
+            if key in NOOB:
+                mat = solid_material('Noob_' + key, NOOB[key])
                 o.data.materials.clear()
                 o.data.materials.append(mat)
+                body.append(o)
             if 'man head' in key or 'woman head' in key:
                 o.hide_render = True
                 o.hide_viewport = True
+    # Scale from the 6 body meshes so character is exactly CHAR_HEIGHT tall, feet at Z=0
+    pts = [o.matrix_world @ Vector(c) for o in body for c in o.bound_box]
+    mn = Vector((min(p[i] for p in pts) for i in range(3)))
+    mx = Vector((max(p[i] for p in pts) for i in range(3)))
+    height = (mx.z - mn.z) or 1.0
+    s = CHAR_HEIGHT / height
+    cx, cy = (mn.x + mx.x) / 2, (mn.y + mx.y) / 2
+    for o in objs:
+        if o.parent is None:
+            o.scale = (s, s, s)
+            o.location.x -= cx * s
+            o.location.y -= cy * s
+            o.location.z -= mn.z * s
     bpy.context.view_layer.update()
-    log_bounds(path.name, objs)
+    log_bounds(path.name, body)
     return objs
 
 
@@ -240,7 +257,7 @@ def face_plane(name):
     if old:
         bpy.data.objects.remove(old, do_unlink=True)
     mesh = bpy.data.meshes.new('FacePlaneMesh')
-    s = 0.055
+    s = FACE_SIZE
     mesh.from_pydata([(-s, 0, -s), (s, 0, -s), (s, 0, s), (-s, 0, s)], [], [(0, 1, 2, 3)])
     uv = mesh.uv_layers.new(name='UVMap')
     for i, co in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]):
@@ -276,30 +293,31 @@ def rig_ground_offset(objs):
 
 
 def pose_char(objs, pose, t, strong=False):
-    """Deterministic animated pose from (pose name, t, strong beat). Never cumulative."""
-    walk = math.sin(t * 7.0)
-    swing = math.radians(28) * walk
-    bob = abs(math.sin(t * 7.0)) * 0.04
-    if pose == 'freeze' or strong:
-        swing = math.radians(-70) if strong else 0.0
-        bob = 0.0
+    """Deterministic walking animation on body MESHES (not inactive armature bones).
+    Returns horizontal forward displacement dx (walking), never a vertical bob.
+    """
+    phase = t * 6.0
+    swing = math.radians(32) * math.sin(phase)
+    dx = (t * 1.2) % 6.0 - 3.0
+    if pose == 'freeze':
+        swing, dx = 0.0, 0.0
+    elif strong:
+        swing = math.radians(-75)
     for o in objs:
-        if o.type != 'ARMATURE' or not o.pose:
+        if o.type != 'MESH':
             continue
-        for b in o.pose.bones:
-            n = b.name.lower()
-            if 'head' in n:
-                b.rotation_euler = (0.0, 0.0, math.sin(t * 2.4) * 0.14)
-            elif 'leftarm' in n or ('arm' in n and 'left' in n):
-                b.rotation_euler = (swing, 0.0, 0.0)
-            elif 'rightarm' in n or ('arm' in n and 'right' in n):
-                b.rotation_euler = (-swing, 0.0, 0.0)
-            elif 'leftleg' in n or ('leg' in n and 'left' in n):
-                b.rotation_euler = (-swing * 0.8, 0.0, 0.0)
-            elif 'rightleg' in n or ('leg' in n and 'right' in n):
-                b.rotation_euler = (swing * 0.8, 0.0, 0.0)
-        return bob
-    return 0.0
+        key = o.name.lower().replace(' ', '')
+        if key == 'leftarm':
+            o.rotation_euler = (swing, 0.0, 0.0)
+        elif key == 'rightarm':
+            o.rotation_euler = (-swing, 0.0, 0.0)
+        elif key == 'leftleg':
+            o.rotation_euler = (-swing * 0.8, 0.0, 0.0)
+        elif key == 'rightleg':
+            o.rotation_euler = (swing * 0.8, 0.0, 0.0)
+        elif key == 'head':
+            o.rotation_euler = (0.0, 0.0, math.sin(t * 2.0) * 0.08)
+    return dx
 
 
 def active_shot(shots, frame):
@@ -366,11 +384,12 @@ def main():
             cur_rig = rname
         cp = shot.get('character_pos') or [0.0, 0.0, 0.0]
         strong = frame in strong_frames
-        bob = pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps, strong)
+        dx = pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps, strong)
         yaw = math.radians(float(shot.get('rig_yaw', 0.0)))
+        pos = Vector((cp[0] + dx, cp[1], 0.0)) + rig_offset.get(rname, Vector((0, 0, 0)))
         for o in obj_cache.get('rig', []):
             if o.parent is None:
-                o.location = Vector(cp) + rig_offset.get(rname, Vector((0, 0, 0))) + Vector((0, 0, bob))
+                o.location = pos
                 o.rotation_euler.z = yaw
         if fname != cur_face:
             face_plane(fname)
@@ -378,8 +397,8 @@ def main():
         fp = bpy.data.objects.get('FacePlane')
         if fp:
             cam_pos = shot['camera']['position']
-            cam_dir = Vector((cam_pos[0] - cp[0], cam_pos[1] - cp[1], 0.0)).normalized()
-            fp.location = Vector((cp[0], cp[1], 0.0)) + cam_dir * 0.105 + Vector((0, 0, 0.82 + bob))
+            cam_dir = Vector((cam_pos[0] - pos.x, cam_pos[1] - pos.y, 0.0)).normalized()
+            fp.location = Vector((pos.x, pos.y, 0.0)) + cam_dir * 0.62 + Vector((0, 0, HEAD_Z))
             fp.rotation_euler = (0.0, 0.0, math.atan2(cam_dir.y, cam_dir.x) - math.pi / 2)
         c = shot['camera']
         cam.location = Vector(c['position'])
