@@ -88,14 +88,18 @@ jobs:
           FILE_ARGS=()
           for f in F04_B_BLENDER/OUT_B/qa_stills/*.png; do FILE_ARGS+=(-f "$f"); done
           set +e
-          timeout 300 opencode run --auto \
-            -m opencode/deepseek-v4.1-flash-free \
-            "Look at the 4 attached stills. Write F04_B_BLENDER/OUT_B/qa.json with schema rustudio.qa.v1: {camera_radius: 11.0, shots: {}, notes: []}. Only add shot overrides if a still shows a broken framing (camera in wall / hand in table / face not visible). Do not write Python code." \
-            "${FILE_ARGS[@]}" \
-            < /dev/null
-          QA_RC=$?
+          QA_RC=1
+          for attempt in 1 2; do
+            timeout 90 opencode run --auto \
+              -m opencode/deepseek-v4.1-flash-free \
+              "Look at the 4 attached stills. Write F04_B_BLENDER/OUT_B/qa.json with schema rustudio.qa.v1: {camera_radius: 11.0, shots: {}, notes: []}. Only add shot overrides if a still shows a broken framing (camera in wall / hand in table / face not visible). Do not write Python code." \
+              "${FILE_ARGS[@]}" \
+              < /dev/null
+            QA_RC=$?
+            echo "opencode QA attempt $attempt exit=$QA_RC"
+            if [ -f F04_B_BLENDER/OUT_B/qa.json ]; then break; fi
+          done
           set -e
-          echo "opencode QA exit=$QA_RC"
           if python F04_B_BLENDER/CODEBASE/validate_qa.py F04_B_BLENDER/OUT_B/qa.json; then
             python F04_B_BLENDER/CODEBASE/make_layout.py --qa F04_B_BLENDER/OUT_B/qa.json
           else
