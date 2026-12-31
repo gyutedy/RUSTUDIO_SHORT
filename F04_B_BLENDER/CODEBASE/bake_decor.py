@@ -47,8 +47,29 @@ def main():
     if not objs:
         raise SystemExit(f'no mesh in {src}')
 
+    # Cap mesh count (Blender 4.2 headless segfaults on thousands of objects)
+    MAX_MESHES = 250
+    if len(objs) > MAX_MESHES:
+        ranked = sorted(objs, key=lambda o: len(o.data.polygons), reverse=True)
+        for o in ranked[MAX_MESHES:]:
+            bpy.data.objects.remove(o, do_unlink=True)
+        objs = ranked[:MAX_MESHES]
+
     sync_diffuse()
 
+    # Normalize scale: largest dimension -> 20 units (matches the town bas-relief)
+    pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
+    mn = Vector((min(p[i] for p in pts) for i in range(3)))
+    mx = Vector((max(p[i] for p in pts) for i in range(3)))
+    span = mx - mn
+    longest = max(span.x, span.y, span.z)
+    scale = (20.0 / longest) if longest > 0 else 1.0
+    for o in objs:
+        if o.parent is None:
+            o.scale *= scale
+    bpy.context.view_layer.update()
+
+    # Center on XY, rest lowest point on Z=0
     pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
     mn = Vector((min(p[i] for p in pts) for i in range(3)))
     mx = Vector((max(p[i] for p in pts) for i in range(3)))
@@ -73,7 +94,7 @@ def main():
             coll.objects.link(o)
 
     bpy.ops.wm.save_as_mainfile(filepath=str(dst))
-    print(f'[bake] {src.name} -> {dst.name} | meshes={len(objs)} size={tuple(round(v,2) for v in (mx-mn))}', flush=True)
+    print(f'[bake] {src.name} -> {dst.name} | meshes={len(objs)} scale={round(scale,4)} size={tuple(round(v,2) for v in (mx-mn))}', flush=True)
 
 
 if __name__ == '__main__':
