@@ -200,6 +200,7 @@ def append_rig(path):
         if coll and coll.name not in bpy.context.scene.collection.children:
             bpy.context.scene.collection.children.link(coll)
     objs = [o for c in dst.collections if c for o in c.all_objects]
+    bpy.context.view_layer.update()
     body = []
     for o in objs:
         if o.type == 'MESH':
@@ -216,6 +217,7 @@ def append_rig(path):
     pts = [o.matrix_world @ Vector(c) for o in body for c in o.bound_box]
     mn = Vector((min(p[i] for p in pts) for i in range(3)))
     mx = Vector((max(p[i] for p in pts) for i in range(3)))
+    print(f'[rig] body={len(body)} raw_min={tuple(round(v,2) for v in mn)} raw_max={tuple(round(v,2) for v in mx)}', flush=True)
     height = (mx.z - mn.z) or 1.0
     s = CHAR_HEIGHT / height
     cx, cy = (mn.x + mx.x) / 2, (mn.y + mx.y) / 2
