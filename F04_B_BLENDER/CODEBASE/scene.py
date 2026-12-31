@@ -188,27 +188,15 @@ NOOB = {
 
 
 def append_rig(path):
-    want = 'Starter Blocky Rig'
+    """Load a pre-baked upright rig (no runtime rotation/scaling)."""
     with bpy.data.libraries.load(str(path), link=False) as (src, dst):
-        dst.collections = [n for n in src.collections if n == want]
-    for coll in dst.collections:
-        if coll and coll.name not in bpy.context.scene.collection.children:
-            bpy.context.scene.collection.children.link(coll)
-    objs = [o for c in dst.collections if c for o in c.all_objects]
-    for o in objs:
-        if o.parent is None:
-            o.rotation_euler = (math.radians(90), 0.0, 0.0)
-            o.scale = (0.18, 0.18, 0.18)
-        if o.type == 'MESH':
-            key = o.name.lower().replace(' ', '')
-            col = NOOB.get(key)
-            if col:
-                mat = solid_material('Noob_' + key, col)
-                o.data.materials.clear()
-                o.data.materials.append(mat)
-            if 'man head' in key or 'woman head' in key:
-                o.hide_render = True
-                o.hide_viewport = True
+        dst.collections = [n for n in src.collections if n == 'Rig']
+    coll = next((c for c in dst.collections if c), None)
+    if coll is None:
+        raise RuntimeError(f'no Rig collection in {path}')
+    if coll.name not in bpy.context.scene.collection.children:
+        bpy.context.scene.collection.children.link(coll)
+    objs = list(coll.all_objects)
     bpy.context.view_layer.update()
     log_bounds(path.name, objs)
     return objs
@@ -336,11 +324,12 @@ def main():
             for o in obj_cache.get('rig', []):
                 o.hide_render = True
             if rname not in rig_cache:
-                rig_cache[rname] = append_rig(ASSETS / 'rigs' / rname)
+                baked = ASSETS / 'baked' / (Path(rname).stem + '.blend')
+                rig_cache[rname] = append_rig(baked)
             obj_cache['rig'] = rig_cache[rname]
             for o in obj_cache['rig']:
                 o.hide_render = False
-            rig_offset[rname] = rig_ground_offset(obj_cache['rig'])
+            rig_offset[rname] = Vector((0, 0, 0))
             cur_rig = rname
         if fname != cur_face:
             mat = face_cache.setdefault(fname, face_material(fname))

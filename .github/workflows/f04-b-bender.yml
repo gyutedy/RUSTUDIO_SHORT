@@ -53,6 +53,12 @@ jobs:
           ls -1 F04_B_BLENDER/assets/decors/
           blender --version | head -n 1
           opencode --version
+      - name: Baker le rig (1 process Blender)
+        run: |
+          mkdir -p F04_B_BLENDER/assets/baked
+          blender --background --python F04_B_BLENDER/CODEBASE/bake_rig.py -- \
+            F04_B_BLENDER/assets/rigs/Rigs/Starter_Blocky_Rig.blend \
+            F04_B_BLENDER/assets/baked/Starter_Blocky_Rig.blend
       - name: Baker les décors (1 GLB = 1 process Blender)
         run: |
           mkdir -p F04_B_BLENDER/assets/baked
