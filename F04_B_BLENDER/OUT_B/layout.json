@@ -14,22 +14,24 @@
       "face": "Classic Roblox Face.png",
       "pose": "idle",
       "character_pos": [
-        0.0,
+        -0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          8.9449,
-          8.9449,
-          6.5
+          4.6853,
+          9.9523,
+          2.4
         ],
         "look_at": [
           0.0,
           0.0,
           1.0
         ]
-      }
+      },
+      "shot_kind": "opening",
+      "cue": "everything"
     },
     {
       "at": 2.56,
@@ -40,22 +42,24 @@
       "face": "Friendly Smile.png",
       "pose": "point",
       "character_pos": [
-        0.0,
+        -0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          10.8147,
-          6.5623,
-          7.1
+          0.6983,
+          3.1229,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "midnight."
     },
     {
       "at": 3.88,
@@ -66,22 +70,24 @@
       "face": "Shocked.png",
       "pose": "react",
       "character_pos": [
-        0.0,
+        0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          12.0647,
-          3.8035,
-          7.7
+          0.0,
+          3.2,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "Tuesday,"
     },
     {
       "at": 7.88,
@@ -90,24 +96,26 @@
       "decor": "classroom_model_1.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Happy Wink.png",
-      "pose": "freeze",
+      "pose": "idle",
       "character_pos": [
-        0.0,
+        0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          12.623,
-          0.8267,
-          6.5
+          -0.6983,
+          3.1229,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "dollars."
     },
     {
       "at": 9.84,
@@ -116,24 +124,26 @@
       "decor": "low_poly_kitchen.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Classic Roblox Face.png",
-      "pose": "idle",
+      "pose": "point",
       "character_pos": [
-        0.0,
+        -0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          12.4577,
-          -2.1975,
-          7.1
+          -2.5556,
+          5.4285,
+          1.9
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "medium",
+      "cue": "Biscuit,"
     },
     {
       "at": 12.06,
@@ -142,24 +152,26 @@
       "decor": "classroom_model_1.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Friendly Smile.png",
-      "pose": "point",
+      "pose": "react",
       "character_pos": [
-        0.0,
+        -0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          11.5783,
-          -5.0957,
-          7.7
+          1.363,
+          2.8952,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": ".55,"
     },
     {
       "at": 14.5,
@@ -168,24 +180,26 @@
       "decor": "modern_house_low_poly.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Shocked.png",
-      "pose": "react",
+      "pose": "idle",
       "character_pos": [
-        0.0,
+        0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          10.0351,
-          -7.7019,
-          6.5
+          1.9641,
+          8.7831,
+          2.3
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "wide",
+      "cue": "lantern"
     },
     {
       "at": 16.92,
@@ -194,24 +208,26 @@
       "decor": "low_poly_kitchen.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Happy Wink.png",
-      "pose": "freeze",
+      "pose": "point",
       "character_pos": [
-        0.0,
+        0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          7.9167,
-          -9.8665,
-          7.1
+          0.0,
+          3.2,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "remember,"
     },
     {
       "at": 19.78,
@@ -220,24 +236,26 @@
       "decor": "classroom_model_1.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Classic Roblox Face.png",
-      "pose": "idle",
+      "pose": "react",
       "character_pos": [
-        0.0,
+        -0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          5.3445,
-          -11.4655,
-          7.7
+          -0.6983,
+          3.1229,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "dollars."
     },
     {
       "at": 21.24,
@@ -246,24 +264,26 @@
       "decor": "modern_house_low_poly.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Friendly Smile.png",
-      "pose": "point",
+      "pose": "idle",
       "character_pos": [
-        0.0,
+        -0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          2.466,
-          -12.4073,
-          6.5
+          -3.8335,
+          8.1428,
+          2.3
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "wide",
+      "cue": "remembered"
     },
     {
       "at": 23.08,
@@ -272,24 +292,26 @@
       "decor": "low_poly_kitchen.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Shocked.png",
-      "pose": "react",
+      "pose": "point",
       "character_pos": [
-        0.0,
+        0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -0.554,
-          -12.6379,
-          7.1
+          2.5556,
+          5.4285,
+          1.9
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "medium",
+      "cue": "everything."
     },
     {
       "at": 25.02,
@@ -298,24 +320,26 @@
       "decor": "classroom_model_1.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Happy Wink.png",
-      "pose": "freeze",
+      "pose": "react",
       "character_pos": [
-        0.0,
+        0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -3.5421,
-          -12.144,
-          7.7
+          0.6983,
+          3.1229,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "A"
     },
     {
       "at": 26.58,
@@ -326,22 +350,24 @@
       "face": "Classic Roblox Face.png",
       "pose": "idle",
       "character_pos": [
-        0.0,
+        -0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -6.3273,
-          -10.9539,
-          6.5
+          0.0,
+          9.0,
+          2.3
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "wide",
+      "cue": "held"
     },
     {
       "at": 27.3,
@@ -352,22 +378,24 @@
       "face": "Friendly Smile.png",
       "pose": "point",
       "character_pos": [
-        0.0,
+        -0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -8.7497,
-          -9.1359,
-          7.1
+          -0.6983,
+          3.1229,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "lantern"
     },
     {
       "at": 30.16,
@@ -378,22 +406,24 @@
       "face": "Shocked.png",
       "pose": "react",
       "character_pos": [
-        0.0,
+        0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -10.6705,
-          -6.7943,
-          7.7
+          -1.363,
+          2.8952,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "Biscuit"
     },
     {
       "at": 31.46,
@@ -402,24 +432,26 @@
       "decor": "modern_house_low_poly.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Happy Wink.png",
-      "pose": "freeze",
+      "pose": "idle",
       "character_pos": [
-        0.0,
+        0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -11.9797,
-          -4.0631,
-          6.5
+          1.363,
+          2.8952,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "sitting"
     },
     {
       "at": 32.82,
@@ -428,24 +460,26 @@
       "decor": "low_poly_kitchen.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Classic Roblox Face.png",
-      "pose": "idle",
+      "pose": "point",
       "character_pos": [
-        0.0,
+        -0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -12.6022,
-          -1.099,
-          7.1
+          1.3094,
+          5.8554,
+          1.9
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "medium",
+      "cue": "years,"
     },
     {
       "at": 35.84,
@@ -454,24 +488,26 @@
       "decor": "classroom_model_1.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Friendly Smile.png",
-      "pose": "point",
+      "pose": "react",
       "character_pos": [
-        0.0,
+        -0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -12.5022,
-          1.928,
-          7.7
+          0.0,
+          3.2,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "Biscuit."
     },
     {
       "at": 37.34,
@@ -480,24 +516,26 @@
       "decor": "modern_house_low_poly.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Shocked.png",
-      "pose": "react",
+      "pose": "idle",
       "character_pos": [
-        0.0,
+        0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -11.6856,
-          4.8446,
-          6.5
+          -1.9641,
+          8.7831,
+          2.3
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "wide",
+      "cue": "Grandma"
     },
     {
       "at": 38.24,
@@ -506,24 +544,26 @@
       "decor": "low_poly_kitchen.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Happy Wink.png",
-      "pose": "freeze",
+      "pose": "point",
       "character_pos": [
-        0.0,
+        0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -10.1991,
-          7.4834,
-          7.1
+          -2.5556,
+          5.4285,
+          1.9
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "medium",
+      "cue": "doesn't"
     },
     {
       "at": 40.32,
@@ -532,24 +572,26 @@
       "decor": "classroom_model_1.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Classic Roblox Face.png",
-      "pose": "idle",
+      "pose": "react",
       "character_pos": [
-        0.0,
+        -0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -8.1279,
-          9.6933,
-          7.7
+          1.363,
+          2.8952,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "whispered,"
     },
     {
       "at": 41.62,
@@ -558,24 +600,26 @@
       "decor": "modern_house_low_poly.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Friendly Smile.png",
-      "pose": "point",
+      "pose": "idle",
       "character_pos": [
-        0.0,
+        -0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -5.5908,
-          11.3475,
-          6.5
+          1.9641,
+          8.7831,
+          2.3
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "wide",
+      "cue": "pretending"
     },
     {
       "at": 42.94,
@@ -584,24 +628,26 @@
       "decor": "low_poly_kitchen.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Shocked.png",
-      "pose": "react",
+      "pose": "point",
       "character_pos": [
-        0.0,
+        0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          -2.7333,
-          12.3512,
-          7.1
+          0.0,
+          6.0,
+          1.9
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "medium",
+      "cue": "years."
     },
     {
       "at": 44.02,
@@ -610,24 +656,26 @@
       "decor": "classroom_model_1.glb",
       "rig": "Rigs/Starter_Blocky_Rig.blend",
       "face": "Happy Wink.png",
-      "pose": "freeze",
+      "pose": "react",
       "character_pos": [
-        0.0,
+        0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          0.281,
-          12.6469,
-          7.7
+          -0.6983,
+          3.1229,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "everything"
     },
     {
       "at": 45.3,
@@ -638,22 +686,24 @@
       "face": "Classic Roblox Face.png",
       "pose": "idle",
       "character_pos": [
-        0.0,
+        -0.525,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          3.2791,
-          12.2176,
-          6.5
+          -3.8335,
+          8.1428,
+          2.3
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.9
         ]
-      }
+      },
+      "shot_kind": "wide",
+      "cue": "midnight."
     },
     {
       "at": 46.42,
@@ -664,22 +714,24 @@
       "face": "Friendly Smile.png",
       "pose": "point",
       "character_pos": [
-        0.0,
+        -0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          6.0893,
-          11.088,
-          7.1
+          1.363,
+          2.8952,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "Tuesday,"
     },
     {
       "at": 48.2,
@@ -690,22 +742,24 @@
       "face": "Shocked.png",
       "pose": "react",
       "character_pos": [
-        0.0,
+        0.175,
         0.0,
         0.0
       ],
       "camera": {
         "position": [
-          8.5504,
-          9.3227,
-          7.7
+          0.6983,
+          3.1229,
+          1.35
         ],
         "look_at": [
           0.0,
           0.0,
-          1.0
+          0.95
         ]
-      }
+      },
+      "shot_kind": "close",
+      "cue": "dollars."
     }
   ],
   "qa": {}

@@ -146,7 +146,7 @@ def append_rig(path):
     objs = [o for c in dst.collections if c for o in c.all_objects]
     for o in objs:
         if o.parent is None:
-            o.scale = (0.4, 0.4, 0.4)
+            o.scale = (0.18, 0.18, 0.18)
         if o.type == 'MESH':
             key = o.name.lower().replace(' ', '')
             col = NOOB.get(key)
@@ -201,25 +201,31 @@ def rig_ground_offset(objs):
     return Vector((0.0, 0.0, -min(p.z for p in pts))) if pts else Vector((0, 0, 0))
 
 
-def pose_char(objs, pose, t):
-    """Deterministic pose from (pose name, t). Idle motion, never cumulative."""
-    sw = math.sin(t * 3.2) * 0.12
-    if pose == 'freeze':
-        sw = 0.0
+def pose_char(objs, pose, t, strong=False):
+    """Deterministic animated pose from (pose name, t, strong beat). Never cumulative."""
+    walk = math.sin(t * 7.0)
+    swing = math.radians(28) * walk
+    bob = abs(math.sin(t * 7.0)) * 0.04
+    if pose == 'freeze' or strong:
+        swing = math.radians(-70) if strong else 0.0
+        bob = 0.0
     for o in objs:
         if o.type != 'ARMATURE' or not o.pose:
             continue
         for b in o.pose.bones:
             n = b.name.lower()
             if 'head' in n:
-                b.rotation_euler = (0.0, 0.0, sw * 0.5)
-            elif 'upperarm' in n or 'arm' in n:
-                if pose == 'point':
-                    b.rotation_euler = (math.radians(-65), 0.0, 0.0)
-                elif pose == 'react':
-                    b.rotation_euler = (math.radians(-25), 0.0, sw)
-                else:
-                    b.rotation_euler = (0.0, 0.0, sw)
+                b.rotation_euler = (0.0, 0.0, math.sin(t * 2.4) * 0.14)
+            elif 'leftarm' in n or ('arm' in n and 'left' in n):
+                b.rotation_euler = (swing, 0.0, 0.0)
+            elif 'rightarm' in n or ('arm' in n and 'right' in n):
+                b.rotation_euler = (-swing, 0.0, 0.0)
+            elif 'leftleg' in n or ('leg' in n and 'left' in n):
+                b.rotation_euler = (-swing * 0.8, 0.0, 0.0)
+            elif 'rightleg' in n or ('leg' in n and 'right' in n):
+                b.rotation_euler = (swing * 0.8, 0.0, 0.0)
+        return bob
+    return 0.0
 
 
 def active_shot(shots, frame):
@@ -235,6 +241,8 @@ def active_shot(shots, frame):
 def main():
     a = parse_args()
     layout = json.loads(Path(a.layout).read_text(encoding='utf-8'))
+    timing = json.loads((ROOT / 'F02_GRIMALDUS/OUT/timing.json').read_text(encoding='utf-8'))
+    strong_frames = {w['start_frame'] for w in timing.get('words', []) if w.get('is_strong')}
     shots = layout['shots']
     fps = layout['fps']
     total = layout['total_frames']
@@ -288,10 +296,11 @@ def main():
                         o.data.materials.append(mat)
             cur_face = fname
         cp = shot.get('character_pos') or [0.0, 0.0, 0.0]
+        strong = frame in strong_frames
+        bob = pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps, strong)
         for o in obj_cache.get('rig', []):
             if o.parent is None:
-                o.location = Vector(cp) + rig_offset.get(rname, Vector((0, 0, 0)))
-        pose_char(obj_cache.get('rig', []), shot.get('pose', 'idle'), frame / fps)
+                o.location = Vector(cp) + rig_offset.get(rname, Vector((0, 0, 0))) + Vector((0, 0, bob))
         c = shot['camera']
         cam.location = Vector(c['position'])
         direction = Vector(c['look_at']) - cam.location

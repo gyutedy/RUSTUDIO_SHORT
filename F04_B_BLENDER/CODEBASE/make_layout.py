@@ -30,11 +30,11 @@ def build(timing, qa=None):
     duration = timing['meta']['duration_seconds']
     segments = timing.get('segments') or []
     overrides = {int(k): v for k, v in (qa.get('shots') or {}).items()}
-    radius = float(qa.get('camera_radius', 11.0))
-    radius = max(radius, 9.0)  # never inside the character / walls
+    radius = float(qa.get('camera_radius', 9.0))
+    radius = max(radius, 3.0)
     shots = []
+    strong = [w for w in timing.get('words', []) if w.get('is_strong')]
 
-    # Shot 0 always opens on the town (required by "In this town" formula)
     n_seg = max(1, len(segments))
     for i in range(n_seg):
         seg = segments[i] if segments else {}
@@ -44,12 +44,27 @@ def build(timing, qa=None):
         ov = overrides.get(i, {})
         decor = ov.get('decor') or (DECOR_ORDER[min(i, len(DECOR_ORDER) - 1)] if i < len(DECOR_ORDER)
                                     else DECOR_ORDER[(i % (len(DECOR_ORDER) - 1)) + 1])
-        ang = (math.pi / 4 - i * 0.24) % (2 * math.pi)
-        r = float(ov.get('radius', radius)) * 1.15
+        # Alternate: street establishing / medium / close-up on the face
+        kind = i % 3
+        close = (i % 3 == 2) or (i % 2 == 1 and any(t0 <= w['start'] <= t1 for w in strong))
+        if i == 0:
+            r, z, look_z = 11.0, 2.4, 1.0     # opening street, character + town
+        elif close or kind == 2:
+            r, z, look_z = 3.2, 1.35, 0.95    # close-up on face
+        elif kind == 1:
+            r, z, look_z = 6.0, 1.9, 0.9      # medium shot
+        else:
+            r, z, look_z = 9.0, 2.3, 0.9      # wide street
+        r = float(ov.get('radius', r))
+        ang = (math.pi / 2 + ((i % 5) - 2) * 0.22) % (2 * math.pi)
+        face_word = strong[i % len(strong)]['word'].strip('[]') if strong else ''
         cam = ov.get('camera') or {
-            'position': [round(math.cos(ang) * r, 4), round(math.sin(ang) * r, 4), round(6.5 + (i % 3) * 0.6, 4)],
-            'look_at': [0.0, 0.0, 1.0],
+            'position': [round(math.cos(ang) * r, 4), round(math.sin(ang) * r, 4), z],
+            'look_at': [0.0, 0.0, look_z],
         }
+        # Character moves between shots so it is never static
+        step = (i % 4) - 1.5
+        cp = ov.get('character_pos') or [round(step * 0.35, 4), 0.0, 0.0]
         shots.append({
             'at': round(t0, 4),
             'end': round(t1, 4),
@@ -57,9 +72,11 @@ def build(timing, qa=None):
             'decor': decor,
             'rig': RIG,
             'face': ov.get('face') or FACES[i % len(FACES)],
-            'pose': ov.get('pose') or POSES[i % len(POSES)],
-            'character_pos': ov.get('character_pos') or [0.0, 0.0, 0.0],
+            'pose': ov.get('pose') or POSES[0 if i == 0 else (i % 3)],
+            'character_pos': cp,
             'camera': cam,
+            'shot_kind': 'opening' if i == 0 else ('close' if (close or kind == 2) else ('medium' if kind == 1 else 'wide')),
+            'cue': face_word,
         })
 
     return {
