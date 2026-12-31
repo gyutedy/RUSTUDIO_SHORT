@@ -11,7 +11,14 @@ __pycache__/
 *.jpeg
 *.gif
 !F04_B_BLENDER/assets/faces/*.png
+!F04_C_TOWN/assets/**/*.png
+!F04_C_TOWN/assets/**/*.jpg
+!F04_C_TOWN/assets/**/*.wav
+!F04_C_TOWN/assets/**/*.mp3
+!F04_C_TOWN/assets/**/*.mp4
+!F04_C_TOWN/examples/**/*.mp4
 !**/.gitkeep
+moteur c/
 F03_FULGUR/OUT/chunks/
 F04_MACHINA/OUT/chunks/
 .tmp/

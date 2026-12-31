@@ -73,6 +73,7 @@ Règle absolue : **Aucun transfert sans validation CUSTOS aux deux extrémités.
 | 4 | 2026-12-25 | RS_B_FORGE | `Content.zip` (Gumroad) | F04-B/assets | 7 `.blend` + add-on + 382 faces 2K | OK | — | VALIDÉ |
 | 5 | 2026-12-25 | RS_B_FORGE | `sk/*.glb` (Sketchfab) | F04-B/assets/decors | 4 `.glb` (dont cuisine simplifiée 2488→100 meshes) | OK | — | VALIDÉ |
 | 6 | 2026-12-25 | RS_B_FORGE | F02 OUT | F04-B IN | `timing.json` → `layout.json` (27 plans, plan 0 = ville) | OK | OK | VALIDÉ |
+| 7 | 2026-12-31 | RS_C_FORGE | `moteur c/town-story-engine-main.zip` | F04-C | 848 fichiers (160,8 Mo) : moteur autonome + `LICENSE` | OK | — | VALIDÉ |
 
 ---
 

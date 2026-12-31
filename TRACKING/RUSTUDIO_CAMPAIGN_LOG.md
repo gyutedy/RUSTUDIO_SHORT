@@ -5,21 +5,22 @@
 
 ---
 
-## Statut de la Flotte (v2 — routeur F04 A/B)
+## Statut de la Flotte (v3 — routeur F04 A/B/C)
 
 | Frégate | Nom | Rôle | Statut | Date de Scellement |
 |---------|-----|------|--------|--------------------|
-| F00 | MASTER_OF_WATCH | Telegram, gates, dispatch, livraison (A/B) | SCELLÉE — ROUTAGE A/B | 2026-12-25 |
+| F00 | MASTER_OF_WATCH | Telegram, gates, dispatch, livraison (A/B/C) | SCELLÉE — ROUTAGE A/B/C | 2026-12-31 |
 | F01 | CERVEAU | Gemini Chat → story.v1.json + audio_clean.mp3 | SCELLÉE | 2026-12-23 |
 | F02 | GRIMALDUS | Whisper → timing.json (`rustudio.timing.v1`) | SCELLÉE — TEST PROD RÉUSSI | 2026-12-23 |
 | F03 | FULGUR | Rojo + rustudio → place.rbxlx + poses.json + sheet.jpg | SCELLÉE | 2026-12-24 |
 | F04-A | MACHINA | rustudio frames + mux → OUT_A/final.mp4 | **FIGÉE** — RENDU VALIDÉ (`KEEP`) | 2026-12-25 |
-| F04-B | BLENDER | bpy déterministe + DeepSeek QA → OUT_B/final.mp4 | FORGÉE — EN ATTENTE SMOKE | 2026-12-25 |
+| F04-B | BLENDER | bpy déterministe + DeepSeek QA → OUT_B/final.mp4 | PRÊTE À DÉPLOYER (non touchée) | 2026-12-31 |
+| F04-C | TOWN | moteur Town Story autonome → OUT_C/ | FORGÉE — EN ATTENTE TEST DEMO | 2026-12-31 |
 
 **Compteur de Guerre :**
 [████] 4/4 frégates de base scellées
-[████] F04-A figée (référence) + F04-B forgée
-[███░] 3/4 tests de production réussis (F02, F04-A ; smoke B à venir)
+[████] F04-A figée + F04-B prête + F04-C forgée
+[███░] 3/4 tests de production réussis (F02, F04-A, smoke B 1/10 validé ; demo C à venir)
 [██░░] 2/2 crédits assets (rigs OK, Sketchfab pending)
 
 ---
@@ -108,6 +109,9 @@ F04-B BLENDER ──► OUT_B/final.mp4 ──► F00 livraison Telegram (/engin
 | 2026-12-25 | F04-B | FORGE | `F04_B_BLENDER/` (assets, `make_layout.py`, `scene.py`, `render_b.py`, `qa_prompt.md`) | ✓ |
 | 2026-12-25 | F04-B | FORGE | `.github/workflows/f04-b-bender.yml` + `custos.py F04B` + routage F00 A/B | ✓ |
 | 2026-12-25 | TRACKING | INIT | `TRACKING/` (cookie-cutter CRUSADER) — `CAMPAIGN_LOG` + `TRANSFER_LOG` | ✓ |
+| 2026-12-31 | F04-B | VALIDÉ | 1/10 (146 frames) `KEEP` : échelle humaine Roblox, marche, visage, décors recalés — B prête à déployer | ✓ |
+| 2026-12-31 | F04-C | FORGE | Extraction `town-story-engine-main.zip` (848 fichiers, 160,8 Mo, `LICENSE` conservée) dans `F04_C_TOWN/` autonome | ✓ |
+| 2026-12-31 | F00 | ROUTAGE | `/run F04 A\|B\|C`, `/engine A\|B\|C`, `WORKFLOWS["F04C"]`, `f04-c-town.yml`, `custos F04C` | ✓ |
 
 ---
 

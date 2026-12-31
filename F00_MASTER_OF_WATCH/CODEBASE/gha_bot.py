@@ -134,7 +134,7 @@ def deliver(gh, run_id, frigate, chat_id, st):
         send(chat_id, f"⚠️ *{frigate}* OK mais aucun artifact.\n{url}")
         return
 
-    pref = {"F02": "timing-json", "F03": "scene", "F04": "final", "F04B": "final_b"}.get(frigate, "")
+    pref = {"F02": "timing-json", "F03": "scene", "F04": "final", "F04B": "final_b", "F04C": "final_c"}.get(frigate, "")
     art = next((a for a in arts if pref and a.get("name", "").startswith(pref)), None)
     art = art or max(arts, key=lambda a: a.get("size_in_bytes", 0))
     raw = gh.download_artifact_zip(art["id"])
@@ -163,7 +163,7 @@ def deliver(gh, run_id, frigate, chat_id, st):
             data = zf.read(n)
             if len(data) <= 9 * 1024 * 1024:
                 send_photo(chat_id, os.path.basename(n), data, caption="planche F03")
-    elif frigate in ("F04", "F04B"):
+    elif frigate in ("F04", "F04B", "F04C"):
         imgs = [n for n in zf.namelist() if n.lower().endswith((".jpg", ".png"))
                 and "contact" in n.lower()]
         for n in imgs[:1]:
@@ -218,18 +218,21 @@ def handle_run(text, chat_id, gh, cfg):
         send(chat_id, f"🎬 *F03 FULGUR* lancé — {total_frames} frames · run `{run_id}`\nRun : {rid}")
         return
 
-    if key in ("F04", "F04B"):
+    if key in ("F04", "F04B", "F04C"):
         total_frames = cfg.get("total_frames") or 0
         engine = inputs.get("engine") or cfg.get("engine", "A")
-        frigate = "F04B" if engine == "B" else "F04"
+        frigate = {"B": "F04B", "C": "F04C"}.get(engine, "F04")
         disp = {"run_id": run_id, "total_frames": str(total_frames)}
         if frigate == "F04B":
             disp["qa"] = "false"
             disp["limit_frames"] = "0"
+        elif frigate == "F04C":
+            disp["mode"] = "demo"
+            disp["clip"] = ""
         rid = gh.dispatch(frigate, disp)
         cfg.update(run_id=run_id, last=frigate, engine=engine, gate="valide")
         add_pending(cfg, rid, frigate, chat_id)
-        label = "F04-B BLENDER" if frigate == "F04B" else "F04-A MACHINA"
+        label = {"F04B": "F04-B BLENDER", "F04C": "F04-C TOWN"}.get(frigate, "F04-A MACHINA")
         send(chat_id, f"🎞️ *{label}* lancé · run `{run_id}`\nRun : {rid}")
 
 
@@ -242,13 +245,13 @@ def handle(text, chat_id, gh, cfg):
     if cmd in ("/start", "/aide", "/help", ""):
         send(chat_id, m.help_text())
     elif cmd in ("/statut", "/status"):
-        lines = ["*Statut RUSTUDIO v2*", f"Gate : {cfg.get('gate', 'ouvert')}",
-                 f"Moteur F04 : {cfg.get('engine', 'A')} (A=rustudio figé, B=Blender)",
+        lines = ["*Statut RUSTUDIO v3*", f"Gate : {cfg.get('gate', 'ouvert')}",
+                 f"Moteur F04 : {cfg.get('engine', 'A')} (A=rustudio figé, B=Blender, C=Town)",
                  f"Dernière frégate : {cfg.get('last', '—')}",
                  f"Dernier run_id : {cfg.get('run_id', '—')}", ""]
         try:
             lines.append(f"Occupé : {gh.busy_frigate() or 'non'}")
-            for fr in ("F02", "F03", "F04", "F04B"):
+            for fr in ("F02", "F03", "F04", "F04B", "F04C"):
                 lines.append(f"{fr} : {human_status(gh.latest_for(fr))}")
         except Exception as exc:
             lines.append(f"(GitHub indisponible : {str(exc)[:120]})")
@@ -271,11 +274,12 @@ def handle(text, chat_id, gh, cfg):
     elif cmd == "/engine":
         parts = (text or "").strip().split()
         eng = parts[1].upper() if len(parts) > 1 else ""
-        if eng in ("A", "B"):
+        if eng in ("A", "B", "C"):
             cfg["engine"] = eng
-            send(chat_id, f"✅ Moteur F04 = {eng} ({'rustudio figé' if eng == 'A' else 'Blender'}).")
+            label = {"A": "rustudio figé", "B": "Blender", "C": "Town Story"}[eng]
+            send(chat_id, f"✅ Moteur F04 = {eng} ({label}).")
         else:
-            send(chat_id, "Usage : /engine A | /engine B")
+            send(chat_id, "Usage : /engine A | /engine B | /engine C")
     elif cmd == "/smoke":
         if gh.busy_frigate():
             send(chat_id, "⏳ Une frégate tourne déjà.")

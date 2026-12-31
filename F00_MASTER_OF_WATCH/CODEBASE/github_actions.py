@@ -11,6 +11,7 @@ WORKFLOWS = {
     "F03": "f03-scene.yml",
     "F04": "f04-render.yml",
     "F04B": "f04-b-bender.yml",
+    "F04C": "f04-c-town.yml",
     "SMOKE": "smoke.yml",
 }
 
@@ -87,7 +88,7 @@ class GithubActions:
 
     def busy_frigate(self):
         actifs = {"queued", "in_progress", "waiting", "requested", "pending"}
-        for fr in ("F02", "F03", "F04", "F04B"):
+        for fr in ("F02", "F03", "F04", "F04B", "F04C"):
             st = self.latest_for(fr)
             if st and st.get("status") in actifs:
                 return fr
