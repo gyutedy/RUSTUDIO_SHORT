@@ -46,13 +46,23 @@ jobs:
         with:
           version: '4.2'
       - name: Installer OpenCode (DeepSeek gratuit Zen)
-        run: npm install --global opencode-ai
+        run: npm install --global opencode-ai@1.19.6
       - name: Vérifier les assets
         run: |
           du -sh F04_B_BLENDER/assets/*
           ls -1 F04_B_BLENDER/assets/decors/
           blender --version | head -n 1
           opencode --version
+      - name: Baker les décors (1 GLB = 1 process Blender)
+        run: |
+          mkdir -p F04_B_BLENDER/assets/baked
+          for glb in F04_B_BLENDER/assets/decors/*.glb; do
+            name=$(basename "$glb" .glb)
+            echo "[bake] $name"
+            blender --background --python F04_B_BLENDER/CODEBASE/bake_decor.py -- \
+              "$glb" "F04_B_BLENDER/assets/baked/$name.blend"
+          done
+          ls -lh F04_B_BLENDER/assets/baked/
       - name: Layout déterministe (depuis timing.json)
         run: python F04_B_BLENDER/CODEBASE/make_layout.py
       - name: Auto-QA DeepSeek (cadrage / poses uniquement)
@@ -67,33 +77,29 @@ jobs:
           root = Path('F04_B_BLENDER')
           layout = json.loads((root/'OUT_B/layout.json').read_text())
           shots = layout['shots']
-          # 1 still per shot, capped to first 2 decors to avoid Blender glTF multi-import crash
-          decors = []
-          frames = []
-          for s in shots:
-              if s['decor'] not in decors:
-                  decors.append(s['decor'])
-              if len(decors) > 2:
-                  break
-              frames.append(str(s['frame']))
-          frames = ','.join(frames)
+          # 1 still per shot across all shots (decors are pre-baked .blend, safe to mix)
+          frames = ','.join(str(s['frame']) for s in shots[:16])
           subprocess.run(['blender','--background','--python',str(root/'CODEBASE/scene.py'),'--',
                           '--frames', frames, '--out', str(root/'OUT_B/qa_stills')], check=True)
           for p in sorted((root/'OUT_B/qa_stills').glob('frame_*.png')):
               (root/'OUT_B/qa_stills'/p.name.replace('frame_','shot_')).write_bytes(p.read_bytes())
               p.unlink()
           PY
-          timeout 900 opencode run --standalone --auto \
+          FILE_ARGS=()
+          for f in F04_B_BLENDER/OUT_B/qa_stills/*.png; do FILE_ARGS+=(-f "$f"); done
+          set +e
+          timeout 900 opencode run --auto \
             -m opencode/deepseek-v4.1-flash-free \
-            --file F04_B_BLENDER/CODEBASE/qa_prompt.md \
-            --file F04_B_BLENDER/OUT_B/qa_stills \
-            --file F04_B_BLENDER/OUT_B/layout.json \
-            "Read qa_prompt.md and the shot stills. Write ONLY F04_B_BLENDER/OUT_B/qa.json following the exact schema in qa_prompt.md. Fix framing/pose/QA issues you see; do not write or edit any Python code." \
+            "${FILE_ARGS[@]}" \
+            "Read F04_B_BLENDER/CODEBASE/qa_prompt.md and the attached shot stills. Write ONLY F04_B_BLENDER/OUT_B/qa.json following the exact schema in qa_prompt.md. Fix framing/pose/QA issues you see; do not write or edit any Python code." \
             < /dev/null
-          if [ -f F04_B_BLENDER/OUT_B/qa.json ]; then
+          QA_RC=$?
+          set -e
+          echo "opencode QA exit=$QA_RC"
+          if python F04_B_BLENDER/CODEBASE/validate_qa.py F04_B_BLENDER/OUT_B/qa.json; then
             python F04_B_BLENDER/CODEBASE/make_layout.py --qa F04_B_BLENDER/OUT_B/qa.json
           else
-            echo "::warning::qa.json absent, layout deterministe conserve"
+            echo "::warning::qa.json invalide ou absent, layout deterministe conserve"
           fi
       - name: Capturer les frames (bpy déterministe)
         env:

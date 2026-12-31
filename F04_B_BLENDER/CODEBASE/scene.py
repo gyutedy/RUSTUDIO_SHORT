@@ -114,14 +114,16 @@ def sync_diffuse_colors():
         mat.diffuse_color = (c[0], c[1], c[2], 1.0)
 
 
-def import_glb(path):
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=str(path))
-    objs = [o for o in bpy.data.objects if o not in before]
-    sync_diffuse_colors()
-    ground_decor(objs)
-    log_bounds(path.name, objs)
-    return objs
+def load_decor(path):
+    """Load a pre-baked .blend decor (never import glTF at render time)."""
+    with bpy.data.libraries.load(str(path), link=False) as (src, dst):
+        dst.collections = [n for n in src.collections if n == 'Decor']
+    coll = next((c for c in dst.collections if c), None)
+    if coll is None:
+        raise RuntimeError(f'no Decor collection in {path}')
+    if coll.name not in bpy.context.scene.collection.children:
+        bpy.context.scene.collection.children.link(coll)
+    return list(coll.all_objects)
 
 
 NOOB = {
@@ -261,7 +263,8 @@ def main():
             for o in obj_cache.get('decor', []):
                 o.hide_render = True
             if dname not in decor_cache:
-                decor_cache[dname] = import_glb(ASSETS / 'decors' / dname)
+                baked = ASSETS / 'baked' / (Path(dname).stem + '.blend')
+                decor_cache[dname] = load_decor(baked)
             obj_cache['decor'] = decor_cache[dname]
             for o in obj_cache['decor']:
                 o.hide_render = False
