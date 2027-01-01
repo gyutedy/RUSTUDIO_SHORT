@@ -30,6 +30,7 @@ jobs:
       segments: ${{ steps.count.outputs.segments }}
       is_test10: ${{ steps.count.outputs.is_test10 }}
       do_render: ${{ steps.count.outputs.do_render }}
+      clip: ${{ steps.count.outputs.clip }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
