@@ -59,7 +59,19 @@ jobs:
         run: |
           MODE="${{ inputs.mode }}"
           CLIP="${{ inputs.clip }}"
-          if [ "$MODE" = "demo" ]; then
+          if [ "$MODE" = "agy_probe" ]; then
+            curl -fsSL https://antigravity.google/cli/install.sh | bash
+            export PATH="$HOME/.local/bin:$PATH"
+            echo "--- agy version ---"; agy --version || true
+            echo "--- agy models ---"; agy models 2>&1 | head -20 || true
+            echo "--- agy -p ---"
+            mkdir -p "$HOME/.gemini/antigravity-cli"
+            echo '{"modelProvider":"gemini"}' > "$HOME/.gemini/antigravity-cli/settings.json"
+            agy -p "Reply with one word: ready" --model gemini-helium-medium --output-format json --print-timeout 2m 2>&1 || true
+            echo "DO_RENDER=false" >> "$GITHUB_ENV"
+            echo "IS_TEST10=false" >> "$GITHUB_ENV"
+            echo "SEGMENTS=[]" >> "$GITHUB_ENV"
+          elif [ "$MODE" = "demo" ]; then
             python make_video.py demo
             echo "DO_RENDER=false" >> "$GITHUB_ENV"
             echo "IS_TEST10=false" >> "$GITHUB_ENV"
