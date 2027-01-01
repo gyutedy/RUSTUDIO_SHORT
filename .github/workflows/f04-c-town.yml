@@ -1,4 +1,4 @@
-name: F04-C TOWN — Moteur Town Story (autonome)
+name: F04-C TOWN — Moteur Town Story (matrix)
 
 on:
   workflow_dispatch:
@@ -7,23 +7,29 @@ on:
         description: "Identifiant du run"
         required: false
       mode:
-        description: "demo | preview | final | check"
+        description: "demo | test10_plans | test10_final | preview | final | check"
         required: false
-        default: "demo"
+        default: "test10_plans"
       clip:
-        description: "Nom du clip (pour preview/final/check)"
+        description: "Nom du clip (preview/final/check)"
         required: false
 
 concurrency:
   group: rustudio-f04c
   cancel-in-progress: false
 
+env:
+  ENGINE_DIR: F04_C_TOWN
+  MAX_SEGMENTS: 17
+
 jobs:
-  town:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    permissions:
-      contents: write
+    timeout-minutes: 30
+    outputs:
+      segments: ${{ steps.count.outputs.segments }}
+      is_test10: ${{ steps.count.outputs.is_test10 }}
+      do_render: ${{ steps.count.outputs.do_render }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,71 +45,216 @@ jobs:
         uses: bradyajohnston/setup-blender@v5
         with:
           version: '5.0'
-      - name: Installer les dépendances Python du moteur C
-        working-directory: F04_C_TOWN
+      - name: Dépendances Python
+        working-directory: ${{ env.ENGINE_DIR }}
         run: pip install -q -r requirements.txt
-      - name: Vérifier l'installation
-        working-directory: F04_C_TOWN
+      - name: setup_check
+        working-directory: ${{ env.ENGINE_DIR }}
         run: python setup_check.py
-      - name: Découper l'audio du clip test10 à 10 s
-        if: ${{ inputs.mode == 'test10_plans' || inputs.mode == 'test10_final' }}
-        working-directory: F04_C_TOWN
-        run: |
-          A="bounce/clips/test10/audio"
-          ffmpeg -y -v error -i "$A/vo_raw.mp3" -t 10 -c:a libmp3lame "$A/vo_raw_10s.mp3"
-          mv "$A/vo_raw_10s.mp3" "$A/vo_raw.mp3"
-          ffprobe -v error -show_entries format=duration -of default=nw=1 "$A/vo_raw.mp3"
-      - name: Exécuter le moteur C
-        working-directory: F04_C_TOWN
+      - name: Préparer le clip
+        working-directory: ${{ env.ENGINE_DIR }}
         env:
           RUSTUDIO_DETERMINISTIC: '1'
         run: |
           MODE="${{ inputs.mode }}"
           CLIP="${{ inputs.clip }}"
-          case "$MODE" in
-            demo)         python make_video.py demo ;;
-            check)        python make_video.py check "$CLIP" ;;
-            preview)      python make_video.py preview "$CLIP" ;;
-            final)        python make_video.py final "$CLIP" ;;
-            test10_plans)
+          if [ "$MODE" = "demo" ]; then
+            python make_video.py demo
+            echo "DO_RENDER=false" >> "$GITHUB_ENV"
+            echo "IS_TEST10=false" >> "$GITHUB_ENV"
+            echo "SEGMENTS=[]" >> "$GITHUB_ENV"
+          else
+            if [ "$MODE" = "test10_plans" ] || [ "$MODE" = "test10_final" ]; then
+              CLIP="test10"
+              A="bounce/clips/test10/audio"
+              ffmpeg -y -v error -i "$A/vo_raw.mp3" -t 10 -c:a libmp3lame "$A/vo_raw_10s.mp3"
+              mv "$A/vo_raw_10s.mp3" "$A/vo_raw.mp3"
+              echo "IS_TEST10=true" >> "$GITHUB_ENV"
               python make_video.py new test10 --script bounce/clips/test10/script.txt
               python make_video.py voice test10 --target 10
               python make_video.py check test10 || true
-              python make_video.py preview test10
-              ;;
-            test10_final)
-              python make_video.py new test10 --script bounce/clips/test10/script.txt
-              python make_video.py voice test10 --target 10
-              python make_video.py final test10
-              ;;
-            *)            echo "mode inconnu: $MODE"; exit 1 ;;
-          esac
-      - name: Collecter les plans (test10_plans)
-        if: ${{ inputs.mode == 'test10_plans' }}
+              echo "DO_RENDER=true" >> "$GITHUB_ENV"
+            else
+              echo "IS_TEST10=false" >> "$GITHUB_ENV"
+              echo "DO_RENDER=true" >> "$GITHUB_ENV"
+            fi
+            N=$(python -c "
+          import sys
+          sys.path.insert(0,'bounce/tools')
+          import plan_story
+          fps,segs,_,_=plan_story.load('bounce/clips/$CLIP')
+          print(len(segs))
+          ")
+            echo "CLIP_NAME=$CLIP" >> "$GITHUB_ENV"
+            echo "SEG_COUNT=$N" >> "$GITHUB_ENV"
+            if [ "$N" -gt "${{ env.MAX_SEGMENTS }}" ]; then
+              echo "::error::$N segments > MAX_SEGMENTS=${{ env.MAX_SEGMENTS }}"
+              exit 1
+            fi
+            python -c "import json;print(json.dumps(list(range($N))))" > /tmp/segments.json
+          fi
+      - name: Exporter segments
+        id: count
         run: |
-          mkdir -p F04_C_TOWN/PLANS_C
-          find F04_C_TOWN/bounce/clips/test10 -maxdepth 1 -type f -name 'sheet_*.jpg' \
-            -exec cp {} F04_C_TOWN/PLANS_C/ \; 2>/dev/null || true
-          ls -lh F04_C_TOWN/PLANS_C/
-      - name: Plans (artefact)
-        if: ${{ inputs.mode == 'test10_plans' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: plans_c
-          path: F04_C_TOWN/PLANS_C/
-          if-no-files-found: warn
-      - name: Collecter la sortie (vidéo)
-        if: ${{ inputs.mode != 'test10_plans' }}
+          echo "segments=$(cat /tmp/segments.json 2>/dev/null || echo '[]')" >> "$GITHUB_OUTPUT"
+          echo "is_test10=${IS_TEST10:-false}" >> "$GITHUB_OUTPUT"
+          echo "do_render=${DO_RENDER:-false}" >> "$GITHUB_OUTPUT"
+          echo "clip=${CLIP_NAME:-}" >> "$GITHUB_OUTPUT"
+      - name: Collecter demo
+        if: ${{ inputs.mode == 'demo' }}
+        working-directory: ${{ env.ENGINE_DIR }}
         run: |
-          mkdir -p F04_C_TOWN/OUT_C
-          find F04_C_TOWN/bounce/clips -type f \( -name '*.mp4' -o -name '*contact*' -o -name '*.jpg' \) \
-            -exec cp {} F04_C_TOWN/OUT_C/ \; 2>/dev/null || true
-          find F04_C_TOWN -maxdepth 2 -type f -name 'demo*.mp4' -exec cp {} F04_C_TOWN/OUT_C/ \; 2>/dev/null || true
-          ls -lh F04_C_TOWN/OUT_C/
-      - name: Artifact (vidéo)
-        if: ${{ inputs.mode != 'test10_plans' }}
+          mkdir -p OUT_C
+          cp bounce/clips/demo/out.mp4 OUT_C/ 2>/dev/null || true
+          cp bounce/clips/demo/sheet_*.jpg OUT_C/ 2>/dev/null || true
+          ls -lh OUT_C/
+      - name: Artifact demo
+        if: ${{ inputs.mode == 'demo' }}
         uses: actions/upload-artifact@v4
         with:
           name: final_c
-          path: F04_C_TOWN/OUT_C/
+          path: ${{ env.ENGINE_DIR }}/OUT_C/
+          if-no-files-found: warn
+      - name: Upload prepared
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepared
+          path: |
+            ${{ env.ENGINE_DIR }}/bounce/clips/
+            ${{ env.ENGINE_DIR }}/settings.json
+          if-no-files-found: warn
+
+  render:
+    needs: prepare
+    if: ${{ needs.prepare.outputs.do_render == 'true' && needs.prepare.outputs.segments != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix:
+        segment: ${{ fromJSON(needs.prepare.outputs.segments) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Système
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            ffmpeg libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 \
+            libxkbcommon0 libxi6 libxrender1 libxfixes3 libxext6 libx11-6 libsm6 libice6
+      - name: Installer Blender
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: '5.0'
+      - name: Dépendances Python
+        working-directory: ${{ env.ENGINE_DIR }}
+        run: pip install -q -r requirements.txt
+      - name: Download prepared
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared
+          path: ${{ env.ENGINE_DIR }}/
+      - name: Rendre le segment ${{ matrix.segment }}
+        working-directory: ${{ env.ENGINE_DIR }}
+        env:
+          RUSTUDIO_DETERMINISTIC: '1'
+          SEG: ${{ matrix.segment }}
+          CLIP_NAME: ${{ needs.prepare.outputs.clip }}
+          QUALITY: ${{ inputs.mode }}
+          WIDTH: ${{ inputs.mode == 'test10_final' || inputs.mode == 'final' }}
+        run: |
+          CLIP="$CLIP_NAME"
+          RES="540x960"; SAMPLES=8
+          if [ "$QUALITY" = "test10_final" ] || [ "$QUALITY" = "final" ]; then
+            RES="1080x1920"; SAMPLES=24
+          fi
+          python bounce/run.py "bounce/clips/$CLIP/story.py" --fps 24 \
+            --res "$RES" --samples "$SAMPLES" \
+            --sheet-only --out "bounce/clips/$CLIP/segs/${{ matrix.segment }}"
+          ls -lh "bounce/clips/$CLIP/segs/${{ matrix.segment }}"
+      - name: Upload segment ${{ matrix.segment }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg_${{ matrix.segment }}
+          path: ${{ env.ENGINE_DIR }}/bounce/clips/${{ needs.prepare.outputs.clip }}/segs/${{ matrix.segment }}/
+          if-no-files-found: error
+
+  assemble:
+    needs: [prepare, render]
+    if: ${{ needs.prepare.outputs.do_render == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Système
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            ffmpeg libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 \
+            libxkbcommon0 libxi6 libxrender1 libxfixes3 libxext6 libx11-6 libsm6 libice6
+      - name: Installer Blender
+        uses: bradyajohnston/setup-blender@v5
+        with:
+          version: '5.0'
+      - name: Dépendances Python
+        working-directory: ${{ env.ENGINE_DIR }}
+        run: pip install -q -r requirements.txt
+      - name: Download prepared
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared
+          path: ${{ env.ENGINE_DIR }}/
+      - name: Download segments
+        uses: actions/download-artifact@v4
+        with:
+          pattern: seg_*
+          path: /tmp/segs_dl
+          merge-multiple: false
+      - name: Renommer seg_<i> -> <i>
+        run: |
+          DEST="${{ env.ENGINE_DIR }}/bounce/clips/${{ needs.prepare.outputs.clip }}/segs"
+          mkdir -p "$DEST"
+          for d in /tmp/segs_dl/seg_*; do
+            idx=$(basename "$d" | sed 's/^seg_//')
+            rm -rf "$DEST/$idx"
+            mv "$d" "$DEST/$idx"
+          done
+          find "$DEST" -maxdepth 2 | head -40
+      - name: Assembler (concat + captions + mix + planches)
+        working-directory: ${{ env.ENGINE_DIR }}
+        env:
+          RUSTUDIO_DETERMINISTIC: '1'
+          CLIP_NAME: ${{ needs.prepare.outputs.clip }}
+          QUALITY: ${{ inputs.mode }}
+        run: |
+          CLIP="$CLIP_NAME"
+          QUAL="preview"; SAMPLES=8
+          if [ "$QUALITY" = "test10_final" ] || [ "$QUALITY" = "final" ]; then
+            QUAL="final"; SAMPLES=24
+          fi
+          python bounce/tools/story_render.py "bounce/clips/$CLIP" \
+            --res 540x960 --samples "$SAMPLES" --quality "$QUAL" --only-post
+          mkdir -p OUT_C PLANS_C
+          cp "bounce/clips/$CLIP"/out.mp4 OUT_C/ 2>/dev/null || true
+          cp "bounce/clips/$CLIP"/sheet_*.jpg PLANS_C/ 2>/dev/null || true
+          ls -lh OUT_C/ PLANS_C/
+      - name: Artifact plans
+        if: ${{ inputs.mode == 'test10_plans' || inputs.mode == 'preview' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: plans_c
+          path: ${{ env.ENGINE_DIR }}/PLANS_C/
+          if-no-files-found: warn
+      - name: Artifact vidéo
+        if: ${{ inputs.mode != 'test10_plans' && inputs.mode != 'preview' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: final_c
+          path: ${{ env.ENGINE_DIR }}/OUT_C/
           if-no-files-found: warn

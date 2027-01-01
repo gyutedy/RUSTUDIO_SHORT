@@ -5,7 +5,7 @@
       "text": "In this town, you forget everything the night you turn 12.",
       "set": "school_front",
       "look": "day",
-      "place": {"leo": [-5, 0.5, -100], "gus": [5, 0.5, 100]},
+      "place": {"leo": [-4, 0.5, -100], "gus": [7, -1.5, 100]},
       "do": [
         {"who": "leo", "do": "walk", "to": [-0.5, 0.5], "at": 0},
         {"who": "gus", "do": "wave", "at": "w4"},
@@ -13,7 +13,7 @@
       ],
       "shots": [
         {"at": "w0", "on": "leo", "size": "wide", "height": "chest", "az": 30, "follow": true},
-        {"at": "w6", "on": "leo", "size": "medium", "height": "chest", "az": -20, "follow": true}
+        {"at": "w6", "on": "leo", "size": "medium", "height": "shoulder", "az": -20, "follow": true}
       ],
       "life": [3, 2]
     },
@@ -27,7 +27,7 @@
         {"who": "leo", "do": "jump", "dx": 0, "dy": 0, "height": 1.4, "at": "w2"}
       ],
       "shots": [
-        {"at": 0, "on": "leo", "size": "close", "height": "head", "az": 20},
+        {"at": 0, "on": "leo", "size": "close", "height": "shoulder", "az": 20},
         {"at": "w3", "on": "leo", "size": "medium", "height": "chest", "az": -35}
       ],
       "life": [0, 0]
@@ -44,7 +44,7 @@
       ],
       "shots": [
         {"at": "w0", "on": "gus", "size": "medium", "height": "chest", "az": 25},
-        {"at": "w5", "on": "leo", "size": "close", "height": "head", "az": -25}
+        {"at": "w5", "on": "leo", "size": "close", "height": "shoulder", "az": -25}
       ],
       "life": [2, 1]
     }
