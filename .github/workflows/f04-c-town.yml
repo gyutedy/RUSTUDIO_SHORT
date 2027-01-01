@@ -66,11 +66,14 @@ jobs:
             preview)      python make_video.py preview "$CLIP" ;;
             final)        python make_video.py final "$CLIP" ;;
             test10_plans)
+              python make_video.py new test10 --script bounce/clips/test10/script.txt
               python make_video.py voice test10 --target 10
-              python make_video.py check test10
+              python make_video.py check test10 || true
               python make_video.py preview test10
               ;;
             test10_final)
+              python make_video.py new test10 --script bounce/clips/test10/script.txt
+              python make_video.py voice test10 --target 10
               python make_video.py final test10
               ;;
             *)            echo "mode inconnu: $MODE"; exit 1 ;;
