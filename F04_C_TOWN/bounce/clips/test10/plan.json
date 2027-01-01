@@ -1,0 +1,49 @@
+{
+  "cast": {"leo": "red", "gus": "ben"},
+  "beats": [
+    {
+      "text": "In this town, you forget everything the night you turn 12.",
+      "set": "school_front",
+      "place": {"leo": [-6, 0.5, -100], "gus": [6, 0.5, 100]},
+      "do": [
+        {"who": "leo", "do": "walk", "to": [-1, 0.5], "at": 0},
+        {"who": "gus", "do": "wave", "at": "w6"},
+        {"who": "leo", "do": "face", "face": "shock", "at": "w10"}
+      ],
+      "shots": [
+        {"at": "w0", "on": "leo", "size": "wide", "height": "chest", "az": 25, "follow": true},
+        {"at": "w7", "on": "leo", "size": "medium", "height": "chest", "az": -20, "follow": true}
+      ],
+      "life": [3, 2],
+      "bus": "w2"
+    },
+    {
+      "text": "I turned 12 at midnight.",
+      "set": "school_front",
+      "place": {"leo": [-1, 0.5, 0]},
+      "do": [
+        {"who": "leo", "do": "face", "face": "happy", "at": 0},
+        {"who": "leo", "do": "jump", "dx": 0, "dy": 0, "height": 1.2, "at": "w3"}
+      ],
+      "shots": [
+        {"at": 0, "on": "leo", "size": "medium", "height": "chest", "az": 15}
+      ],
+      "life": [2, 1]
+    },
+    {
+      "text": "My best friend Gus turned 12 on Monday.",
+      "set": "school_hall",
+      "place": {"leo": [-3, 0.5, 60], "gus": [3, 0.5, -60]},
+      "do": [
+        {"who": "gus", "do": "face", "face": "happy", "at": "w2"},
+        {"who": "gus", "do": "wave", "at": "w4"},
+        {"who": "leo", "do": "face", "face": "worried", "at": "w7"}
+      ],
+      "shots": [
+        {"at": "w0", "on": "gus", "size": "medium", "height": "chest", "az": -25},
+        {"at": "w6", "on": "leo", "size": "medium", "height": "chest", "az": 20}
+      ],
+      "life": [3, 1]
+    }
+  ]
+}
