@@ -17,6 +17,7 @@ __pycache__/
 !F04_C_TOWN/assets/**/*.mp3
 !F04_C_TOWN/assets/**/*.mp4
 !F04_C_TOWN/examples/**/*.mp4
+!F04_C_TOWN/bounce/clips/test10/audio/vo_raw.mp3
 !**/.gitkeep
 moteur c/
 F03_FULGUR/OUT/chunks/

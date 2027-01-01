@@ -45,6 +45,14 @@ jobs:
       - name: Vérifier l'installation
         working-directory: F04_C_TOWN
         run: python setup_check.py
+      - name: Découper l'audio du clip test10 à 10 s
+        if: ${{ inputs.mode == 'test10_plans' || inputs.mode == 'test10_final' }}
+        working-directory: F04_C_TOWN
+        run: |
+          A="bounce/clips/test10/audio"
+          ffmpeg -y -v error -i "$A/vo_raw.mp3" -t 10 -c:a libmp3lame "$A/vo_raw_10s.mp3"
+          mv "$A/vo_raw_10s.mp3" "$A/vo_raw.mp3"
+          ffprobe -v error -show_entries format=duration -of default=nw=1 "$A/vo_raw.mp3"
       - name: Exécuter le moteur C
         working-directory: F04_C_TOWN
         env:
@@ -53,20 +61,44 @@ jobs:
           MODE="${{ inputs.mode }}"
           CLIP="${{ inputs.clip }}"
           case "$MODE" in
-            demo)    python make_video.py demo ;;
-            check)   python make_video.py check "$CLIP" ;;
-            preview) python make_video.py preview "$CLIP" ;;
-            final)   python make_video.py final "$CLIP" ;;
-            *)       echo "mode inconnu: $MODE"; exit 1 ;;
+            demo)         python make_video.py demo ;;
+            check)        python make_video.py check "$CLIP" ;;
+            preview)      python make_video.py preview "$CLIP" ;;
+            final)        python make_video.py final "$CLIP" ;;
+            test10_plans)
+              python make_video.py voice test10 --target 10
+              python make_video.py check test10
+              python make_video.py preview test10
+              ;;
+            test10_final)
+              python make_video.py final test10
+              ;;
+            *)            echo "mode inconnu: $MODE"; exit 1 ;;
           esac
-      - name: Collecter la sortie
+      - name: Collecter les plans (test10_plans)
+        if: ${{ inputs.mode == 'test10_plans' }}
+        run: |
+          mkdir -p F04_C_TOWN/PLANS_C
+          find F04_C_TOWN/bounce/clips/test10 -maxdepth 1 -type f -name 'sheet_*.jpg' \
+            -exec cp {} F04_C_TOWN/PLANS_C/ \; 2>/dev/null || true
+          ls -lh F04_C_TOWN/PLANS_C/
+      - name: Plans (artefact)
+        if: ${{ inputs.mode == 'test10_plans' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: plans_c
+          path: F04_C_TOWN/PLANS_C/
+          if-no-files-found: warn
+      - name: Collecter la sortie (vidéo)
+        if: ${{ inputs.mode != 'test10_plans' }}
         run: |
           mkdir -p F04_C_TOWN/OUT_C
           find F04_C_TOWN/bounce/clips -type f \( -name '*.mp4' -o -name '*contact*' -o -name '*.jpg' \) \
             -exec cp {} F04_C_TOWN/OUT_C/ \; 2>/dev/null || true
           find F04_C_TOWN -maxdepth 2 -type f -name 'demo*.mp4' -exec cp {} F04_C_TOWN/OUT_C/ \; 2>/dev/null || true
           ls -lh F04_C_TOWN/OUT_C/
-      - name: Artifact
+      - name: Artifact (vidéo)
+        if: ${{ inputs.mode != 'test10_plans' }}
         uses: actions/upload-artifact@v4
         with:
           name: final_c
