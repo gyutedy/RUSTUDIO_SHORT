@@ -56,6 +56,7 @@ jobs:
         working-directory: ${{ env.ENGINE_DIR }}
         env:
           RUSTUDIO_DETERMINISTIC: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           MODE="${{ inputs.mode }}"
           CLIP="${{ inputs.clip }}"
@@ -77,7 +78,7 @@ jobs:
             echo "IS_TEST10=false" >> "$GITHUB_ENV"
             echo "SEGMENTS=[]" >> "$GITHUB_ENV"
           else
-            if [ "$MODE" = "test10_plans" ] || [ "$MODE" = "test10_final" ]; then
+            if [ "$MODE" = "test10_plans" ] || [ "$MODE" = "test10_final" ] || [ "$MODE" = "test10_agy" ]; then
               CLIP="test10"
               A="bounce/clips/test10/audio"
               ffmpeg -y -v error -i "$A/vo_raw.mp3" -t 10 -c:a libmp3lame "$A/vo_raw_10s.mp3"
@@ -85,7 +86,23 @@ jobs:
               echo "IS_TEST10=true" >> "$GITHUB_ENV"
               python make_video.py new test10 --script bounce/clips/test10/script.txt
               python make_video.py voice test10 --target 10
-              python make_video.py check test10 || true
+              if [ "$MODE" = "test10_agy" ]; then
+                cp bounce/clips/test10/plan.json /tmp/plan_backup.json
+                curl -fsSL https://antigravity.google/cli/install.sh | bash
+                export PATH="$HOME/.local/bin:$PATH"
+                mkdir -p "$HOME/.gemini/antigravity-cli"
+                echo '{"modelProvider":"gemini"}' > "$HOME/.gemini/antigravity-cli/settings.json"
+                echo "--- agy models ---"; agy models 2>&1 | head -30 || true
+                set +e
+                timeout 600 agy -p "You are staging a 10-second Town Story Engine clip. Read bounce/tools/plan_story.py (docstring at top for the exact plan.json format), bounce/STORY_PIPELINE.md (rules), bounce/clips/test10/script.txt, bounce/clips/test10/timings.json, and the current bounce/clips/test10/plan.json. Rewrite bounce/clips/test10/plan.json so each sentence is in the exact place its words name, the word 'night'/'midnight' lands on a NIGHT look (baseplate_night / hall_night), day school scenes use school_front/day, and the Monday school-hall scene uses school_hall/hall. Use valid height values only: chest|ground|high|top|shoulder|studs (never 'head'). Avoid shots that put a pillar between the lens and the actor. Keep the same cast red/ben. Then run: python make_video.py check test10 and fix any reported problem until it reports 0 problems. Write only the plan.json file." \
+                  --mode accept-edits --output-format json --print-timeout 10m 2>&1
+                AGY_RC=$?
+                set -e
+                echo "agy staging exit=$AGY_RC"
+                python make_video.py check test10 || cp /tmp/plan_backup.json bounce/clips/test10/plan.json
+              else
+                python make_video.py check test10 || true
+              fi
               echo "DO_RENDER=true" >> "$GITHUB_ENV"
             else
               echo "IS_TEST10=false" >> "$GITHUB_ENV"
