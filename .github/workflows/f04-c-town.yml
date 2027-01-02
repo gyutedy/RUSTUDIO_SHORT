@@ -79,22 +79,41 @@ jobs:
             }
           }
           EOF
-      - name: Générer plan.json via Antigravity (échec si rien écrit)
+      - name: Générer plan.json via Antigravity (Helium + retries espacés, échec si rien écrit)
         working-directory: ${{ env.ENGINE_DIR }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CLIP: ${{ inputs.clip }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           export PATH="$HOME/.local/bin:$PATH"
           BEFORE="$PLAN_SHA_BEFORE"
-          timeout 600 agy -p "You are staging an exact 10-second Town Story Engine clip named $CLIP. Read bounce/tools/plan_story.py (docstring = exact plan.json format), bounce/STORY_PIPELINE.md (house rules), bounce/clips/$CLIP/script.txt and bounce/clips/$CLIP/timings.json. OVERWRITE bounce/clips/$CLIP/plan.json with a clean staged plan: split sentences at the exact words 'night' and 'midnight' so the NIGHT look (baseplate_night/night) lands exactly on those words; day school scenes use school_front/day; the Monday school-hall scene uses school_hall/hall. Use ONLY these values for 'height': chest, ground, high, top, shoulder, studs (never 'head'). Choose 'place' and 'shots' so no pillar, bus or extra stands between the camera and the actor. Keep cast red/ben. Write the plan.json file with write_to_file, then run 'python make_video.py check $CLIP' and fix every reported problem until it reports 0 problem(s). Do not output code in your reply." \
-            --model gemini-3.8-flash-medium --mode accept-edits \
-            --output-format json --print-timeout 10m 2>&1 | tee /tmp/agy_plan.json
-          AFTER=$(sha256sum "bounce/clips/$CLIP/plan.json" | cut -d' ' -f1)
-          echo "PLAN_SHA_AFTER=$AFTER"
-          if [ "$AFTER" = "$BEFORE" ]; then
-            echo "::error::Antigravity n'a pas modifie plan.json (aucune ecriture). Run invalide."
+          PROMPT="You are staging an exact 10-second Town Story Engine clip named $CLIP. Read bounce/tools/plan_story.py (docstring = exact plan.json format), bounce/STORY_PIPELINE.md (house rules), bounce/clips/$CLIP/script.txt and bounce/clips/$CLIP/timings.json. OVERWRITE bounce/clips/$CLIP/plan.json with a clean staged plan: split sentences at the exact words 'night' and 'midnight' so the NIGHT look (baseplate_night/night) lands exactly on those words; day school scenes use school_front/day; the Monday school-hall scene uses school_hall/hall. Use ONLY these values for 'height': chest, ground, high, top, shoulder, studs (never 'head'). Choose 'place' and 'shots' so no pillar, bus or extra stands between the camera and the actor. Keep cast red/ben. Write the plan.json file with write_to_file, then run 'python make_video.py check $CLIP' and fix every reported problem until it reports 0 problem(s). Do not output code in your reply."
+          MODELS="gemini-helium-medium gemini-helium-high gemini-4-hydrogen-medium gemini-3.8-flash-medium gemini-3.7-flash-medium gemini-4-neon-medium"
+          DELAYS="20 45 90 120 150 180"
+          i=0
+          WRITTEN=0
+          for MODEL in $MODELS; do
+            DELAY=$(echo $DELAYS | cut -d' ' -f$((i+1)))
+            echo "=== tentative $((i+1)) modele=$MODEL (attente ${DELAY}s) ==="
+            sleep "$DELAY"
+            set +e
+            timeout 600 agy -p "$PROMPT" --model "$MODEL" --mode accept-edits \
+              --output-format json --print-timeout 10m 2>&1 | tee "/tmp/agy_plan_$i.json"
+            RC=${PIPESTATUS[0]}
+            set -e
+            echo "agy rc=$RC"
+            AFTER=$(sha256sum "bounce/clips/$CLIP/plan.json" | cut -d' ' -f1)
+            if [ "$AFTER" != "$BEFORE" ]; then
+              echo "plan.json ecrit par $MODEL"
+              WRITTEN=1
+              break
+            fi
+            echo "pas d'ecriture avec $MODEL, on essai le suivant"
+            i=$((i+1))
+          done
+          if [ "$WRITTEN" -ne 1 ]; then
+            echo "::error::Antigravity n'a ecrit plan.json avec aucun modele (503 / refus). Run invalide."
             exit 1
           fi
           echo "--- validation finale par le moteur ---"
