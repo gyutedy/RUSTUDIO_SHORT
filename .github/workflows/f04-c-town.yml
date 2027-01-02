@@ -68,7 +68,7 @@ jobs:
             echo "--- agy -p ---"
             mkdir -p "$HOME/.gemini/antigravity-cli"
             echo '{"modelProvider":"gemini"}' > "$HOME/.gemini/antigravity-cli/settings.json"
-            agy -p "Reply with one word: ready" --model gemini-helium-medium --output-format json --print-timeout 2m 2>&1 || true
+            agy -p "Reply with one word: ready" --model gemini-3.8-flash-medium --output-format json --print-timeout 2m 2>&1 || true
             echo "DO_RENDER=false" >> "$GITHUB_ENV"
             echo "IS_TEST10=false" >> "$GITHUB_ENV"
             echo "SEGMENTS=[]" >> "$GITHUB_ENV"
@@ -95,7 +95,7 @@ jobs:
                 echo "--- agy models ---"; agy models 2>&1 | head -30 || true
                 set +e
                 timeout 600 agy -p "You are staging a 10-second Town Story Engine clip. Read bounce/tools/plan_story.py (docstring at top for the exact plan.json format), bounce/STORY_PIPELINE.md (rules), bounce/clips/test10/script.txt, bounce/clips/test10/timings.json, and the current bounce/clips/test10/plan.json. Rewrite bounce/clips/test10/plan.json so each sentence is in the exact place its words name, the word 'night'/'midnight' lands on a NIGHT look (baseplate_night / hall_night), day school scenes use school_front/day, and the Monday school-hall scene uses school_hall/hall. Use valid height values only: chest|ground|high|top|shoulder|studs (never 'head'). Avoid shots that put a pillar between the lens and the actor. Keep the same cast red/ben. Then run: python make_video.py check test10 and fix any reported problem until it reports 0 problems. Write only the plan.json file." \
-                  --mode accept-edits --output-format json --print-timeout 10m 2>&1
+                  --model gemini-3.8-flash-medium --mode accept-edits --output-format json --print-timeout 10m 2>&1
                 AGY_RC=$?
                 set -e
                 echo "agy staging exit=$AGY_RC"
